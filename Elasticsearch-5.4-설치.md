@@ -9,3 +9,9 @@ $ sudo apt-get install oracle-java8-installer
 
 Elasticsearch 5.4 설치  
 https://www.elastic.co/guide/kr/elasticsearch/reference/current/gs-installation.html
+```
+$ curl -L -O https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.4.3.tar.gz
+$ tar -xvf elasticsearch-5.4.3.tar.gz
+$ cd elasticsearch-5.4.3/bin
+$ ./elasticsearch
+```
