@@ -1,0 +1,35 @@
+설치 중 화면이 안나오고 검은 화면만 보이는 경우  
+~~~
+-> choose troubleshooting 선택  
+-> Install CentOS 7 in basic graphics mode 선택  
+~~~
+sudo PATH 추가(/etc/visudoers 편집)  
+수정: Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin**:/usr/local/sbin:/usr/local/bin**
+~~~
+$ sudo visudo
+~~~
+IP변경
+~~~
+$ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens33
+$ sudo service network restart
+~~~
+방화벽 port 열기
+~~~
+$ sudo firewall-cmd --permanent --zone=public --add-port=3000/tcp
+$ sudo firewall-cmd --reload
+~~~
+
+user 추가
+```
+$ sudo adduser sigadmin
+$ sudo passwd sigadmin
+```
+
+sudo group에 추가
+```
+$ sudo usermod -aG wheel sigadmin
+```
+하드디스크 추가  
+http://zero-gravity.tistory.com/297
+
+
