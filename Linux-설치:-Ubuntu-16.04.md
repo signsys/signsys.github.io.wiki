@@ -1,0 +1,49 @@
+Ubuntu 고정IP 설정
+```
+$ sudo vi /etc/network/inetrfaces
+```
+수정사항
+```
+auto eth0
+iface eth0 inet static
+address 172.16.0.50
+netmask 255.255.0.0
+gateway 172.16.0.1
+dns-nameservers 8.8.8.8
+```
+
+
+Ubuntu 저장소(repository) 변경하기
+
+```
+$ cd /etc/apt
+$ sudo cp sources.list sources.list.bak
+$ sudo vi sources.list
+```
+
+vi 바꾸기 명령어 사용하여 sources.list 파일의 repository 변경
+
+```
+:%s/kr.archive.ubuntu.com/ftp.daumkakao.com/g
+:%s/security.ubuntu.com/ftp.daumkakao.com/g
+:wq
+```
+
+ssh 설치
+
+```
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install ssh (server와 client 동시 설치)
+```
+
+user 추가
+```
+$ sudo adduser sigadmin
+$ sudo passwd sigadmin
+```
+
+sudo group에 추가
+```
+$ sudo usermod -aG sudo sigadmin
+```
