@@ -18,3 +18,13 @@ $ ./elasticsearch -d
 ```
 $ netstat -tnlp
 ```
+Elasticsearch API를 외부접속
+```
+$ cd elasticsearch-2.4.4/config
+$ vi elasticsearch.yml
+```
+elasticsearch.yml 내용변경
+```
+network.host: 111.222.333.444 # 외부만 접속
+network.host: 0.0.0.0         # 내부+외부 접속
+```
