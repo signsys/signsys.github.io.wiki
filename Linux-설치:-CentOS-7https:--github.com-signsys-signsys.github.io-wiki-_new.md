@@ -11,7 +11,7 @@ $ sudo visudo
 IP변경
 ~~~
 $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens33
-$ sudo service network restart
+$ sudo systemctl restart network
 ~~~
 방화벽 port 열기
 ~~~
