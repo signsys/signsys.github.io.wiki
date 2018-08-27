@@ -15,3 +15,8 @@ $ mysql_secure_installation
 $ mysql -uroot -p
 mysql> show databases;
 ```
+부팅 시 자동시작 설정
+```
+$ sudo chkconfig mysqld on
+$ chkconfig --list mysqld
+```
