@@ -6,3 +6,12 @@ $ sudo yum install mysql-server
 ```
 $ sudo service mysqld start
 ```
+root 패스워드 설정
+```
+$ mysql_secure_installation
+```
+로컬 접속
+```
+$ mysql -uroot -p
+mysql> show databases;
+```
