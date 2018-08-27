@@ -1,4 +1,5 @@
-CentOS 6.9에 yum 명령으로 MySQL 5.1 설치
+CentOS 6.9에 yum 명령으로 MySQL 5.1 설치  
+https://zetawiki.com/wiki/CentOS_MySQL_%EC%84%A4%EC%B9%98
 ```
 $ sudo yum install mysql-server
 ```
