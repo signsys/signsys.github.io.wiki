@@ -2,3 +2,7 @@ CentOS 6.9에 yum 명령으로 MySQL 5.1 설치
 ```
 $ sudo yum install mysql-server
 ```
+서비스 시작
+```
+$ sudo service mysqld start
+```
