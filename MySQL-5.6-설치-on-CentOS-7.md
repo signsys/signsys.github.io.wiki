@@ -3,5 +3,22 @@ https://shas15.github.io/install-centos-mysql/
 ```
 $ sudo yum install http://dev.mysql.com/get/mysql-community-release-el7-5.noarch.rpm
 $ sudo yum install mysql-community-server
-$ sudo service mysql start
+```
+서비스 시작
+```
+$ sudo service mysqld start
+```
+root 패스워드 설정
+```
+$ mysql_secure_installation
+```
+로컬 접속
+```
+$ mysql -uroot -p
+mysql> show databases;
+```
+부팅 시 자동시작 설정
+```
+$ sudo chkconfig mysqld on
+$ chkconfig --list mysqld
 ```
