@@ -19,6 +19,6 @@ mysql> show databases;
 ```
 부팅 시 자동시작 설정
 ```
-$ sudo chkconfig mysqld on
-$ chkconfig --list mysqld
+$ sudo systemctl enable mysqld.service
+$ systemctl is-enabled mysqld.service
 ```
