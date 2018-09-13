@@ -3,7 +3,7 @@ http://itstudyblog.tistory.com/387
 
 Ubuntu 고정IP 설정
 ```
-$ sudo vi /etc/network/ineterfaces
+$ sudo vi /etc/network/interfaces
 ```
 수정사항
 ```
