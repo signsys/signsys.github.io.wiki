@@ -30,8 +30,14 @@ $ sudo vi sources.list
 vi 바꾸기 명령어 사용하여 sources.list 파일의 repository 변경
 
 ```
-:%s/kr.archive.ubuntu.com/ftp.daumkakao.com/g
-:%s/security.ubuntu.com/ftp.daumkakao.com/g
+:%s/kr.archive.ubuntu.com/mirror.kakao.com/g
+:%s/security.ubuntu.com/mirror.kakao.com/g
+:wq
+```
+또는
+```
+:%s/us.archive.ubuntu.com/mirror.kakao.com/g
+:%s/security.ubuntu.com/mirror.kakao.com/g
 :wq
 ```
 
