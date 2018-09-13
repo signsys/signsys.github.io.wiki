@@ -14,7 +14,10 @@ netmask 255.255.0.0
 gateway 172.16.0.1
 dns-nameservers 8.8.8.8
 ```
-
+네트워크 재시작
+```
+$ sudo systemctl restart networking.service
+```
 
 Ubuntu 저장소(repository) 변경하기
 
