@@ -1,3 +1,6 @@
+설치 참고  
+http://itstudyblog.tistory.com/387  
+
 Ubuntu 고정IP 설정
 ```
 $ sudo vi /etc/network/inetrfaces
