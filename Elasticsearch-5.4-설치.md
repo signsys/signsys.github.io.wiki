@@ -22,5 +22,5 @@ $ vi elasticsearch.yml
 ```
 elasticsearch.yml 내용변경
 ```
-network.host: 111.222.333.444 # 외부만 접속
+network.host: 172.16.1.10     # 서버의 IP에 외부에서만 접속
 network.host: 0.0.0.0         # 내부+외부 접속
