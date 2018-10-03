@@ -1,9 +1,33 @@
-chromedriver와 chromium의 호환되는 버전을 확인해야 한다. 
+참고  
+https://stackoverflow.com/questions/8255929/running-selenium-webdriver-python-bindings-in-chrome/24364290#24364290  
+
+CentOS에 chromium-browser 설치
 ```
-$ chromedriver -version
-$ chromium-browser -version
+$ sudo yum install -y epel-release
+$ sudo yum install -y chromium
 ```
 
-https://stackoverflow.com/questions/8255929/running-selenium-webdriver-python-bindings-in-chrome/24364290#24364290  
-  
+Ubuntu에 chromium-browser 설치
+```
+$ sudo apt-get install chromium-browser
+```
+
+chromedriver와 chromium의 호환되는 버전을 확인해야 한다. 
+```
+$ chromium-browser -version
+$ chromedriver -version
+```
+
+아래 URL에서 호환되는 chromedriver를 확인  
 http://chromedriver.chromium.org/downloads  
+
+아래 URL에서 호환되는 chromedriver를 다운로드  
+http://chromedriver.storage.googleapis.com/index.html  
+
+chromedriver.zip 파일을 압축해제  
+압축해제한 파일을 /usr/bin으로 이동  
+```
+$ sudo mv chromedriver /usr/bin
+$ cd /usr/bin
+$ sudo chmod a+x chromedriver
+```
