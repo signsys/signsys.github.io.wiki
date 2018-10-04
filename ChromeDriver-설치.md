@@ -18,7 +18,7 @@ $ chromium-browser -version
 $ chromedriver -version
 ```
 
-아래 URL에서 호환되는 chromedriver를 확인  
+아래 URL에서 설치된 chromium-browser와 호환되는 chromedriver를 확인  
 http://chromedriver.chromium.org/downloads  
 
 아래 URL에서 호환되는 chromedriver를 다운로드  
