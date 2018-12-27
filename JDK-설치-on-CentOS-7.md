@@ -19,6 +19,18 @@ http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-j
 # cd /usr/bin/
 # ls -al | grep java
 ```
+JAVA_HOME 설정
+```
+$ sudo vi /etc/profile
+```
+내용추가
+```
+export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:bin/javac::")
+```
+환경변수 적용
+```
+$ . /etc/profile
+```
   
 ## OpenJDK 설치
 ```
