@@ -21,7 +21,7 @@ http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-j
 ```
 JAVA_HOME 설정
 ```
-# sudo vi /etc/profile
+# vi /etc/profile
 ```
 내용추가
 ```
