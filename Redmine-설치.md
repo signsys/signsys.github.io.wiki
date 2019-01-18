@@ -76,3 +76,7 @@ $ sudo docker-compose restart
 $ sudo docker exec -it redmine bash
 # rake redmine:load_default_data RAILS_ENV=production
 ~~~
+초기 패스워드
+~~~
+admin / admin
+~~~
