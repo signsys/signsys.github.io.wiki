@@ -1,7 +1,6 @@
 ## Repository를 이용한 Docker 설치  
 
-Docker repository 설정
-
+Docker 설치 및 repository 설정
 ~~~
 $ sudo yum update
 $ sudo yum install -y yum-utils device-mapper-persistent-data lvm2
@@ -9,6 +8,9 @@ $ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/do
 $ sudo yum install -y docker-ce
 $ sudo systemctl start docker
 $ sudo docker run hello-world
+~~~
+부팅 시 Docker 자동시작 설정
+~~~
 $ sudo systemctl enable docker
 ~~~
 Linux에 Docker Compose 설치
