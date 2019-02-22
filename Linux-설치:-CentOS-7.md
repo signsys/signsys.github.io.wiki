@@ -49,4 +49,16 @@ VM을 clone 후  MAC을 확인하여 메모
 # vi /etc/sysconfig/network-scripts/ifcfg-eth0 -> MAC을 수정하고, IP 변경
 # shutdown -r now
 ~~~
-
+방화벽 port 열기
+~~~
+# vi /etc/sysconfig/iptables
+~~~
+열고자 하는 포트를 아래 라인과 같이 추가. (80 & 443 포트 열기)
+~~~
+-A INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT
+-A INPUT -m state --state NEW -m tcp -p tcp --dport 443 -j ACCEPT
+~~~
+수정된 port 반영
+~~~
+# service iptables restart
+~~~
