@@ -54,5 +54,4 @@ VM을 clone 후  MAC을 확인하여 메모
 # lokkit -s http -s https
 # service iptables restart
 # iptables -L -v
-# netstat -tulpn | grep LISTEN
 ~~~
