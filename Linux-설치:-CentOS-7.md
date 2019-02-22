@@ -1,3 +1,4 @@
+# CentOS 7 설치  
 설치 중 화면이 안나오고 검은 화면만 보이는 경우  
 ~~~
 -> choose troubleshooting 선택  
@@ -38,6 +39,14 @@ sudo group에 추가
 $ sudo usermod -aG wheel sigadmin
 ```
 하드디스크 추가  
-http://zero-gravity.tistory.com/297
-
+http://zero-gravity.tistory.com/297  
+.  
+.  
+# CentOS 6 VMware 복제
+VM을 clone 후  MAC을 확인하여 메모
+~~~
+# vi /etc/udev/rules.d/70-persistent-net.rules -> MAC이 일치하는 항목을 eth0로 수정(그 외 모두 삭제)
+# vi /etc/sysconfig/network-scripts/ifcfg-eth0 -> MAC을 수정하고, IP 변경
+# shutdown -r now
+~~~
 
