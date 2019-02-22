@@ -45,7 +45,7 @@ http://zero-gravity.tistory.com/297
 # CentOS 6 VMware 복제
 VM을 clone 후  MAC을 확인하여 메모
 ~~~
-# vi /etc/udev/rules.d/70-persistent-net.rules -> MAC이 일치하는 항목을 eth0로 수정(그 외 모두 삭제)
+# vi /etc/udev/rules.d/70-persistent-net.rules -> MAC 일치 항목 eth0로 수정(나머지 삭제)
 # vi /etc/sysconfig/network-scripts/ifcfg-eth0 -> MAC을 수정하고, IP 변경
 # shutdown -r now
 ~~~
