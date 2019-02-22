@@ -51,15 +51,8 @@ VM을 clone 후  MAC을 확인하여 메모
 ~~~
 방화벽 port 열기
 ~~~
-# vi /etc/sysconfig/iptables
-~~~
-열고자 하는 포트를 아래 라인과 같이 추가. (80 & 443 포트 열기)
-~~~
--A INPUT -m state --state NEW -m tcp -p tcp --dport 80 -j ACCEPT
--A INPUT -m state --state NEW -m tcp -p tcp --dport 443 -j ACCEPT
-~~~
-수정된 port 반영
-~~~
+# lokkit -s http -s https
 # service iptables restart
+# iptables -L -v
 # netstat -tulpn | grep LISTEN
 ~~~
