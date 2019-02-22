@@ -61,4 +61,5 @@ VM을 clone 후  MAC을 확인하여 메모
 수정된 port 반영
 ~~~
 # service iptables restart
+# netstat -tulpn | grep LISTEN
 ~~~
