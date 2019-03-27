@@ -30,7 +30,9 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:bin/javac::")
 ```
 환경변수 적용
 ```
-# . /etc/profile
+# source /etc/profile
+# echo $JAVA_HOME
+# $JAVA_HOME/bin/javac -version
 ```
   
 ## OpenJDK 설치
