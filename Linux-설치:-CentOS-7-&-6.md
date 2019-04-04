@@ -29,15 +29,27 @@ $ sudo firewall-cmd --list-all
 ~~~
 
 user 추가
-```
+~~~
 $ sudo adduser sigadmin
 $ sudo passwd sigadmin
-```
+~~~
 
 sudo group에 추가
-```
+~~~
 $ sudo usermod -aG wheel sigadmin
-```
+~~~
+NAS 마운트
+~~~
+$ id -> uid 및 gid 확인
+$ yum install -y cifs-utils
+$ sudo mkdir /mnt/nas
+$ sudo mount -t cifs //192.168.100.100/Share /mnt/nas -o user=nasid,pass=naspwd,rw,uid=name,gid=name
+~~~
+NAS 자동 마운트
+~~~
+$ vi /et/fstab -> 아래 줄 추가
+//192.168.100.100/Share /mnt/nas cifs user=nasid,pass=naspwd,rw,uid=name,gid=name 0 0
+~~~
 하드디스크 추가  
 http://zero-gravity.tistory.com/297  
 .  
