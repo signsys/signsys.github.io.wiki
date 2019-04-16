@@ -47,7 +47,7 @@ $ sudo mount -t cifs //192.168.100.100/Share /mnt/nas -o user=nasid,pass=naspwd,
 ~~~
 NAS 자동 마운트
 ~~~
-$ vi /et/fstab -> 아래 줄 추가
+$ vi /etc/fstab -> 아래 줄 추가
 //192.168.100.100/Share /mnt/nas cifs user=nasid,pass=naspwd,rw,uid=name,gid=name 0 0
 ~~~
 하드디스크 추가  
