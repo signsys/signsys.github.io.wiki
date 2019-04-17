@@ -51,7 +51,19 @@ $ vi /etc/fstab -> 아래 줄 추가
 //192.168.100.100/Share /mnt/nas cifs user=nasid,pass=naspwd,rw,uid=name,gid=name 0 0
 ~~~
 하드디스크 추가  
-http://zero-gravity.tistory.com/297  
+https://cipleme.tistory.com/3  
+https://linuxhint.com/install_lvm_centos7/  
+~~~
+# yum install lvm2
+# pvcreate /dev/xvdb1
+# pvdisplay
+# vgcreate Data_VG /dev/xvdb1
+# vgdisplay
+# lvcreate -n data -l 100%FREE Data_VG
+# lvdisplay
+# mkfs.ext4 /dev/Data_VG/data
+# mount -t ext4 /dev/Data_VG/data /home
+~~~
 .  
 .  
 # CentOS 6 VMware 복제
