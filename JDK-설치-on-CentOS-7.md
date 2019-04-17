@@ -15,6 +15,8 @@ http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-j
 ```
 # getconf LONG_BIT
 # wget --no-check-certificate --header "Cookie: oraclelicense=accept-securebackup-cookie" "https://download.oracle.com/otn-pub/java/jdk/8u192-b12/750e1c8617c5452694857ad95c3ee230/jdk-8u192-linux-x64.rpm"
+~~~
+~~~
 # yum localinstall jdk-8u192-linux-x64.rpm
 # which java
 # cd /usr/bin/
