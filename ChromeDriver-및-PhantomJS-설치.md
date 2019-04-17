@@ -1,3 +1,4 @@
+# ChromeDriver 및 PhantomJS 설치
 참고  
 https://stackoverflow.com/questions/8255929/running-selenium-webdriver-python-bindings-in-chrome/24364290#24364290  
 
@@ -31,3 +32,12 @@ $ sudo mv chromedriver /usr/bin
 $ cd /usr/bin
 $ sudo chmod a+x chromedriver
 ```
+.  
+.  
+
+# PhantomJS 설치
+PhantomJS 다운로드  
+http://phantomjs.org/download.html  
+ 
+phantomjs-2.1.1-linux-x86_64.tar.bz2 압축풀기  
+/usr/bin 폴더에 복사
