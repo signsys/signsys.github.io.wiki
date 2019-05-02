@@ -38,7 +38,30 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:bin/javac::")
 ~~~
   
 # OpenJDK 설치
+참조한 글  
+https://blog.hanumoka.net/2018/04/30/centOs-20180430-centos-install-jdk/
 ~~~
+# yum list java*jdk-devel
+# yum install java-1.8.0-openjdk-devel.x86_64 -> OpenJDK 1.8 설치
+# javac -version -> 설치확인
+# rpm -qa java*jdk-devel -> 설치확인
 ~~~
-
-
+JAVA 설치 경로 확인
+~~~
+# which javac
+# readlink -f /usr/bin/javac -> javac의 실제 경로 확인
+~~~
+JAVA_HOME 설정
+~~~
+# vi /etc/profile
+~~~
+내용추가
+~~~
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.161-0.b14.el7_4.x86_64
+~~~
+환경변수 적용
+~~~
+# source /etc/profile
+# echo $JAVA_HOME
+# $JAVA_HOME/bin/javac -version
+~~~
