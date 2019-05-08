@@ -27,7 +27,6 @@ $ sudo firewall-cmd --permanent --add-service=mysql
 $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ~~~
-
 user 추가
 ~~~
 $ sudo adduser sigadmin
@@ -63,6 +62,14 @@ https://linuxhint.com/install_lvm_centos7/
 # lvdisplay
 # mkfs.ext4 /dev/Data_VG/data
 # mount -t ext4 /dev/Data_VG/data /home
+~~~
+Apache 설치
+~~~
+# yum install httpd
+# httpd -v
+# systemctl start httpd.service
+# systemctl enable httpd.service
+# systemctl list-unit-files --type=service | grep httpd
 ~~~
 .  
 .  
