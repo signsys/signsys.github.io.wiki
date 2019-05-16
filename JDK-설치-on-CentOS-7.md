@@ -57,7 +57,7 @@ JAVA_HOME 설정
 ~~~
 내용추가
 ~~~
-export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.161-0.b14.el7_4.x86_64
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.212.b04-0.el7_6.x86_64
 ~~~
 환경변수 적용
 ~~~
