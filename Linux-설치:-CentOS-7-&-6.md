@@ -21,9 +21,9 @@ $ sudo firewall-cmd --reload
 ~~~
 방화벽 port 열기(http, https, mysql)
 ~~~
-$ sudo firewall-cmd --permanent --add-service=http
-$ sudo firewall-cmd --permanent --add-service=https
-$ sudo firewall-cmd --permanent --add-service=mysql
+$ sudo firewall-cmd --permanent --zone=public --add-service=http
+$ sudo firewall-cmd --permanent --zone=public --add-service=https
+$ sudo firewall-cmd --permanent --zone=public --add-service=mysql
 $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ~~~
