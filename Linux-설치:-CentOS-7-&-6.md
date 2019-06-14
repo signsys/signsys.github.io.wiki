@@ -69,8 +69,9 @@ Apache 설치
 # httpd -v
 # systemctl start httpd
 # systemctl stop httpd
-# systemctl enable httpd
+# systemctl restart httpd
 # systemctl status httpd
+# systemctl enable httpd
 # systemctl list-unit-files --type=service | grep httpd
 ~~~
 .  
