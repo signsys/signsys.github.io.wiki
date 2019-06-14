@@ -67,8 +67,10 @@ Apache 설치
 ~~~
 # yum install httpd
 # httpd -v
-# systemctl start httpd.service
-# systemctl enable httpd.service
+# systemctl start httpd
+# systemctl stop httpd
+# systemctl enable httpd
+# systemctl status httpd
 # systemctl list-unit-files --type=service | grep httpd
 ~~~
 .  
