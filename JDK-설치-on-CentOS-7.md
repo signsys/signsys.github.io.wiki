@@ -49,7 +49,7 @@ https://blog.hanumoka.net/2018/04/30/centOs-20180430-centos-install-jdk/
 JAVA 설치 경로 확인
 ~~~
 # which javac
-# readlink -f /usr/bin/javac -> javac의 실제 경로 확인
+# readlink -f /bin/javac -> javac의 실제 경로 확인
 ~~~
 JAVA_HOME 설정
 ~~~
