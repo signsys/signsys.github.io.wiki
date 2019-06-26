@@ -9,6 +9,16 @@ sudo PATH 추가(/etc/visudoers 편집)
 ~~~
 $ sudo visudo
 ~~~
+user 추가
+~~~
+$ sudo adduser sigadmin
+$ sudo passwd sigadmin
+~~~
+
+sudo group에 추가
+~~~
+$ sudo usermod -aG wheel sigadmin
+~~~
 IP변경
 ~~~
 $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens33
@@ -26,16 +36,6 @@ $ sudo firewall-cmd --permanent --zone=public --add-service=https
 $ sudo firewall-cmd --permanent --zone=public --add-service=mysql
 $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
-~~~
-user 추가
-~~~
-$ sudo adduser sigadmin
-$ sudo passwd sigadmin
-~~~
-
-sudo group에 추가
-~~~
-$ sudo usermod -aG wheel sigadmin
 ~~~
 NAS 마운트
 ~~~
