@@ -28,7 +28,7 @@ JAVA_HOME 설정
 ~~~
 내용추가
 ~~~
-export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:bin/javac::")
+export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 ~~~
 환경변수 적용
 ~~~
