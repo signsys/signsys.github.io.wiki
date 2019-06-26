@@ -5,6 +5,7 @@ https://dev.mysql.com/doc/mysql-yum-repo-quick-guide/en/
 ```
 $ sudo rpm -Uvh mysql80-community-release-el7-3.noarch.rpm
 $ sudo yum install yum-utils
+$ sudo yum repolist all | grep mysql
 $ sudo yum-config-manager --disable mysql80-community
 $ sudo yum-config-manager --enable mysql56-community
 $ sudo yum install mysql-community-server -y
