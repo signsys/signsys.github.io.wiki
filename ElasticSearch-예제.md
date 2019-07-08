@@ -1,1 +1,0 @@
-http://localhost:9200/gware_bbs/_search?q=subject:서울시&pretty&from=0&size=4&sort=num:desc
