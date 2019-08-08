@@ -1,4 +1,4 @@
-# Elasticsearch 5.4 설치
+# Elasticsearch 5.4 설치 on Ubuntu 16
 Java 8 설치  
 https://zetawiki.com/wiki/%EC%9A%B0%EB%B6%84%ED%88%AC_Java_8_%EC%84%A4%EC%B9%98  
 ~~~
