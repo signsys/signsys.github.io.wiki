@@ -13,7 +13,7 @@ $ sudo usermod -aG wheel sigmoid -> sudo group에 추가
 $ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
 $ sudo firewall-cmd --reload
 ~~~
-Elasticsearch 5.6.16 RPM 다운로드 및 설치  
+RPM 다운로드 및 설치 -> Elasticsearch 5.6.16   
 RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-5-6-16  
 설치경로: /usr/share/elasticsearch  
 ~~~
