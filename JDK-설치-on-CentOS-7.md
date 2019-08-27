@@ -1,4 +1,5 @@
-# Oracle JDK 설치
+# **CentOS 7**
+## Oracle JDK 설치
 참조한 글  
 https://blog.seotory.com/post/2016/08/java-setting-at-centos  
 오라클 JDK 다운로드 페이지  
@@ -36,8 +37,7 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 # echo $JAVA_HOME
 # $JAVA_HOME/bin/javac -version
 ~~~
-  
-# OpenJDK 설치
+## OpenJDK 설치
 참조한 글  
 https://blog.hanumoka.net/2018/04/30/centOs-20180430-centos-install-jdk/
 ~~~
