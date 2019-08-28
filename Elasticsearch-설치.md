@@ -104,3 +104,8 @@ network.host: 0.0.0.0         # 내부+외부 접속
 ~~~
 http://localhost:9200/gware_bbs/_search?q=subject:서울시&pretty&from=0&size=4&sort=num:desc
 ~~~
+
+# Python 라이브러리 설치
+~~~
+$ pip insatll elasticsearch==5.5.3
+~~~
