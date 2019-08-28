@@ -109,3 +109,6 @@ http://localhost:9200/gware_bbs/_search?q=subject:서울시&pretty&from=0&size=4
 ~~~
 $ pip insatll elasticsearch==5.5.3
 ~~~
+
+# JDK가 32bit인 경우, 엘라스틱서치 자바 힙메모리 설정
+> elasticsearch-service.bat manager -> JAVA 탭의 Initail memory poot/Maximum memory pool -> 1024
