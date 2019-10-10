@@ -37,6 +37,11 @@ $ sudo firewall-cmd --permanent --zone=public --add-service=mysql
 $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ~~~
+hostname 설정
+~~~
+$ sudo hostname
+$ sudo hostnamectl set-hostname abc
+~~~
 NAS 마운트
 ~~~
 $ id -> uid 및 gid 확인
