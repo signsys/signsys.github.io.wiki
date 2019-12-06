@@ -5,6 +5,8 @@ https://blog.seotory.com/post/2016/08/java-setting-at-centos
 http://www.oracle.com/technetwork/java/javase/downloads/index.html  
 오라클 JDK 7 다운로드 페이지  
 http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase7-521261.html  
+오라클 JDK 6 설치  
+https://webdevnovice.tistory.com/7  
   
   
 모든 사용자를 위한 java를 설치할 예정이니, root 계정으로 로그인한다.
