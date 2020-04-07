@@ -24,7 +24,7 @@ version: '3.2'
 
 services:
      redmine:
-          image: redmine
+          image: redmine:3.4.4
           restart: always
           container_name: redmine
           ports:
@@ -39,7 +39,7 @@ services:
                REDMINE_DB_DATABASE: redmine
                REDMINE_DB_ENCODING: utf8
      db:
-          image: mysql
+          image: mysql:5.7
           restart: always
           ports:
                - 3306:3306
