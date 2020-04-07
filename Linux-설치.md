@@ -11,8 +11,9 @@ $ sudo visudo
 ~~~
 user 추가
 ~~~
-$ sudo adduser sigadmin
-$ sudo passwd sigadmin
+$ sudo grep /bin/bash /etc/passwd | cut -f1 -d:
+$ sudo adduser name
+$ sudo passwd name
 ~~~
 
 sudo group에 추가
