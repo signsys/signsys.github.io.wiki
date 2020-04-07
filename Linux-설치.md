@@ -19,10 +19,15 @@ sudo group에 추가
 ~~~
 $ sudo usermod -aG wheel sigadmin
 ~~~
-IP변경
+IP변경 - CentOS 7
 ~~~
 $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens33
 $ sudo systemctl restart network
+~~~
+IP변경 - CentOS 8
+~~~
+$ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens160
+$ sudo systemctl restart NetworkManager
 ~~~
 방화벽 port 열기
 ~~~
