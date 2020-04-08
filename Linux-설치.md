@@ -57,6 +57,7 @@ $ vi /etc/fstab -> 아래 줄 추가
 ~~~
 하드디스크 추가  
 https://cipleme.tistory.com/3  
+https://ossian.tistory.com/44  
 https://linuxhint.com/install_lvm_centos7/  
 ~~~
 # yum install lvm2
