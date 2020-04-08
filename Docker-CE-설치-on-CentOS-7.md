@@ -2,8 +2,8 @@
 
 Docker 설치 및 repository 설정
 ~~~
-$ sudo yum update
-$ sudo yum install -y yum-utils device-mapper-persistent-data lvm2
+$ sudo yum -y update
+$ sudo yum install -y yum-utils
 $ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
 $ sudo yum install -y docker-ce
 $ sudo systemctl start docker
