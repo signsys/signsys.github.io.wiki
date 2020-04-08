@@ -101,6 +101,6 @@ VM을 clone 후  MAC을 확인하여 메모
 IP변경 - CentOS 8
 ~~~
 $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens33
-$ sudo systemctl restart NetworkManager
+$ sudo shutdown -r now
 ~~~
 
