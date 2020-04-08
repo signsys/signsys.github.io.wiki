@@ -20,5 +20,3 @@ $ sudo curl -L https://github.com/docker/compose/releases/download/1.20.1/docker
 $ sudo chmod +x /usr/local/bin/docker-compose
 $ docker-compose --version
 ~~~
-
-https://docs.docker.com/install/linux/docker-ce/centos/#set-up-the-repository
