@@ -61,14 +61,19 @@ https://ossian.tistory.com/44
 https://linuxhint.com/install_lvm_centos7/  
 ~~~
 # yum install lvm2
-# pvcreate /dev/xvdb1
+# pvcreate /dev/sdb1
 # pvdisplay
-# vgcreate Data_VG /dev/xvdb1
+# vgcreate vg_data /dev/sdb1
 # vgdisplay
-# lvcreate -n data -l 100%FREE Data_VG
+# lvcreate -n lv_data -l 100%FREE vg_data
 # lvdisplay
-# mkfs.ext4 /dev/Data_VG/data
-# mount -t ext4 /dev/Data_VG/data /home
+# mkfs.ext4 /dev/vg_data/lv_data
+# mount -t ext4 /dev/vg_data/lv_data /srv
+# df -h
+~~~
+부팅 시 자동으로 디스크 읽어줄수 있게 fstab 설정
+~~~
+# vi /etc/fstab
 ~~~
 Apache 설치
 ~~~
