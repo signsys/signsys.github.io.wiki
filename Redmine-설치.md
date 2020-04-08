@@ -1,5 +1,5 @@
 # Redmine 설치
-
+https://hub.docker.com/_/redmine  
 Docker 이미지(Redmine, MySQL) 다운로드
 ~~~
 $ sudo docker pull redmine
