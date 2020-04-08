@@ -74,6 +74,7 @@ https://linuxhint.com/install_lvm_centos7/
 부팅 시 자동으로 디스크 읽어줄수 있게 fstab 설정
 ~~~
 # vi /etc/fstab
+추가 -> /dev/mapper/vg_data-lv_data  /srv  ext4  defaults  0 0
 ~~~
 Apache 설치
 ~~~
