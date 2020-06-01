@@ -55,6 +55,16 @@ NAS 자동 마운트
 $ vi /etc/fstab -> 아래 줄 추가
 //192.168.100.100/Share /mnt/nas cifs user=nasid,pass=naspwd,rw,uid=name,gid=name 0 0
 ~~~
+NAS 마운트(KT cloud NAS)
+~~~
+$ sudo mount.cifs -o user='nasid',password='naspwd',sec=ntlm //nas-ip/nas0003 /mnt/nas
+~~~
+NAS 자동 마운트(KT cloud NAS)
+~~~
+$ vi /etc/fstab -> 아래 줄 추가
+//192.168.100.100/Share /mnt/nas cifs user=nasid,pass=naspwd,rw,uid=name,gid=name 0 0
+~~~
+
 하드디스크 추가  
 https://cipleme.tistory.com/3  
 https://ossian.tistory.com/44  
