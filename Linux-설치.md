@@ -25,6 +25,11 @@ IP변경 - CentOS 7
 $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens33
 $ sudo systemctl restart network
 ~~~
+hostname 설정
+~~~
+$ sudo hostname
+$ sudo hostnamectl set-hostname abc
+~~~
 방화벽 port 열기
 ~~~
 $ sudo firewall-cmd --permanent --zone=public --add-port=3000/tcp
@@ -37,11 +42,6 @@ $ sudo firewall-cmd --permanent --zone=public --add-service=https
 $ sudo firewall-cmd --permanent --zone=public --add-service=mysql
 $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
-~~~
-hostname 설정
-~~~
-$ sudo hostname
-$ sudo hostnamectl set-hostname abc
 ~~~
 NAS 마운트
 ~~~
