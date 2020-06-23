@@ -23,6 +23,12 @@ $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-
 $ sha512sum -c elasticsearch-7.8.0-x86_64.rpm.sha512 
 $ sudo rpm --install elasticsearch-7.8.0-x86_64.rpm
 ~~~
+systemd 자동실행 등록
+~~~
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable elasticsearch.service
+$ sudo systemctl status elasticsearch.service
+~~~
 Elasticsearch API 외부접속 설정
 ~~~
 $ sudo vi /etc/elasticsearch/elasticsearch.yml
