@@ -12,6 +12,7 @@ $ sudo usermod -aG wheel sigmoid -> sudo group에 추가
 ~~~
 $ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
 $ sudo firewall-cmd --reload
+$ sudo firewall-cmd --list-all
 ~~~
 RPM 다운로드 및 설치 -> Elasticsearch 7.8   
 RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-8-0  
