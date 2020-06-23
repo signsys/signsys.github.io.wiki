@@ -82,7 +82,7 @@ $ sudo systemctl status elasticsearch.service
 $ sudo systemctl enable elasticsearch.service
 ~~~
 
-# Elasticsearch 7.8 설치 on CentOS 7
+# Elasticsearch 7.8 archive 설치 on CentOS 7
 Java 8 설치  
 https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
 .  
