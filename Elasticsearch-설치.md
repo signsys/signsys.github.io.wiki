@@ -1,4 +1,4 @@
-# Elasticsearch 5.6 설치 on CentOS 7
+# Elasticsearch 5.6/7.8 설치 on CentOS 7
 Java 8 설치  
 https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
 .  
@@ -20,6 +20,14 @@ RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-5-6-
 $ sudo yum install wget -y
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
 $ sudo rpm --install elasticsearch-5.6.16.rpm
+~~~
+RPM 다운로드 및 설치 -> Elasticsearch 7.8   
+RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-8-0  
+설치경로: /usr/share/elasticsearch  
+~~~
+$ sudo yum install wget -y
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm
+$ sudo rpm --install elasticsearch-7.8.0-x86_64.rpm
 ~~~
 Elasticsearch API 외부접속 설정
 ~~~
