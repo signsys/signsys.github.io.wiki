@@ -35,8 +35,8 @@ $ sudo vi /etc/elasticsearch/elasticsearch.yml
 ~~~
 elasticsearch.yml 내용변경
 ~~~
-network.host: 0.0.0.0         # 내부+외부 접속
-network.host: 172.16.6.6      # 서버의 IP에 외부에서만 접속
+network.host: 0.0.0.0                       --> 내부+외부 접속
+cluster.initial_master_nodes: [172.16.7.23] --> 오류 방지
 ~~~
 서비스 시작/정지/재시작/상태/자동시작등록
 ~~~
@@ -44,7 +44,6 @@ $ sudo systemctl start elasticsearch.service
 $ sudo systemctl stop elasticsearch.service
 $ sudo systemctl restart elasticsearch.service
 $ sudo systemctl status elasticsearch.service
-$ sudo systemctl enable elasticsearch.service
 ~~~
 
 # Elasticsearch 5.6 rpm 설치 on CentOS 7
