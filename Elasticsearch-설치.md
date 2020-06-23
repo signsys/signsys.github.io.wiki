@@ -19,14 +19,14 @@ $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ~~~
 RPM 다운로드 및 설치 -> Elasticsearch 7.8   
-RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-8-0  
+RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-6-2  
 설치경로: /usr/share/elasticsearch  
 ~~~
 $ sudo yum install wget -y
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm.sha512
-$ sha512sum -c elasticsearch-7.8.0-x86_64.rpm.sha512 
-$ sudo rpm --install elasticsearch-7.8.0-x86_64.rpm
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-x86_64.rpm
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-x86_64.rpm.sha512
+$ sha512sum -c elasticsearch-7.6.2-x86_64.rpm.sha512 
+$ sudo rpm --install elasticsearch-7.6.2-x86_64.rpm
 ~~~
 systemd 자동실행 등록
 ~~~
