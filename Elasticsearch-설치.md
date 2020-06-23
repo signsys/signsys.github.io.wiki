@@ -38,7 +38,7 @@ Elasticsearch API 외부접속 설정
 ~~~
 $ sudo vi /etc/elasticsearch/elasticsearch.yml
 ~~~
-elasticsearch.yml 내용변경
+--> elasticsearch.yml 변경 내용
 ~~~
 network.host: 0.0.0.0                       --> 내부+외부 접속
 cluster.initial_master_nodes: [172.16.7.23] --> 오류 방지
