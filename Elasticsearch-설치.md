@@ -1,40 +1,3 @@
-# Elasticsearch 7.8 설치 on CentOS 7
-Java 8 설치  
-https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
-.  
-user "sigmoid" 추가
-~~~
-$ sudo adduser sigmoid
-$ sudo passwd sigmoid
-$ sudo usermod -aG wheel sigmoid -> sudo group에 추가
-~~~
-방화벽 port 열기
-~~~
-$ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
-$ sudo firewall-cmd --reload
-~~~
-.tar.gz archive 다운로드 및 설치
-~~~
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-linux-x86_64.tar.gz
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512
-$ sha512sum -c elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512 
-$ tar -xzf elasticsearch-7.8.0-linux-x86_64.tar.gz
-~~~
-API 외부접속 설정 -> elasticsearch.yml 내용변경
-~~~
-$ cd ~/elasticsearch-7.8.0
-$ vi ./config/elasticsearch.yml
-network.host: 0.0.0.0         # 내부+외부 접속
-network.host: 172.16.6.6      # 서버의 IP에 외부에서만 접속
-~~~
-데몬으로 실행
-~~~
-$ cd ~/elasticsearch-7.8.0/ 
-$ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
-$ netstat -ntlp | grep :9200
-$ curl 'http://localhost:9200/'
-$ pkill -F pid  --> 프로세스 종료
-~~~
 # Elasticsearch 5.6 설치 on CentOS 7
 Java 8 설치  
 https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
@@ -74,6 +37,44 @@ $ sudo systemctl stop elasticsearch.service
 $ sudo systemctl restart elasticsearch.service
 $ sudo systemctl status elasticsearch.service
 $ sudo systemctl enable elasticsearch.service
+~~~
+
+# Elasticsearch 7.8 설치 on CentOS 7
+Java 8 설치  
+https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
+.  
+user "sigmoid" 추가
+~~~
+$ sudo adduser sigmoid
+$ sudo passwd sigmoid
+$ sudo usermod -aG wheel sigmoid -> sudo group에 추가
+~~~
+방화벽 port 열기
+~~~
+$ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
+$ sudo firewall-cmd --reload
+~~~
+.tar.gz archive 다운로드 및 설치
+~~~
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-linux-x86_64.tar.gz
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512
+$ sha512sum -c elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512 
+$ tar -xzf elasticsearch-7.8.0-linux-x86_64.tar.gz
+~~~
+API 외부접속 설정 -> elasticsearch.yml 내용변경
+~~~
+$ cd ~/elasticsearch-7.8.0
+$ vi ./config/elasticsearch.yml
+network.host: 0.0.0.0         # 내부+외부 접속
+network.host: 172.16.6.6      # 서버의 IP에 외부에서만 접속
+~~~
+데몬으로 실행
+~~~
+$ cd ~/elasticsearch-7.8.0/ 
+$ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
+$ netstat -ntlp | grep :9200
+$ curl 'http://localhost:9200/'
+$ pkill -F pid  --> 프로세스 종료
 ~~~
 
 # Elasticsearch 5.4 설치 on Ubuntu 16
