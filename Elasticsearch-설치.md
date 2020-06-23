@@ -19,7 +19,12 @@ $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512
 $ sha512sum -c elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512 
 $ tar -xzf elasticsearch-7.8.0-linux-x86_64.tar.gz
+~~~
+데몬으로 실행
+~~~
 $ cd elasticsearch-7.8.0/ 
+$ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
+$ pkill -F pid  --> 프로세스 종료
 ~~~
 # Elasticsearch 5.6 설치 on CentOS 7
 Java 8 설치  
