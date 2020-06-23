@@ -25,6 +25,7 @@ $ tar -xzf elasticsearch-7.8.0-linux-x86_64.tar.gz
 $ cd elasticsearch-7.8.0/ 
 $ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
 $ netstat -ntlp | grep :9200
+$ curl 'http://localhost:9200/'
 $ pkill -F pid  --> 프로세스 종료
 ~~~
 # Elasticsearch 5.6 설치 on CentOS 7
