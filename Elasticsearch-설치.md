@@ -27,6 +27,8 @@ RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-8-
 ~~~
 $ sudo yum install wget -y
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm.sha512
+$ sha512sum -c elasticsearch-7.8.0-x86_64.rpm.sha512 
 $ sudo rpm --install elasticsearch-7.8.0-x86_64.rpm
 ~~~
 Elasticsearch API 외부접속 설정
