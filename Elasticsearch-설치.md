@@ -1,4 +1,4 @@
-# Elasticsearch 5.6/7.8 설치 on CentOS 7
+# Elasticsearch 5.6 or 7.8 설치 on CentOS 7
 Java 8 설치  
 https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
 .  
