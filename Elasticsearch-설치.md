@@ -20,9 +20,16 @@ $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-
 $ sha512sum -c elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512 
 $ tar -xzf elasticsearch-7.8.0-linux-x86_64.tar.gz
 ~~~
+API 외부접속 설정 -> elasticsearch.yml 내용변경
+~~~
+$ cd ~/elasticsearch-7.8.0
+$ sudo vi ./config/elasticsearch.yml
+network.host: 0.0.0.0         # 내부+외부 접속
+network.host: 172.16.6.6      # 서버의 IP에 외부에서만 접속
+~~~
 데몬으로 실행
 ~~~
-$ cd elasticsearch-7.8.0/ 
+$ cd ~/elasticsearch-7.8.0/ 
 $ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
 $ netstat -ntlp | grep :9200
 $ curl 'http://localhost:9200/'
