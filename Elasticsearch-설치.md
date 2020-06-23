@@ -1,4 +1,47 @@
-# Elasticsearch 5.6 or 7.8 설치 on CentOS 7
+# Elasticsearch 7.8 rpm 설치 on CentOS 7
+Java 8 설치  
+https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
+.  
+user "sigmoid" 추가
+~~~
+$ sudo adduser sigmoid
+$ sudo passwd sigmoid
+$ sudo usermod -aG wheel sigmoid -> sudo group에 추가
+~~~
+방화벽 port 열기
+~~~
+$ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
+$ sudo firewall-cmd --reload
+~~~
+RPM 다운로드 및 설치 -> Elasticsearch 7.8   
+RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-8-0  
+설치경로: /usr/share/elasticsearch  
+~~~
+$ sudo yum install wget -y
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm.sha512
+$ sha512sum -c elasticsearch-7.8.0-x86_64.rpm.sha512 
+$ sudo rpm --install elasticsearch-7.8.0-x86_64.rpm
+~~~
+Elasticsearch API 외부접속 설정
+~~~
+$ sudo vi /etc/elasticsearch/elasticsearch.yml
+~~~
+elasticsearch.yml 내용변경
+~~~
+network.host: 0.0.0.0         # 내부+외부 접속
+network.host: 172.16.6.6      # 서버의 IP에 외부에서만 접속
+~~~
+서비스 시작/정지/재시작/상태/자동시작등록
+~~~
+$ sudo systemctl start elasticsearch.service
+$ sudo systemctl stop elasticsearch.service
+$ sudo systemctl restart elasticsearch.service
+$ sudo systemctl status elasticsearch.service
+$ sudo systemctl enable elasticsearch.service
+~~~
+
+# Elasticsearch 5.6 rpm 설치 on CentOS 7
 Java 8 설치  
 https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
 .  
@@ -20,16 +63,6 @@ RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-5-6-
 $ sudo yum install wget -y
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-5.6.16.rpm
 $ sudo rpm --install elasticsearch-5.6.16.rpm
-~~~
-RPM 다운로드 및 설치 -> Elasticsearch 7.8   
-RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-8-0  
-설치경로: /usr/share/elasticsearch  
-~~~
-$ sudo yum install wget -y
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-x86_64.rpm.sha512
-$ sha512sum -c elasticsearch-7.8.0-x86_64.rpm.sha512 
-$ sudo rpm --install elasticsearch-7.8.0-x86_64.rpm
 ~~~
 Elasticsearch API 외부접속 설정
 ~~~
