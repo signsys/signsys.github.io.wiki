@@ -1,4 +1,6 @@
 # Elasticsearch 7.8 rpm 설치 on CentOS 7
+참조  
+https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html#rpm-running-systemd  
 Java 8 설치  
 https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
 https://www.elastic.co/kr/support/matrix?fbclid=IwAR1JSdHwFECsICWLkM_6nmKf9LJVyCAKta1DjnADp0imX7faO9VWuFsR7D8#matrix_jvm  
