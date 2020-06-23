@@ -1,4 +1,4 @@
-# Elasticsearch 7.8 rpm 설치 on CentOS 7
+# Elasticsearch 7.6.2 rpm 설치 on CentOS 7
 참조  
 https://www.elastic.co/guide/en/elasticsearch/reference/current/rpm.html#rpm-running-systemd  
 Java 8 설치  
