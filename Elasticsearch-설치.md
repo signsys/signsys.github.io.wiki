@@ -23,7 +23,7 @@ $ tar -xzf elasticsearch-7.8.0-linux-x86_64.tar.gz
 API 외부접속 설정 -> elasticsearch.yml 내용변경
 ~~~
 $ cd ~/elasticsearch-7.8.0
-$ sudo vi ./config/elasticsearch.yml
+$ vi ./config/elasticsearch.yml
 network.host: 0.0.0.0         # 내부+외부 접속
 network.host: 172.16.6.6      # 서버의 IP에 외부에서만 접속
 ~~~
