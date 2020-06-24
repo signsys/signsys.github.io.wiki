@@ -12,9 +12,13 @@ https://www.slideshare.net/ssuserc227d5/20150714-50489386
 # firewall-cmd --reload
 # firewall-cmd --list-all
 ~~~
-cubrid 계정 만들기
+cubrid 계정 만들기 및 라이브러리 설치 확인
 ~~~
 # useradd cubrid
 # passwd cubrid
 # su - cubrid
+$ rpm -qa | grep glibc
+$ rpm -qa | grep curses
+$ rpm -qa | grep gcrypt
+$ rpm -qa | grep stdc++
 ~~~
