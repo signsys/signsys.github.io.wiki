@@ -12,3 +12,9 @@ https://www.slideshare.net/ssuserc227d5/20150714-50489386
 # firewall-cmd --reload
 # firewall-cmd --list-all
 ~~~
+cubrid 계정 만들기
+~~~
+# useradd cubrid
+# passwd cubrid
+# su - cubrid
+~~~
