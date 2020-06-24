@@ -34,10 +34,11 @@ $ rpm -qa | grep curses
 $ rpm -qa | grep gcrypt
 $ rpm -qa | grep stdc++
 ~~~
-Cubrid 엔진 다운로드 -> Cubrid 10.2.1  
+Cubrid 엔진 다운로드 및 설치 -> Cubrid 10.2.1  
 파일: http://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh  
 ~~~
 $ mkdir cubrid
 $ cd cubrid
 $ wget http://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh
+$ sh ./CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh
 ~~~
