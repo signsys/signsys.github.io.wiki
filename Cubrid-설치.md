@@ -2,18 +2,15 @@
 참조  
 https://www.cubrid.org/manual/en/10.0/install.html#installing-and-running-cubrid-on-linux  
 .  
-방화벽 port 열기
+방화벽 port 열기 및 wget 설치하기
 ~~~
-# firewall-cmd --permanent --zone=public --add-port=8001/tcp --> Cubrid Manager 용
-# firewall-cmd --permanent --zone=public --add-port=8002/tcp --> Cubrid Manager 용
-# firewall-cmd --permanent --zone=public --add-port=30000/tcp --> Cubrid Brocker 용
-# firewall-cmd --permanent --zone=public --add-port=33000/tcp --> Cubrid Brocker 용
-# firewall-cmd --reload
-# firewall-cmd --list-all
-~~~
-wget 설치하기
-~~~
-# yum install wget -y
+$ sudo firewall-cmd --permanent --zone=public --add-port=8001/tcp --> Cubrid Manager 용
+$ sudo firewall-cmd --permanent --zone=public --add-port=8002/tcp --> Cubrid Manager 용
+$ sudo firewall-cmd --permanent --zone=public --add-port=30000/tcp --> Cubrid Brocker 용
+$ sudo firewall-cmd --permanent --zone=public --add-port=33000/tcp --> Cubrid Brocker 용
+$ sudo firewall-cmd --reload
+$ sudo firewall-cmd --list-all
+$ sudo yum install wget -y
 ~~~
 hosts 파일 설정하기
 ~~~
