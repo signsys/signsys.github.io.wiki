@@ -30,9 +30,14 @@ cubrid 계정 비번 변경
 ~~~
 $ sudo passwd cubrid
 ~~~
+demodb 생성 --> **logout 후 cubrid 계정으로 login 필수**
+~~~
+$ sh /opt/cubrid/demo/make_cubrid_demo.sh
+~~~
 Cubrid 시작/정지 --> **logout 후 cubrid 계정으로 login 필수**
 ~~~
-$ cubrid service start
-$ cubrid service stop
-$ cubrid service restart
+$ cubrid service start     --> 시작
+$ cubrid service stop      --> 정지
+$ cubrid service restart   --> 재시작
+$ cubrid service status    --> 상태
 ~~~
