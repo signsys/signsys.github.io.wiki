@@ -12,6 +12,10 @@ https://www.slideshare.net/ssuserc227d5/20150714-50489386
 # firewall-cmd --reload
 # firewall-cmd --list-all
 ~~~
+wget 설치하기
+~~~
+# yum install wget -y
+~~~
 hosts 파일 설정하기
 ~~~
 # /etc/hosts
