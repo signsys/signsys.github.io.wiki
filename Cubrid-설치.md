@@ -26,3 +26,13 @@ $ sudo yum install wget -y
 $ wget http://ftp.cubrid.org/CUBRID_Engine/10.2.1/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.rpm
 $ sudo yum localinstall CUBRID-10.2.1.8849-de852d6-Linux.x86_64.rpm -y
 ~~~
+cubrid 계정 비번 변경
+~~~
+$ sudo passwd cubrid
+~~~
+Cubrid 시작/정지 --> **logout 후 cubrid 계정으로 login 필수**
+~~~
+$ cubrid service start
+$ cubrid service stop
+$ cubrid service restart
+~~~
