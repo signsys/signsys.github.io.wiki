@@ -12,6 +12,14 @@ $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 $ sudo yum install wget -y
 ~~~
+설치 전 확인 사항
+~~~
+$ rpm -qa | grep glibc
+$ rpm -qa | grep curses
+$ rpm -qa | grep gcrypt
+$ rpm -qa | grep stdc++
+~~~
+
 hosts 파일 설정하기
 ~~~
 # /etc/hosts
@@ -19,16 +27,6 @@ hosts 파일 설정하기
 --> hosts 파일에 추가할 내용
 ~~~
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 **Cubrid01**
-~~~
-cubrid 계정 만들기 및 라이브러리 설치 확인
-~~~
-# useradd cubrid
-# passwd cubrid
-# su - cubrid
-$ rpm -qa | grep glibc
-$ rpm -qa | grep curses
-$ rpm -qa | grep gcrypt
-$ rpm -qa | grep stdc++
 ~~~
 Cubrid 엔진 다운로드 및 설치 -> Cubrid 10.2.1  
 파일: http://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh  
