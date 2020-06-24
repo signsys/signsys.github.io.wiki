@@ -1,7 +1,6 @@
 # Cubrid 10.2.1 on CentOS 7
 참조  
-https://www.cubrid.com/index.php?mid=tutorial&category=3793477&document_srl=3794148  
-https://www.slideshare.net/ssuserc227d5/20150714-50489386  
+https://www.cubrid.org/manual/en/10.0/install.html#installing-and-running-cubrid-on-linux  
 .  
 방화벽 port 열기
 ~~~
