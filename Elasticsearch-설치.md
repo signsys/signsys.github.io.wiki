@@ -43,12 +43,16 @@ $ sudo vi /etc/elasticsearch/elasticsearch.yml
 network.host: 0.0.0.0                       --> 내부+외부 접속
 cluster.initial_master_nodes: [172.16.7.23] --> 오류 방지
 ~~~
-서비스 시작/정지/재시작/상태/자동시작등록
+서비스 시작/정지/재시작/상태
 ~~~
 $ sudo systemctl start elasticsearch.service
 $ sudo systemctl stop elasticsearch.service
 $ sudo systemctl restart elasticsearch.service
 $ sudo systemctl status elasticsearch.service
+~~~
+설치확인
+~~~
+$ curl -XGET 'localhost:9200'
 ~~~
 
 # Elasticsearch 5.6 rpm 설치 on CentOS 7
