@@ -12,6 +12,14 @@ https://www.slideshare.net/ssuserc227d5/20150714-50489386
 # firewall-cmd --reload
 # firewall-cmd --list-all
 ~~~
+hosts 파일 설정하기
+~~~
+# /etc/hosts
+~~~
+--> host 파일 수정내용
+~~~
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 **Cubrid01**
+~~~
 cubrid 계정 만들기 및 라이브러리 설치 확인
 ~~~
 # useradd cubrid
