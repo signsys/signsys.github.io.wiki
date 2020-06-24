@@ -2,7 +2,14 @@
 참조  
 https://www.cubrid.org/manual/en/10.0/install.html#installing-and-running-cubrid-on-linux  
 .  
-방화벽 port 열기 및 wget 설치하기
+설치 전 확인 사항
+~~~
+$ rpm -qa | grep glibc
+$ rpm -qa | grep curses
+$ rpm -qa | grep gcrypt
+$ rpm -qa | grep stdc++
+~~~
+방화벽 port 열기
 ~~~
 $ sudo firewall-cmd --permanent --zone=public --add-port=8001/tcp --> Cubrid Manager 용
 $ sudo firewall-cmd --permanent --zone=public --add-port=8002/tcp --> Cubrid Manager 용
@@ -12,27 +19,11 @@ $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 $ sudo yum install wget -y
 ~~~
-설치 전 확인 사항
+RPM 다운로드 및 설치 -> Cubrid 10.2.1(64bit)   
+RPM 파일: http://ftp.cubrid.org/CUBRID_Engine/10.2.1/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.rpm  
+설치경로: /opt/cubrid  
 ~~~
-$ rpm -qa | grep glibc
-$ rpm -qa | grep curses
-$ rpm -qa | grep gcrypt
-$ rpm -qa | grep stdc++
-~~~
-
-hosts 파일 설정하기
-~~~
-# /etc/hosts
-~~~
---> hosts 파일에 추가할 내용
-~~~
-127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 **Cubrid01**
-~~~
-Cubrid 엔진 다운로드 및 설치 -> Cubrid 10.2.1  
-파일: http://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh  
-~~~
-$ mkdir cubrid
-$ cd cubrid
-$ wget http://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh
-$ sh ./CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh
+$ sudo yum install wget -y
+$ wget http://ftp.cubrid.org/CUBRID_Engine/10.2.1/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.rpm
+$ sudo yum localinstall CUBRID-10.2.1.8849-de852d6-Linux.x86_64.rpm -y
 ~~~
