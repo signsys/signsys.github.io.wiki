@@ -20,7 +20,7 @@ hosts 파일 설정하기
 ~~~
 # /etc/hosts
 ~~~
---> host 파일 수정내용
+--> hosts 파일에 추가할 내용
 ~~~
 127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4 **Cubrid01**
 ~~~
