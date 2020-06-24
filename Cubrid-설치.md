@@ -1,4 +1,4 @@
-# Cubrid 10.2.1 on CentOS 7
+# Cubrid 10.2.1 설치 on CentOS 7
 참조  
 https://www.cubrid.org/manual/en/10.0/install.html#installing-and-running-cubrid-on-linux  
 .  
