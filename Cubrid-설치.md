@@ -1,4 +1,4 @@
-# Cubrid 10.2 on CentOS 7
+# Cubrid 10.2.1 on CentOS 7
 참조  
 https://www.cubrid.com/index.php?mid=tutorial&category=3793477&document_srl=3794148  
 https://www.slideshare.net/ssuserc227d5/20150714-50489386  
@@ -33,4 +33,11 @@ $ rpm -qa | grep glibc
 $ rpm -qa | grep curses
 $ rpm -qa | grep gcrypt
 $ rpm -qa | grep stdc++
+~~~
+Cubrid 엔진 다운로드 -> Cubrid 10.2.1  
+파일: http://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh  
+~~~
+$ mkdir cubrid
+$ cd cubrid
+$ wget http://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.sh
 ~~~
