@@ -17,7 +17,6 @@ $ sudo firewall-cmd --permanent --zone=public --add-port=30000/tcp --> Cubrid Br
 $ sudo firewall-cmd --permanent --zone=public --add-port=33000/tcp --> Cubrid Brocker 용
 $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
-$ sudo yum install wget -y
 ~~~
 RPM 다운로드 및 설치 -> Cubrid 10.2.1(64bit)   
 RPM 파일: http://ftp.cubrid.org/CUBRID_Engine/10.2.1/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.rpm  
