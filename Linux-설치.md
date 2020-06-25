@@ -5,7 +5,7 @@
 -> Install CentOS 7 in basic graphics mode 선택  
 ~~~
 sudo PATH 추가(/etc/visudoers 편집)  
-수정: Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin**:/usr/local/sbin:/usr/local/bin**
+수정: Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin -> **_:/usr/local/sbin:/usr/local/bin_** 추가함
 ~~~
 $ sudo visudo
 ~~~
@@ -96,6 +96,19 @@ Apache 설치
 # systemctl status httpd
 # systemctl enable httpd
 # systemctl list-unit-files --type=service | grep httpd
+~~~
+yum 망분리 설치 -> --downloadonly 옵션 사용  
+참조: https://qastack.kr/unix/259640/how-to-use-yum-to-get-all-rpms-required-for-offline-use  
+참조: http://pseg.or.kr/pseg/infouse/9697  
+~~~
+# yum install yum-plugin-downloadonly yum-utils createrepo
+# mkdir /var/tmp/httpd
+# mkdir /var/tmp/httpd-installroot
+# yum install --downloadonly --installroot=/var/tmp/httpd-installroot --releasever=7 --downloaddir=/var/tmp/httpd httpd
+# createrepo --database /var/tmp/httpd
+# rm -rf /var/tmp/httpd-installroot
+# vi /etc/yum.repos.d/offline-httpd.repo
+# repoclosure --repoid=offline-httpd
 ~~~
 .  
 .  
