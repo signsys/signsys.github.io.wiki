@@ -1,6 +1,6 @@
 # MySQL 5.6 or 5.7 설치 on CentOS 7
 CentOS 7에 MySQL 5.6 설치(CentOS7부터 MariaDB가 MySQL을 대체)  
-https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html
+https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
 .  
 MySQL Yum Repository 추가
 ~~~
