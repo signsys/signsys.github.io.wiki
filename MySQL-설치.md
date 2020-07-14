@@ -40,7 +40,7 @@ mysql> show databases;
 ~~~
 패스워드 변경
 ~~~
-mysql> ALTER USER 'root'@'localhost' IDENTIFIED BY 'dlsheltm'; -> 패스워드 변경
+mysql> ALTER USER 'root'@'localhost' IDENTIFIED BY '패스워드'; -> 패스워드 변경
 mysql> SHOW VARIABLES LIKE 'validate_password%'; -> 패스워드 정책 확인
 mysql> SET GLOBAL validate_password_policy=LOW; -> 패스워드 정책 변경
 ~~~
