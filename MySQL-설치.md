@@ -1,4 +1,4 @@
-# MySQL 5.6 or 5.7 설치 on CentOS 7
+# MySQL 5.6/5.7/8.0 설치 on CentOS 7
 CentOS 7에 MySQL 5.6 설치(CentOS7부터 MariaDB가 MySQL을 대체)  
 https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
 .  
@@ -8,7 +8,7 @@ $ sudo yum install -y wget
 $ wget https://dev.mysql.com/get/mysql80-community-release-el7-3.noarch.rpm
 $ sudo yum localinstall -y mysql80-community-release-el7-3.noarch.rpm
 ~~~
-Release Series 선택
+Release Series 선택 -> 5.6/5.7 경우
 ~~~
 $ sudo yum repolist all | grep mysql
 $ sudo yum-config-manager --disable mysql80-community -> 8.0 선택 해제
