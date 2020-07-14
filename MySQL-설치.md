@@ -53,7 +53,7 @@ $ systemctl is-enabled mysqld.service
 ***
 # MySQL 5.6/5.7 설치 on CentOS 7 (RPM 설치)
 참조: https://sparkdia.tistory.com/11  
-다운로드: https://dev.mysql.com/downloads/mysql/
+다운로드: https://dev.mysql.com/downloads/mysql/  
 .  
 RPM 다운로드
 ~~~
