@@ -32,13 +32,13 @@ mysql> show databases;
 $ sudo systemctl enable mysqld.service
 $ systemctl is-enabled mysqld.service
 ~~~
-
+.  
 ***
 # MySQL 5.7 설치 on CentOS 7
 CentOS 7.8에 MySQL 5.7 설치(CentOS7부터 MariaDB가 MySQL을 대체)  
 https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
 .  
-.  
+***
 # MySQL 5.1 설치 on CentOS 6
 CentOS 6.9에 yum 명령으로 MySQL 5.1 설치  
 https://zetawiki.com/wiki/CentOS_MySQL_%EC%84%A4%EC%B9%98
