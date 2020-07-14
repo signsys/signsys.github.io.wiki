@@ -33,10 +33,9 @@ $ sudo systemctl restart mysqld
 $ sudo systemctl status mysqld
 $ sudo systemctl enable mysqld
 ~~~
-root 패스워드
+root 임시 패스워드 찾기
 ~~~
-$ sudo grep 'temporary password' /var/log/mysqld.log -> 임시 패스워드 찾기
-$ mysql_secure_installation -> 패스워드 재설정
+$ sudo grep 'temporary password' /var/log/mysqld.log
 ~~~
 로컬 접속
 ~~~
@@ -45,9 +44,9 @@ mysql> show databases;
 ~~~
 패스워드 변경
 ~~~
+mysql> ALTER USER 'root'@'localhost' IDENTIFIED BY 'dlsheltm'; -> 패스워드 변경
 mysql> SHOW VARIABLES LIKE 'validate_password%'; -> 패스워드 정책 확인
 mysql> SET GLOBAL validate_password_policy=LOW; -> 패스워드 정책 변경
-mysql> ALTER USER 'root'@'localhost' IDENTIFIED BY 'dlsheltm'; -> 패스워드 변경
 ~~~
 부팅 시 자동시작 설정
 ~~~
