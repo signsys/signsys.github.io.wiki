@@ -9,15 +9,20 @@ $ sudo yum install -y yum-utils
 $ wget https://dev.mysql.com/get/mysql80-community-release-el7-3.noarch.rpm
 $ sudo yum localinstall -y mysql80-community-release-el7-3.noarch.rpm
 ~~~
-Release Series 선택 -> 5.6/5.7 경우
+Release Series 선택 -> MySQL 5.6/5.7 경우
 ~~~
 $ sudo yum repolist all | grep mysql
 $ sudo yum-config-manager --disable mysql80-community -> 8.0 선택 해제
 $ sudo yum-config-manager --enable mysql56-community -> 5.6 선택
 $ sudo yum-config-manager --enable mysql57-community -> 5.7 선택
 ~~~
+Default MySQL Module 해제 -> CentOS 8 경우
 ~~~
-$ sudo yum install mysql-community-server -y
+$ sudo yum module disable mysql
+~~~
+MySQL 설치
+~~~
+$ sudo yum install -y mysql-community-server
 ~~~
 서비스 시작/정지/재시작/상태/자동시작등록
 https://shas15.github.io/install-centos-mysql/  
