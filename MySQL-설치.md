@@ -33,9 +33,10 @@ $ sudo systemctl restart mysqld
 $ sudo systemctl status mysqld
 $ sudo systemctl enable mysqld
 ~~~
-root 패스워드 설정
+root 패스워드
 ~~~
-$ mysql_secure_installation
+$ sudo grep 'temporary password' /var/log/mysqld.log -> 임시 패스워드 찾기
+$ mysql_secure_installation -> 패스워드 재설정
 ~~~
 로컬 접속
 ~~~
