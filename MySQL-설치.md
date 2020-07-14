@@ -24,7 +24,7 @@ MySQL 설치
 ~~~
 $ sudo yum install -y mysql-community-server
 ~~~
-서비스 시작/정지/재시작/상태/자동시작등록
+서비스 시작/정지/재시작/상태/자동시작등록  
 https://shas15.github.io/install-centos-mysql/  
 ~~~
 $ sudo systemctl start mysqld
