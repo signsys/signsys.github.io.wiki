@@ -14,7 +14,7 @@ Release Series 선택 -> 5.6/5.7 경우
 $ sudo yum repolist all | grep mysql
 $ sudo yum-config-manager --disable mysql80-community -> 8.0 선택 해제
 $ sudo yum-config-manager --enable mysql56-community -> 5.6 선택
-$ sudo yum-config-manager --enable mysql56-community -> 5.7 선택
+$ sudo yum-config-manager --enable mysql57-community -> 5.7 선택
 ~~~
 ~~~
 $ sudo yum install mysql-community-server -y
