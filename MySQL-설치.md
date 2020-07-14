@@ -4,9 +4,9 @@ https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html
 .  
 MySQL Yum Repository 추가
 ~~~
-$ sudo yum install wget -y
+$ sudo yum install -y wget
 $ wget https://dev.mysql.com/get/mysql80-community-release-el7-3.noarch.rpm
-$ sudo yum localinstall mysql80-community-release-el7-3.noarch.rpm
+$ sudo yum localinstall -y mysql80-community-release-el7-3.noarch.rpm
 ~~~
 Release Series 선택
 ~~~
