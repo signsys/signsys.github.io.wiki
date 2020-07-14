@@ -1,3 +1,27 @@
+# MySQL 5.6 설치 on CentOS 7 (RPM 설치)
+참조: https://sparkdia.tistory.com/11  
+다운로드: https://dev.mysql.com/downloads/mysql/  
+.  
+RPM 다운로드 및 설치
+~~~
+$ sudo yum install -y wget
+$ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.49-1.el7.x86_64.rpm-bundle.tar
+$ tar xvf MySQL-5.6.49-1.el7.x86_64.rpm-bundle.tar
+$ sudo yum -y localinstall mysql-community-*
+~~~
+***
+# MySQL 5.7 설치 on CentOS 7 (RPM 설치)
+참조: https://sparkdia.tistory.com/11  
+다운로드: https://dev.mysql.com/downloads/mysql/  
+.  
+RPM 다운로드 및 설치
+~~~
+$ sudo yum install -y wget
+$ wget https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.31-1.el7.x86_64.rpm-bundle.tar
+$ tar xvf mysql-5.7.31-1.el7.x86_64.rpm-bundle.tar
+$ sudo yum -y localinstall mysql-community-*
+~~~
+***
 # MySQL 5.6/5.7 설치 on CentOS 7 (Yum Repository 방식)
 CentOS 7에 MySQL 5.6 설치(CentOS7부터 MariaDB가 MySQL을 대체)  
 https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
@@ -20,6 +44,8 @@ MySQL 설치
 ~~~
 $ sudo yum install -y mysql-community-server
 ~~~
+***
+# MySQL 설치 후 설정
 서비스 시작/정지/재시작/상태/자동시작등록  
 https://shas15.github.io/install-centos-mysql/  
 ~~~
@@ -50,16 +76,6 @@ $ sudo systemctl enable mysqld.service
 $ systemctl is-enabled mysqld.service
 ~~~
 .  
-***
-# MySQL 5.6/5.7 설치 on CentOS 7 (RPM 설치)
-참조: https://sparkdia.tistory.com/11  
-다운로드: https://dev.mysql.com/downloads/mysql/  
-.  
-RPM 다운로드
-~~~
-$ sudo yum install -y wget
-$ wget https://dev.mysql.com/get/Downloads/MySQL-5.7/mysql-5.7.31-1.el7.x86_64.rpm-bundle.tar
-~~~
 ***
 # MySQL 5.1 설치 on CentOS 6
 CentOS 6.9에 yum 명령으로 MySQL 5.1 설치  
