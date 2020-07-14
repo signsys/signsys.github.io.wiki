@@ -1,5 +1,4 @@
 # MySQL 5.6 설치 on CentOS 7
-
 CentOS 7.5에 MySQL 5.6 설치(CentOS7부터 MariaDB가 MySQL을 대체)  
 https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html
 ~~~
@@ -33,6 +32,11 @@ mysql> show databases;
 $ sudo systemctl enable mysqld.service
 $ systemctl is-enabled mysqld.service
 ~~~
+.  
+.  
+# MySQL 5.6 설치 on CentOS 7
+CentOS 7.5에 MySQL 5.6 설치(CentOS7부터 MariaDB가 MySQL을 대체)  
+https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html
 .  
 .  
 # MySQL 5.1 설치 on CentOS 6
