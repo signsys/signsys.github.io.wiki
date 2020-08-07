@@ -1,3 +1,20 @@
+# Anaconda 설치
+Anaconda Installer 다운로드: https://repo.anaconda.com/archive/
+~~~
+$ sudo yum install -y wget
+$ sudo yum install -y bzip2   --> bzip2 설치
+$ mkdir Downloads
+$ cd Downloads
+$ wget https://repo.anaconda.com/archive/Anaconda3-5.2.0-Linux-x86_64.sh
+$ bash Anaconda3-2020.02-Linux-x86_64.sh
+~~~
+
+***
+
+# Jupyter Notebook 설치
+
+***
+
 # ChromeDriver 및 PhantomJS 설치
 참고  
 https://stackoverflow.com/questions/8255929/running-selenium-webdriver-python-bindings-in-chrome/24364290#24364290  
