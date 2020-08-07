@@ -21,6 +21,9 @@ $ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.4/docke
 $ sudo chmod +x /usr/local/bin/docker-compose
 $ docker-compose --version
 ~~~
+
+***
+
 # Docker CE 설치 on Ubuntu 16.04
 ## Repository를 이용한 Docker 설치
 Docker repository 설정
