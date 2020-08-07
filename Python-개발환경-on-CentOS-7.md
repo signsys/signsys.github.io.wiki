@@ -12,7 +12,10 @@ $ source ~/.bashrc
 
 ***
 
-# Jupyter Notebook 설치
+# Jupyter Notebook 설정
+~~~
+$ jupyter notebook --generate-config   --> 설정파일 생성 ~/.jupyter/jupyter_notebook_config.py
+~~~
 
 ***
 
