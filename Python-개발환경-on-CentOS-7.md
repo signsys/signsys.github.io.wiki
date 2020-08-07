@@ -13,8 +13,28 @@ $ source ~/.bashrc
 ***
 
 # Jupyter Notebook 설정
+설정파일 생성
 ~~~
 $ jupyter notebook --generate-config   --> 설정파일 생성 ~/.jupyter/jupyter_notebook_config.py
+~~~
+서비스 등록
+~~~
+$ sudo vi /etc/systemd/system/jupyter.service
+~~~
+jupyter.service 파일내용
+~~~
+[Unit]
+Description=Jupyter Notebook Server
+ 
+[Service]
+Type=simple 
+PIDFile=/run/jupyter.pid
+User=sigadmin
+ExecStart=/bin/bash -c ". /home/sigadmin/anaconda3/bin/activate;jupyter-notebook"
+WorkingDirectory=/home/sigadmin
+ 
+[Install]
+WantedBy=multi-user.target
 ~~~
 
 ***
