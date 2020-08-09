@@ -8,9 +8,9 @@ https://www.elastic.co/kr/support/matrix?fbclid=IwAR1JSdHwFECsICWLkM_6nmKf9LJVyC
 .  
 user "sigmoid" 추가
 ~~~
-$ sudo adduser sigmoid
-$ sudo passwd sigmoid
-$ sudo usermod -aG wheel sigmoid -> sudo group에 추가
+$ sudo adduser sigadmin
+$ sudo passwd sigadmin
+$ sudo usermod -aG wheel sigadmin -> sudo group에 추가
 ~~~
 방화벽 port 열기
 ~~~
