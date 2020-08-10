@@ -74,9 +74,7 @@ http://chromedriver.storage.googleapis.com/index.html
 $ cd ~/Download
 $ wget https://chromedriver.storage.googleapis.com/84.0.4147.30/chromedriver_linux64.zip
 ~~~
-
-chromedriver.zip 파일을 압축해제  
-압축해제한 파일을 /usr/bin으로 이동  
+chromedriver.zip 파일을 압축해제 -> 압축해제한 파일을 /usr/bin으로 이동  
 ~~~
 $ sudo yum install -y unzip
 $ unzip chromedriver_linux64.zip
@@ -85,40 +83,3 @@ $ sudo chmod a+x /usr/bin/chromedriver  --> 전체 사용자 실행 권한 부�
 $ chromedriver -version
 ~~~
 
-***
-
-CentOS에 chromium-browser 오프라인 설치를 위한 rmp 다운로드
-~~~
-$ sudo yum install epel-release -y
-$ mkdir rpm
-$ cd rpm
-$ sudo yum install chromium -y --downloadonly --downloaddir=. -> 설치하지 않고 rpm 다운로드
-$ sudo yum install -y *.rpm -> 다운로드한 rpm 설치
-~~~
-
-CentOS에 chromium-browser 온라인 설치
-~~~
-$ sudo yum install epel-release -y
-$ sudo yum install chromium -y
-~~~
-
-Ubuntu에 chromium-browser 설치
-~~~
-$ sudo apt-get install chromium-browser
-~~~
-
-chromedriver와 chromium의 호환되는 버전을 확인해야 한다. 
-~~~
-$ chromium-browser -version
-$ chromedriver -version
-~~~
-
-.  
-.  
-
-# PhantomJS 설치
-PhantomJS 다운로드  
-http://phantomjs.org/download.html  
- 
-phantomjs-2.1.1-linux-x86_64.tar.bz2 압축풀기  
-/usr/bin 폴더에 복사
