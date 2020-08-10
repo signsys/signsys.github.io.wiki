@@ -74,13 +74,19 @@ http://chromedriver.chromium.org/downloads
 
 아래 URL에서 호환되는 chromedriver를 다운로드  
 http://chromedriver.storage.googleapis.com/index.html  
+~~~
+$ cd ~/Download
+$ wget https://chromedriver.storage.googleapis.com/84.0.4147.30/chromedriver_linux64.zip
+~~~
 
 chromedriver.zip 파일을 압축해제  
 압축해제한 파일을 /usr/bin으로 이동  
 ~~~
+$ sudo yum install -y unzip
+$ unzip chromedriver_linux64.zip
 $ sudo mv chromedriver /usr/bin
-$ cd /usr/bin
-$ sudo chmod a+x chromedriver
+$ chromedriver -version
+$ sudo chmod a+x /usr/bin/chromedriver  --> 실행 속성이 아닌 경우
 ~~~
 .  
 .  
