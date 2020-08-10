@@ -81,8 +81,8 @@ chromedriver.zip 파일을 압축해제
 $ sudo yum install -y unzip
 $ unzip chromedriver_linux64.zip
 $ sudo mv chromedriver /usr/bin
-$ chromedriver -version
 $ sudo chmod a+x /usr/bin/chromedriver  --> 전체 사용자 실행 권한 부여
+$ chromedriver -version
 ~~~
 
 ***
