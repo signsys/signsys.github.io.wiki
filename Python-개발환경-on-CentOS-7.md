@@ -59,6 +59,11 @@ Google Chrome 설치
 ~~~
 $ sudo yum install -y google-chrome-stable
 ~~~
+Google Chrome 버전 확인
+~~~
+$ google-chrome --version
+~~~
+  
 아래 URL에서 설치된 chromium-browser와 호환되는 chromedriver를 확인  
 http://chromedriver.chromium.org/downloads  
 
