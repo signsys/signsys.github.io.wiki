@@ -39,7 +39,7 @@ WantedBy=multi-user.target
 
 ***
 
-# Google Chrome 및 ChromeDriver 설치
+# Google Chrome 설치
 참고  
 https://www.tecmint.com/install-google-chrome-on-redhat-centos-fedora-linux/  
 Google Chrome YUM repository 설정
@@ -63,7 +63,8 @@ Google Chrome 버전 확인
 ~~~
 $ google-chrome --version
 ~~~
-  
+
+# Google Chrome 및 ChromeDriver 설치
 아래 URL에서 설치된 chromium-browser와 호환되는 chromedriver를 확인  
 http://chromedriver.chromium.org/downloads  
 
