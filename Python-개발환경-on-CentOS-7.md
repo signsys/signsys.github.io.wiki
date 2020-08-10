@@ -39,9 +39,47 @@ WantedBy=multi-user.target
 
 ***
 
-# ChromeDriver 및 PhantomJS 설치
+# Google Chrome 및 ChromeDriver 설치
 참고  
-https://stackoverflow.com/questions/8255929/running-selenium-webdriver-python-bindings-in-chrome/24364290#24364290  
+https://www.tecmint.com/install-google-chrome-on-redhat-centos-fedora-linux/  
+Google Chrome YUM repository 설정
+~~~
+$ sudo vi /etc/yum.repos.d/google-chrome.repo
+~~~
+내용 추가
+~~~
+[google-chrome]
+name=google-chrome
+baseurl=http://dl.google.com/linux/chrome/rpm/stable/$basearch
+enabled=1
+gpgcheck=1
+gpgkey=https://dl-ssl.google.com/linux/linux_signing_key.pub
+~~~
+Google Chrome 설치
+~~~
+$ sudo yum install -y google-chrome-stable
+~~~
+아래 URL에서 설치된 chromium-browser와 호환되는 chromedriver를 확인  
+http://chromedriver.chromium.org/downloads  
+
+아래 URL에서 호환되는 chromedriver를 다운로드  
+http://chromedriver.storage.googleapis.com/index.html  
+~~~
+$ cd ~/Download
+$ wget https://chromedriver.storage.googleapis.com/84.0.4147.30/chromedriver_linux64.zip
+~~~
+
+chromedriver.zip 파일을 압축해제  
+압축해제한 파일을 /usr/bin으로 이동  
+~~~
+$ sudo yum install -y unzip
+$ unzip chromedriver_linux64.zip
+$ sudo mv chromedriver /usr/bin
+$ chromedriver -version
+$ sudo chmod a+x /usr/bin/chromedriver  --> 전체 사용자 실행 권한 부여
+~~~
+
+***
 
 CentOS에 chromium-browser 오프라인 설치를 위한 rmp 다운로드
 ~~~
@@ -69,25 +107,6 @@ $ chromium-browser -version
 $ chromedriver -version
 ~~~
 
-아래 URL에서 설치된 chromium-browser와 호환되는 chromedriver를 확인  
-http://chromedriver.chromium.org/downloads  
-
-아래 URL에서 호환되는 chromedriver를 다운로드  
-http://chromedriver.storage.googleapis.com/index.html  
-~~~
-$ cd ~/Download
-$ wget https://chromedriver.storage.googleapis.com/84.0.4147.30/chromedriver_linux64.zip
-~~~
-
-chromedriver.zip 파일을 압축해제  
-압축해제한 파일을 /usr/bin으로 이동  
-~~~
-$ sudo yum install -y unzip
-$ unzip chromedriver_linux64.zip
-$ sudo mv chromedriver /usr/bin
-$ chromedriver -version
-$ sudo chmod a+x /usr/bin/chromedriver  --> 전체 사용자 실행 권한 부여
-~~~
 .  
 .  
 
