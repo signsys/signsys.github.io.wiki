@@ -24,10 +24,12 @@ RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-6-
 ~~~
 $ sudo yum install -y wget
 $ cd ~
+$ mkdir Downloads
+$ cd Downloads
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-x86_64.rpm
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-x86_64.rpm.sha512
 $ sha512sum -c elasticsearch-7.6.2-x86_64.rpm.sha512 
-$ rpm --install elasticsearch-7.6.2-x86_64.rpm
+$ sudo rpm --install elasticsearch-7.6.2-x86_64.rpm
 ~~~
 systemd 자동실행 등록
 ~~~
