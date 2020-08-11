@@ -22,7 +22,7 @@ RPM 다운로드 및 설치 -> Elasticsearch 7.6.2
 RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-6-2  
 설치경로: /usr/share/elasticsearch  
 ~~~
-$ sudo yum install wget -y
+$ sudo yum install -y wget
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-x86_64.rpm
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-x86_64.rpm.sha512
 $ sha512sum -c elasticsearch-7.6.2-x86_64.rpm.sha512 
