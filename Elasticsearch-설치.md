@@ -30,6 +30,7 @@ $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-
 $ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-x86_64.rpm.sha512
 $ sha512sum -c elasticsearch-7.6.2-x86_64.rpm.sha512 
 $ sudo rpm --install elasticsearch-7.6.2-x86_64.rpm
+$ sudo find / -type f -name elasticsearch
 ~~~
 systemd 자동실행 등록
 ~~~
