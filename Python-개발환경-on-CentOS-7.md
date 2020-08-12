@@ -84,7 +84,7 @@ $ chromedriver -version
 ~~~
 
 ***
-#Anaconda에서 KoNLPy (한글 형태소 분석기) 설치
+# Anaconda에서 KoNLPy (한글 형태소 분석기) 설치
 conda-forge에서 jPype 설치
 ~~~
 $ conda install -c conda-forge jpype1
