@@ -83,3 +83,13 @@ $ sudo chmod a+x /usr/bin/chromedriver  --> 전체 사용자 실행 권한 부�
 $ chromedriver -version
 ~~~
 
+***
+#Anaconda에서 KoNLPy (한글 형태소 분석기) 설치
+conda-forge에서 jPype 설치
+~~~
+$ conda install -c conda-forge jpype1
+~~~
+pip에서 KoNLPy 설치
+~~~
+$ pip install konlpy
+~~~
