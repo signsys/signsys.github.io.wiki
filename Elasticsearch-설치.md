@@ -6,7 +6,7 @@ https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-Cent
 지원되는 Java 버전 정보  
 https://www.elastic.co/kr/support/matrix?fbclid=IwAR1JSdHwFECsICWLkM_6nmKf9LJVyCAKta1DjnADp0imX7faO9VWuFsR7D8#matrix_jvm  
 .  
-user "sigmoid" 추가
+user "sigadmin" 추가
 ~~~
 $ sudo adduser sigadmin
 $ sudo passwd sigadmin
@@ -19,7 +19,7 @@ $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ~~~
 RPM 다운로드 및 설치 -> Elasticsearch 7.6.2   
-RPM 파일: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-6-2  
+RPM 파일 위치: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-6-2  
 설치경로: /usr/share/elasticsearch  
 ~~~
 $ sudo yum install -y wget
@@ -212,4 +212,44 @@ $ pip insatll elasticsearch==5.5.3
 # JDK가 32bit인 경우, 엘라스틱서치 자바 힙메모리 설정
 ~~~~
 > elasticsearch-service.bat manager -> JAVA 탭의 Initail memory poot/Maximum memory pool -> 1024
+~~~
+
+***
+
+# Elasticsearch 7.6.2 deb 설치 on Ubuntu 14.04
+참조 https://www.elastic.co/guide/en/elasticsearch/reference/7.6/deb.html#install-deb  
+.  
+방화벽 port 열기
+~~~
+$ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
+$ sudo firewall-cmd --reload
+$ sudo firewall-cmd --list-all
+~~~
+DEB 다운로드 및 설치 -> Elasticsearch 7.6.2
+DEB 파일 위치: https://www.elastic.co/kr/downloads/past-releases/elasticsearch-7-6-2
+설치경로: /usr/share/elasticsearch  
+~~~
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-amd64.deb
+$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.6.2-amd64.deb.sha512
+$ shasum -a 512 -c elasticsearch-7.6.2-amd64.deb.sha512 
+$ sudo dpkg -i elasticsearch-7.6.2-amd64.deb
+~~~
+Elasticsearch API 외부접속 설정
+~~~
+$ sudo vi /etc/elasticsearch/elasticsearch.yml
+~~~
+--> elasticsearch.yml 변경 내용
+~~~
+network.host: 0.0.0.0                       --> 내부+외부 접속
+cluster.initial_master_nodes: [172.16.7.23] --> 오류 방지
+~~~
+sysV 자동실행 등록 / 시작 / 중지
+~~~
+$ sudo update-rc.d elasticsearch defaults 95 10
+$ sudo -i service elasticsearch start
+$ sudo -i service elasticsearch stop
+~~~
+설치확인
+~~~
+$ curl -XGET 'localhost:9200'
 ~~~
