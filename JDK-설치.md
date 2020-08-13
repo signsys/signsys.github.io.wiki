@@ -101,7 +101,7 @@ $ $JAVA_HOME/bin/javac -version
 ***
 
 # OpenJDK 설치 on Ubuntu 14.04
-** Ubuntu 14 Repository에 OpenJDK 1.8이 없음 ** 
+**_Ubuntu 14 Repository에 OpenJDK 1.8이 없음_** 
 ~~~
 $ sudo add-apt-repository ppa:openjdk-r/ppa  --> add repository
 $ sudo apt-get update  --> update cache
