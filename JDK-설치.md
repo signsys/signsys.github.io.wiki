@@ -84,7 +84,7 @@ $ readlink -f /bin/javac -> javac의 실제 경로 확인
 ~~~
 JAVA_HOME 설정
 ~~~
-# sudo vi /etc/profile
+$ sudo vi /etc/profile
 ~~~
 파일 하단에 아래 내용 추가
 ~~~
@@ -97,3 +97,32 @@ $ source /etc/profile
 $ echo $JAVA_HOME
 $ $JAVA_HOME/bin/javac -version
 ~~~
+
+***
+
+# OpenJDK 설치 on Ubuntu 14.04
+** Ubuntu 14 Repository에 OpenJDK 1.8이 없음 ** 
+~~~
+$ sudo add-apt-repository ppa:openjdk-r/ppa  --> add repository
+$ sudo apt-get update  --> update cache
+~~~
+openjdk-8-jdk 설치
+~~~
+$ sudo apt-get install openjdk-8-jdk
+$ java -version
+$ javac -version
+~~~
+
+~~~
+# At this time, if you check the version of java/javac,
+# you will see the version of JAVA 7
+# You need to update alternatives for java and javac
+ 
+# You can find the new one for the java-8-openjdk-amd64
+sudo update-alternatives --display javac
+ 
+# Configure(select) the version of java & javac you want to use by interactive mode
+sudo update-alternatives --config java
+sudo update-alternatives --config javac
+~~~ 
+
