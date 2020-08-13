@@ -89,7 +89,6 @@ $ sudo vi /etc/profile
 파일 하단에 아래 내용 추가
 ~~~
 export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
-# export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 ~~~
 환경변수 적용
 ~~~
@@ -119,7 +118,6 @@ $ sudo vi /etc/profile
 파일 하단에 아래 내용 추가
 ~~~
 export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
-# export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 ~~~
 환경변수 적용
 ~~~
