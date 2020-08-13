@@ -66,27 +66,31 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 # echo $JAVA_HOME
 # $JAVA_HOME/bin/javac -version
 ~~~
+
+***
+
 # OpenJDK 설치 on Ubuntu 16
 OpenJDK 8
 ~~~
-# apt-get install openjdk-8-jdk
+$ sudo apt-get install openjdk-8-jdk
 ~~~
 javac 위치 확인
 ~~~
-# which javac
-# readlink -f /bin/javac -> javac의 실제 경로 확인
+$ which javac
+$ readlink -f /bin/javac -> javac의 실제 경로 확인
 ~~~
 JAVA_HOME 설정
 ~~~
-# vi /etc/profile
+# sudo vi /etc/profile
 ~~~
 파일 하단에 아래 내용 추가
 ~~~
-export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
+export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
+# export JAVA_HOME=/usr/lib/jvm/java-8-openjdk-amd64
 ~~~
 환경변수 적용
 ~~~
-# source /etc/profile
-# echo $JAVA_HOME
-# $JAVA_HOME/bin/javac -version
+$ source /etc/profile
+$ echo $JAVA_HOME
+$ $JAVA_HOME/bin/javac -version
 ~~~
