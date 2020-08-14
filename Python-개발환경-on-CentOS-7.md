@@ -64,7 +64,29 @@ Google Chrome 버전 확인
 $ google-chrome --version
 ~~~
 
-# ChromeDriver 설치 on CentOS 7
+***
+# Google Chrome 설치 on Ubuntu 14.04
+참고: https://gist.github.com/yancyn/114903abed7f1051bca97d3e64991cf2#file-chrome-ubuntu-md
+~~~
+$ wget -q -O - https://dl-ssl.google.com/linux/linux_signing_key.pub | sudo apt-key add -
+$ sudo sh -c 'echo "deb [arch=amd64] http://dl.google.com/linux/chrome/deb/ stable main" >> /etc/apt/sources.list.d/google-chrome.list'
+$ sudo apt-get update
+$ sudo apt-get install google-chrome-stable
+$ google-chrome --version
+~~~
+# Google Chrome 설치 on Ubuntu 16.04
+참고: https://gist.github.com/yancyn/114903abed7f1051bca97d3e64991cf2#file-chrome-ubuntu-md
+~~~
+$ mkdir Downloads
+$ cd Downloads
+$ wget https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
+$ sudo dpkg -i --force-depends google-chrome-stable_current_amd64.deb
+$ google-chrome --version
+~~~
+  
+***
+
+# ChromeDriver 설치
 아래 URL에서 설치된 chromium-browser와 호환되는 chromedriver를 확인  
 http://chromedriver.chromium.org/downloads  
 
@@ -83,14 +105,6 @@ $ sudo chmod a+x /usr/bin/chromedriver  --> 전체 사용자 실행 권한 부�
 $ chromedriver -version
 ~~~
 
-***
-# Google Chrome 설치 on Ubuntu 14.04
-~~~
-~~~
-  
-# ChromeDriver 설치 on CentOS 7
-~~~
-~~~
 ***
 # Anaconda에서 KoNLPy (한글 형태소 분석기) 설치
 conda-forge에서 jPype 설치
