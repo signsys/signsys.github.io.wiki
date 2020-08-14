@@ -58,9 +58,6 @@ gpgkey=https://dl-ssl.google.com/linux/linux_signing_key.pub
 Google Chrome 설치
 ~~~
 $ sudo yum install -y google-chrome-stable
-~~~
-Google Chrome 버전 확인
-~~~
 $ google-chrome --version
 ~~~
 
