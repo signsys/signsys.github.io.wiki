@@ -39,7 +39,7 @@ WantedBy=multi-user.target
 
 ***
 
-# Google Chrome 설치
+# Google Chrome 설치 on CentOS 7
 참고  
 https://www.tecmint.com/install-google-chrome-on-redhat-centos-fedora-linux/  
 Google Chrome YUM repository 설정
@@ -64,7 +64,7 @@ Google Chrome 버전 확인
 $ google-chrome --version
 ~~~
 
-# ChromeDriver 설치
+# ChromeDriver 설치 on CentOS 7
 아래 URL에서 설치된 chromium-browser와 호환되는 chromedriver를 확인  
 http://chromedriver.chromium.org/downloads  
 
@@ -83,6 +83,14 @@ $ sudo chmod a+x /usr/bin/chromedriver  --> 전체 사용자 실행 권한 부�
 $ chromedriver -version
 ~~~
 
+***
+# Google Chrome 설치 on Ubuntu 14.04
+~~~
+~~~
+  
+# ChromeDriver 설치 on CentOS 7
+~~~
+~~~
 ***
 # Anaconda에서 KoNLPy (한글 형태소 분석기) 설치
 conda-forge에서 jPype 설치
@@ -112,4 +120,4 @@ datas=[("/home/sigadmin/anaconda3/lib/python3.6/site-packages/konlpy/", "./konlp
 실행 파일 만들기
 ~~~
 $ pyinstaller test.spec
-~~~
+~~~# 
