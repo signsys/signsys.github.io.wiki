@@ -1,4 +1,5 @@
 # Anaconda 설치
+참고: https://docs.anaconda.com/anaconda/install/linux/#  
 Anaconda Installer 다운로드: https://repo.anaconda.com/archive/
 ~~~
 $ sudo yum install -y wget
