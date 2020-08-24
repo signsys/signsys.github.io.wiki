@@ -132,9 +132,21 @@ $ sudo apt install libaio1
 환경변수에 경로 추가
 ~~~
 $ vi ~/.bashrc
+~~~
 파일 끝에 아래 내용 추가
+~~~
 export LD_LIBRARY_PATH=/opt/oracle/instantclient_11_2:$LD_LIBRARY_PATH
 ~~~
+환경변수 적용
+~~~
+$ source  ~/.bashrc
+~~~
+permanently add Instant Client to the runtime link path
+~~~
+$ sudo su -c "echo /opt/oracle/instantclient_11_2 > /etc/ld.so.conf.d/oracle-instantclient.conf"
+$ sudo ldconfig
+~~~
+
 ***
 
 # PyInstaller 설치  
