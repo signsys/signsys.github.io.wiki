@@ -20,6 +20,10 @@ $ source ~/.bashrc
 ~~~
 $ jupyter notebook --generate-config   --> 설정파일 생성 ~/.jupyter/jupyter_notebook_config.py
 ~~~
+백그라운드 실행(Ubuntu 14.04)
+~~~
+$ nohup jupyter notebook &
+~~~
 서비스 등록
 ~~~
 $ sudo vi /etc/systemd/system/jupyter.service
