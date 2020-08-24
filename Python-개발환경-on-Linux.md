@@ -5,8 +5,8 @@ $ sudo yum install -y wget
 $ sudo yum install -y bzip2   --> bzip2 설치
 $ mkdir Downloads
 $ cd Downloads
-$ wget https://repo.anaconda.com/archive/Anaconda3-5.2.0-Linux-x86_64.sh
-$ bash Anaconda3-5.2.0-Linux-x86_64.sh
+$ wget https://repo.anaconda.com/archive/Anaconda3-2020.07-Linux-x86_64.sh
+$ bash Anaconda3-2020.07-Linux-x86_64.sh
 $ source ~/.bashrc
 ~~~
 
