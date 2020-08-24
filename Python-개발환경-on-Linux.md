@@ -131,4 +131,4 @@ datas=[("/home/sigadmin/anaconda3/lib/python3.6/site-packages/konlpy/", "./konlp
 실행 파일 만들기
 ~~~
 $ pyinstaller test.spec
-~~~# 
+~~~
