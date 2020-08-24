@@ -14,6 +14,8 @@ $ source ~/.bashrc
 ***
 
 # Jupyter Notebook 설정
+참고: https://goodtogreate.tistory.com/entry/IPython-Notebook-%EC%84%A4%EC%B9%98%EB%B0%A9%EB%B2%95  
+(원격서버로 설정 참고)
 설정파일 생성
 ~~~
 $ jupyter notebook --generate-config   --> 설정파일 생성 ~/.jupyter/jupyter_notebook_config.py
