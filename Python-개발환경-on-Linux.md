@@ -114,6 +114,12 @@ $ pip install konlpy
 ~~~
 
 ***
+# Oracle Instant Client 설치
+##  Zip Files on Ubuntu 14.04
+~~~
+~~~
+
+***
 
 # PyInstaller 설치  
 참고: http://cafe.daum.net/_c21_/bbs_search_read?grpid=1V0Ky&fldid=eEPA&datanum=5&q=exe&_referer=V7kfJwkeLEGMZxGlgqZEmYVHqBrX2OhS  
