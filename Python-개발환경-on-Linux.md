@@ -123,10 +123,10 @@ $ pip install konlpy
 ***
 # Oracle Instant Client 설치
 ## RPM Files 설치 on CentOS 7 (Oracle 11g)
-참고: https://cx-oracle.readthedocs.io/en/latest/user_guide/installation.html#oracle-instant-client-zip-files  
+참고: https://cx-oracle.readthedocs.io/en/latest/user_guide/installation.html#oracle-instant-client-rpms  
 다운로드: https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html  
 파일명: oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm (오라클 버전에 따라 다운로드)  
-다운로드 후 압축풀기
+다운로드 후 RPM 설치
 ~~~
 $ sudo yum -y oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
 ~~~
