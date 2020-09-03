@@ -130,6 +130,11 @@ $ pip install konlpy
 ~~~
 $ sudo yum -y oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
 ~~~
+Client 버전이 19 보다 낮으면 라이브러기 경로 추가
+~~~
+$ sudo sh -c "echo /usr/lib/oracle/18.3/client64/lib > /etc/ld.so.conf.d/oracle-instantclient.conf"
+$ sudo ldconfig
+~~~
 ## Zip Files 설치 on Ubuntu 14.04 (Oracle 11g)
 참고: https://cx-oracle.readthedocs.io/en/latest/user_guide/installation.html#oracle-instant-client-zip-files  
 다운로드: https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html  
