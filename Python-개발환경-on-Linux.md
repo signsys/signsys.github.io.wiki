@@ -132,7 +132,7 @@ $ sudo yum install -y oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
 ~~~
 permanently add Instant Client to the runtime link path
 ~~~
-$ sudo su -c "echo /opt/oracle/instantclient_11_2 > /etc/ld.so.conf.d/oracle-instantclient.conf"
+$ sudo su -c "echo /usr/lib/oracle/11.2/client64/lib > /etc/ld.so.conf.d/oracle-instantclient.conf"
 $ sudo ldconfig
 ~~~
 환경변수에 경로 추가
@@ -141,7 +141,7 @@ $ vi ~/.bashrc
 ~~~
 파일 끝에 아래 내용 추가
 ~~~
-export LD_LIBRARY_PATH=/opt/oracle/instantclient_11_2:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/usr/lib/oracle/11.2/client64/lib:$LD_LIBRARY_PATH
 ~~~
 환경변수 적용
 ~~~
