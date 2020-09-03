@@ -128,7 +128,7 @@ $ pip install konlpy
 파일명: oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm (오라클 버전에 따라 다운로드)  
 다운로드 후 RPM 설치
 ~~~
-$ sudo yum -y oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
+$ sudo yum install -y oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
 ~~~
 Client 버전이 19 보다 낮으면 라이브러기 경로 추가
 ~~~
