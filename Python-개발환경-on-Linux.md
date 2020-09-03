@@ -130,10 +130,23 @@ $ pip install konlpy
 ~~~
 $ sudo yum install -y oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
 ~~~
-Client 버전이 19 보다 낮으면 라이브러기 경로 추가
+permanently add Instant Client to the runtime link path
 ~~~
-$ sudo sh -c "echo /usr/lib/oracle/18.3/client64/lib > /etc/ld.so.conf.d/oracle-instantclient.conf"
+$ sudo su -c "echo /opt/oracle/instantclient_11_2 > /etc/ld.so.conf.d/oracle-instantclient.conf"
 $ sudo ldconfig
+~~~
+환경변수에 경로 추가
+~~~
+$ vi ~/.bashrc
+~~~
+파일 끝에 아래 내용 추가
+~~~
+export LD_LIBRARY_PATH=/opt/oracle/instantclient_11_2:$LD_LIBRARY_PATH
+~~~
+환경변수 적용
+~~~
+$ source  ~/.bashrc
+~~~
 ~~~
 ## Zip Files 설치 on Ubuntu 14.04 (Oracle 11g)
 참고: https://cx-oracle.readthedocs.io/en/latest/user_guide/installation.html#oracle-instant-client-zip-files  
@@ -150,6 +163,11 @@ libaio1 설치
 ~~~
 $ sudo apt install libaio1
 ~~~
+permanently add Instant Client to the runtime link path
+~~~
+$ sudo su -c "echo /opt/oracle/instantclient_11_2 > /etc/ld.so.conf.d/oracle-instantclient.conf"
+$ sudo ldconfig
+~~~
 환경변수에 경로 추가
 ~~~
 $ vi ~/.bashrc
@@ -161,11 +179,6 @@ export LD_LIBRARY_PATH=/opt/oracle/instantclient_11_2:$LD_LIBRARY_PATH
 환경변수 적용
 ~~~
 $ source  ~/.bashrc
-~~~
-permanently add Instant Client to the runtime link path
-~~~
-$ sudo su -c "echo /opt/oracle/instantclient_11_2 > /etc/ld.so.conf.d/oracle-instantclient.conf"
-$ sudo ldconfig
 ~~~
 
 ***
