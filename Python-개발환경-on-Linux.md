@@ -129,6 +129,7 @@ $ pip install konlpy
 다운로드 후 RPM 설치
 ~~~
 $ sudo yum install -y oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
+$ sudo yum install -y libaio
 ~~~
 permanently add Instant Client to the runtime link path
 ~~~
