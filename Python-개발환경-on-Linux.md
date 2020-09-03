@@ -122,6 +122,10 @@ $ pip install konlpy
 
 ***
 # Oracle Instant Client 설치
+cx_oracle 설치
+~~~
+$ pip install cx_oracle
+~~~
 ### RPM Files 설치 on CentOS 7 (Oracle 11g)
 참고: https://cx-oracle.readthedocs.io/en/latest/user_guide/installation.html#oracle-instant-client-rpms  
 다운로드: https://www.oracle.com/database/technologies/instant-client/linux-x86-64-downloads.html  
