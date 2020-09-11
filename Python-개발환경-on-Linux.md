@@ -141,7 +141,7 @@ $ sudo ldconfig
 ~~~
 $ vi ~/.bashrc
 ~~~
-파일 끝에 아래 내용 추가
+--> 파일 끝에 아래 내용 추가
 ~~~
 export LD_LIBRARY_PATH=/usr/lib/oracle/11.2/client64/lib:$LD_LIBRARY_PATH
 ~~~
