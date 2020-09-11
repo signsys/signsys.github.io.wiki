@@ -54,7 +54,7 @@ Google Chrome YUM repository 설정
 ~~~
 $ sudo vi /etc/yum.repos.d/google-chrome.repo
 ~~~
-내용 추가
+--> 내용 추가
 ~~~
 [google-chrome]
 name=google-chrome
