@@ -111,17 +111,6 @@ $ chromedriver -version
 ~~~
 
 ***
-# Anaconda에서 KoNLPy (한글 형태소 분석기) 설치
-conda-forge에서 jPype 설치
-~~~
-$ conda install -c conda-forge jpype1
-~~~
-pip에서 KoNLPy 설치
-~~~
-$ pip install konlpy
-~~~
-
-***
 # Oracle Instant Client 설치
 ### RPM Files 설치 on CentOS 7 (Oracle 11g)
 참고: https://cx-oracle.readthedocs.io/en/latest/user_guide/installation.html#oracle-instant-client-rpms  
@@ -186,6 +175,19 @@ $ source  ~/.bashrc
 ### cx_oracle 설치
 ~~~
 $ pip install cx_oracle
+~~~
+
+***
+# 필요한 모듈 설치
+conda-forge에서 jPype 설치
+~~~
+$ conda install -c conda-forge jpype1
+~~~
+pip에서 모듈 설치
+~~~
+$ pip install konlpy         --> KoNLPy 설치
+$ pip install elasticsearch  --> Elastic Search 설치
+$ pip install schedule       --> schedule 설치
 ~~~
 
 ***
