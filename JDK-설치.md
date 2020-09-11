@@ -2,15 +2,10 @@
 참조한 글  
 https://blog.hanumoka.net/2018/04/30/centOs-20180430-centos-install-jdk/
 ~~~
-# yum list java*jdk-devel
-# yum install -y java-1.8.0-openjdk-devel.x86_64 -> OpenJDK 1.8 설치
-# javac -version -> 설치확인
-# rpm -qa java*jdk-devel -> 설치확인
-~~~
-JAVA 설치 경로 확인
-~~~
-# which javac
-# readlink -f /bin/javac -> javac의 실제 경로 확인
+$sudo yum list java*jdk-devel
+$sudo yum install -y java-1.8.0-openjdk-devel.x86_64 -> OpenJDK 1.8 설치
+$sudo javac -version -> 설치확인
+$sudo rpm -qa java*jdk-devel -> 설치확인
 ~~~
 JAVA_HOME 설정
 ~~~
@@ -25,6 +20,11 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 # source /etc/profile
 # echo $JAVA_HOME
 # $JAVA_HOME/bin/javac -version
+~~~
+JAVA 설치 경로 확인
+~~~
+# which javac
+# readlink -f /bin/javac -> javac의 실제 경로 확인
 ~~~
 
 ***
@@ -137,5 +137,3 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 # echo $JAVA_HOME
 # $JAVA_HOME/bin/javac -version
 ~~~
-
-***
