@@ -17,9 +17,9 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 ~~~
 환경변수 적용
 ~~~
-$ sudo source /etc/profile
-$ sudo echo $JAVA_HOME
-$ sudo $JAVA_HOME/bin/javac -version
+$ source /etc/profile
+$ echo $JAVA_HOME
+$ $JAVA_HOME/bin/javac -version
 ~~~
 JAVA 설치 경로 확인
 ~~~
