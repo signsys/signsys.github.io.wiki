@@ -23,8 +23,8 @@ $ $JAVA_HOME/bin/javac -version
 ~~~
 JAVA 설치 경로 확인
 ~~~
-$ sudo which javac
-$ sudo readlink -f /bin/javac -> javac의 실제 경로 확인
+$ which javac
+$ readlink -f /bin/javac -> javac의 실제 경로 확인
 ~~~
 
 ***
