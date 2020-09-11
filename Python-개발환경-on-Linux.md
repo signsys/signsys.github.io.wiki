@@ -28,7 +28,7 @@ $ nohup jupyter notebook &
 ~~~
 $ sudo vi /etc/systemd/system/jupyter.service
 ~~~
-jupyter.service 파일내용
+--> jupyter.service 파일내용
 ~~~
 [Unit]
 Description=Jupyter Notebook Server
