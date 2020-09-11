@@ -46,7 +46,7 @@ export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
 https://blog.hanumoka.net/2018/04/30/centOs-20180430-centos-install-jdk/
 ~~~
 # yum list java*jdk-devel
-# yum install java-1.8.0-openjdk-devel.x86_64 -> OpenJDK 1.8 설치
+# yum install -y java-1.8.0-openjdk-devel.x86_64 -> OpenJDK 1.8 설치
 # javac -version -> 설치확인
 # rpm -qa java*jdk-devel -> 설치확인
 ~~~
