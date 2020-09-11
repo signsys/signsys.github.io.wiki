@@ -9,15 +9,11 @@ sudo PATH 추가(/etc/visudoers 편집)
 ~~~
 $ sudo visudo
 ~~~
-user 추가
+user 추가 / sudo group에 추가
 ~~~
 $ sudo grep /bin/bash /etc/passwd | cut -f1 -d:
 $ sudo adduser sigadmin
 $ sudo passwd sigadmin
-~~~
-
-sudo group에 추가
-~~~
 $ sudo usermod -aG wheel sigadmin
 ~~~
 IP변경 - CentOS 7
