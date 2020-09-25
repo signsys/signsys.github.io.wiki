@@ -101,6 +101,11 @@ Apache 설치
 # systemctl list-unit-files --type=service | grep httpd
 ~~~
 yum 망분리 설치 -> --downloadonly 옵션 사용  
+~~~
+$ yum install --downloadonly --downloaddir=./offline-centos7-rpms --releasever=7 wget   --> wget 설치 안된 경우
+$ yum reinstall --downloadonly --downloaddir=./offline-centos7-rpms --releasever=7 wget --> wget 설치된 경우
+$ sudo yum install -y --disablerepo=\* --enablerepo=offline-wget wget
+~~~
 참조: https://qastack.kr/unix/259640/how-to-use-yum-to-get-all-rpms-required-for-offline-use  
 참조: http://pseg.or.kr/pseg/infouse/9697  
 ~~~
