@@ -19,7 +19,20 @@ $ conda -V
 (원격서버로 설정 참고)  
 설정파일 생성
 ~~~
+$ cd ~
+$ mkdir notebook
 $ jupyter notebook --generate-config   --> 설정파일 생성 ~/.jupyter/jupyter_notebook_config.py
+$ vi ~/.jupyter/jupyter_notebook_config.py
+~~~
+--> jupyter_notebook_config.py 변경 내용
+~~~
+c = get_config()
+c.NotebookApp.allow_origin = '*'                         --> 모든 IP 접속 허용
+c.NotebookApp.ip = '172.16.7.99'                         --> 서버의 IP
+c.NotebookApp.notebook_dir = '/home/sigadmin/notebook/'  --> 작업 디렉토리
+c.NotebookApp.open_browser = False                       --> 브라우저 실행 금지
+c.NotebookApp.password = ''                              --> 패스워드
+c.NotebookApp.port = 9999                                --> 접속 포트
 ~~~
 백그라운드 실행(Ubuntu 14.04)
 ~~~
