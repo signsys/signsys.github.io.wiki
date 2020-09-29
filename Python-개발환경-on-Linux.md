@@ -44,7 +44,17 @@ WorkingDirectory=/home/sigadmin
 [Install]
 WantedBy=multi-user.target
 ~~~
-
+systemd 자동실행 등록
+~~~
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable jupyter.service
+~~~
+서비스 시작/정지/상태
+~~~
+$ sudo systemctl start jupyter.service
+$ sudo systemctl stop jupyter.service
+$ sudo systemctl status jupyter.service
+~~~
 ***
 
 # Google Chrome 설치 on CentOS 7
