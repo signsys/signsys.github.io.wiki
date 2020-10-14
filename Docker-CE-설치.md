@@ -42,3 +42,100 @@ $ sudo chmod +x /usr/local/bin/docker-compose
 $ sudo docker-compose --version
 ~~~
 https://docs.docker.com/install/linux/docker-ce/ubuntu/#set-up-the-repository
+
+
+***
+
+# Redmine 설치
+https://hub.docker.com/_/redmine  
+Docker 이미지(Redmine, MySQL) 다운로드
+~~~
+$ sudo docker pull redmine
+$ sudo docker pull mysql
+~~~
+Docker 및 Redmine 디렉토리 생성
+~~~
+$ cd /srv
+$ sudo mkdir docker
+$ sudo chmod 757 docker
+$ cd docker
+$ sudo mkdir redmine
+$ sudo chmod 757 redmine
+~~~
+
+docker-compose.yml 작성
+~~~
+$ sudo vi docker-compose.yml
+~~~
+~~~
+version: '3.2'
+
+services:
+     redmine:
+          image: redmine:3.4.4
+          restart: always
+          container_name: redmine
+          ports:
+               - 3000:3000
+          volumes:
+               - ./redmine/files:/usr/src/redmine/files
+               - ./redmine/plugins:/usr/src/redmine/plugins
+               - ./redmine/themes:/usr/src/redmine/public/themes
+          environment:
+               REDMINE_DB_MYSQL: db
+               REDMINE_DB_PASSWORD: redmine
+               REDMINE_DB_DATABASE: redmine
+               REDMINE_DB_ENCODING: utf8
+     db:
+          image: mysql:5.7
+          restart: always
+          ports:
+               - 3306:3306
+          volumes:
+               - ./redmine/db:/var/lib/mysql
+          environment:
+               MYSQL_ROOT_PASSWORD: redmine
+               MYSQL_DATABASE: redmine
+          command:
+               - --character-set-server=utf8mb4
+               - --collation-server=utf8mb4_unicode_ci
+~~~
+docker container 생성 및 기동
+~~~
+$ sudo docker-compose up -d
+$ sudo docker ps -a
+~~~
+docker container 접근
+~~~
+$ sudo docker exec -it redmine bash
+$ sudo docker exec -it docker_db_1 bash
+~~~
+SMTP 설정파일(configuration.yml) 수정 및 복사 (삽질하지 말고 Gmail)
+~~~
+$ cd /srv/docker
+$ sudo docker cp redmine:/usr/src/redmine/config/configuration.yml.example ./configuration.yml
+$ sudo vi configuration.yml
+$ sudo docker cp ./configuration.yml redmine:/usr/src/redmine/config/
+$ sudo docker-compose restart
+~~~
+기본 데이터 입력
+~~~
+$ sudo docker exec -it redmine bash
+# rake redmine:load_default_data RAILS_ENV=production
+~~~
+초기 패스워드
+~~~
+admin / admin
+~~~
+.  
+.  
+# Redmine Plugin 설치
+* 플러그인의 소스를 git 이나 서브버전 저장소로부터 체크 아웃
+* 또는 zip 이나 tar.gz 로 제공되는 패키지를 다운로드
+* plugins 디렉터리에 압축을 해제
+* 레드마인 설치 디렉터리에서 번들 명령어로 데이타 이관을 실행
+~~~
+bundle exec rake redmine:plugins:migrate RAILS_ENV=production
+~~~
+
+
