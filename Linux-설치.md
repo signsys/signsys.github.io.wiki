@@ -66,7 +66,7 @@ https://cipleme.tistory.com/3
 https://ossian.tistory.com/44  
 https://linuxhint.com/install_lvm_centos7/  
 ~~~
-# yum install lvm2
+# yum install -y lvm2
 # pvcreate /dev/sdb1
 # pvdisplay
 # vgcreate vg_data /dev/sdb1
