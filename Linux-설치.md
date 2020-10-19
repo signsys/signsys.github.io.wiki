@@ -73,14 +73,14 @@ https://linuxhint.com/install_lvm_centos7/
 # vgdisplay
 # lvcreate -n lv_data -l 100%FREE vg_data
 # lvdisplay
-# mkfs.ext4 /dev/vg_data/lv_data
-# mount -t ext4 /dev/vg_data/lv_data /srv
+# mkfs.xfs /dev/vg_data/lv_data
+# mount -t xfs /dev/vg_data/lv_data /srv
 # df -h
 ~~~
 부팅 시 자동으로 디스크 읽어줄수 있게 fstab 설정
 ~~~
 # vi /etc/fstab
-추가 -> /dev/mapper/vg_data-lv_data  /srv  ext4  defaults  0 0
+추가 -> /dev/mapper/vg_data-lv_data  /srv  xfs  defaults  0 0
 ~~~
 EPEL 활성화 & CodeIT 저장소 활성화
 ~~~
