@@ -99,6 +99,7 @@ Apache 설치
 # systemctl status httpd
 # systemctl enable httpd
 # systemctl list-unit-files --type=service | grep httpd
+# curl -I http://localhost
 ~~~
 yum 망분리 설치 -> --downloadonly 옵션 사용  
 ~~~
