@@ -82,7 +82,7 @@ https://linuxhint.com/install_lvm_centos7/
 # vi /etc/fstab
 추가 -> /dev/mapper/vg_data-lv_data  /srv  xfs  defaults  0 0
 ~~~
-EPEL 활성화 & CodeIT 저장소 활성화
+Apache 설치를 위한 EPEL 활성화 & CodeIT 저장소 활성화
 ~~~
 # yum install -y epel-release
 # yum install -y wget
