@@ -1,3 +1,19 @@
+# MySQL 8.0 설치 on CentOS 8 (RPM 설치)(내부망 설치)
+참조: https://itgameworld.tistory.com/50  
+다운로드: https://dev.mysql.com/downloads/mysql/  
+다운로드 파일: https://cdn.mysql.com//Downloads/MySQL-8.0/mysql-8.0.22-1.el8.x86_64.rpm-bundle.tar  
+다운로드 받은 파일을 FTP 전송 -> 경로: ~/Downloads/
+.  
+RPM 설치(설치 순서 중요)
+~~~
+$ cd ~/Downloads/
+$ tar xvf mysql-8.0.22-1.el8.x86_64.rpm-bundle.tar
+$ sudo rpm -ivh mysql-community-client-plugins-8.0.22-1.el8.x86_64.rpm
+$ sudo rpm -ivh mysql-community-common-8.0.22-1.el8.x86_64.rpm
+$ sudo rpm -ivh mysql-community-libs-8.0.22-1.el8.x86_64.rpm
+$ sudo rpm -ivh mysql-community-client-8.0.22-1.el8.x86_64.rpm
+~~~
+***
 # MySQL 5.6 설치 on CentOS 7 (RPM 설치)
 참조: https://sparkdia.tistory.com/11  
 다운로드: https://dev.mysql.com/downloads/mysql/  
