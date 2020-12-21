@@ -110,7 +110,7 @@ docker container 접근
 $ sudo docker exec -it redmine bash
 $ sudo docker exec -it docker_db_1 bash
 ~~~
-SMTP 설정파일(configuration.yml) 수정 및 복사 (삽질하지 말고 Gmail)
+SMTP 설정파일(configuration.yml) 수정 및 복사 (삽질하지 말고 Gmail https://support.google.com/accounts/answer/6010255?hl=ko#)
 ~~~
 $ cd /srv/docker
 $ sudo docker cp redmine:/usr/src/redmine/config/configuration.yml.example ./configuration.yml
