@@ -22,16 +22,10 @@ $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.r
 $ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
 $ sudo yum install -y MySQL-{server,client}-*
 ~~~
-서비스 --> YUM 방식과 다르다.
-~~~
-$ sudo service mysql start  --> 시작
-$ sudo service mysql stop   --> 정지
-$ sudo service mysql status --> 상태
-~~~
 보안설정 -> 참조: https://dejavuqa.tistory.com/349
 ~~~
 $ sudo cat /root/.mysql_secret  --> 패스워드 확인
-$ mysql_secure_installation
+$ sudo mysql_secure_installation
 ~~~
 UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
 ~~~
@@ -66,6 +60,12 @@ mysql> show variables like 'lower_case_table_names';
 mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
 mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
 msyql> create database mydb;
+~~~
+서비스 --> YUM 방식과 다르다.
+~~~
+$ sudo service mysql start  --> 시작
+$ sudo service mysql stop   --> 정지
+$ sudo service mysql status --> 상태
 ~~~
 
 ***
