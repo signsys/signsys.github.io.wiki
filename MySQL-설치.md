@@ -5,6 +5,11 @@ MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/m
 # MySQL 5.6.50 RPM 설치 on CentOS 7 (X86, 64bit)
 참조: https://sparkdia.tistory.com/11  
 .  
+Transaction check error 방지
+~~~
+$ sudo yum list installed | grep -i mariadb  --> mariadb 관련 패키지 확인
+$ sudo yum remove -y mariadb-libs.x86_64     --> mariadb 관련 패키지 삭제
+~~~
 RPM Bundle 파일 다운로드
 ~~~
 $ sudo yum install -y wget
@@ -14,8 +19,8 @@ $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.r
 ~~~
 설치
 ~~~
-$ tar xvf MySQL-5.6.49-1.el7.x86_64.rpm-bundle.tar
-$ sudo yum -y localinstall mysql-community-*
+$ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
+$ sudo yum install -y MySQL-{server,client}-*
 ~~~
 ***
 # MySQL 5.7 설치 on CentOS 7 (RPM 설치)
