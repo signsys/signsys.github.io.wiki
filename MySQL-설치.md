@@ -5,7 +5,7 @@ MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/m
 # MySQL 5.6.50 RPM 설치 on CentOS 7 (X86, 64bit)
 참조: https://sparkdia.tistory.com/11  
 .  
-Transaction check error 방지
+MySQL 설치 도중 Transaction check error 방지
 ~~~
 $ sudo yum list installed | grep -i mariadb  --> mariadb 관련 패키지 확인
 $ sudo yum remove -y mariadb-libs.x86_64     --> mariadb 관련 패키지 삭제
