@@ -24,12 +24,14 @@ $ sudo yum install -y MySQL-{server,client}-*
 ~~~
 보안설정 -> 참조: https://dejavuqa.tistory.com/349
 ~~~
+$ sudo service mysql start
 $ sudo cat /root/.mysql_secret  --> 패스워드 확인
 $ sudo mysql_secure_installation
 ~~~
 UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
 ~~~
-$ sudo cp /etc/my.cnf /etc/my.cnf.20201230
+$ sudo find / -name 'my*.cnf'
+$ sudo cp /usr/my.cnf /etc/
 $ sudo vi /etc/my.cnf
 ~~~
 -> 내용 추가
