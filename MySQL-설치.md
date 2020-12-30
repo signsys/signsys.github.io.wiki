@@ -36,7 +36,7 @@ UTF8MB4 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-ut
 $ sudo cp /etc/my.cnf /etc/my.cnf.20201230
 $ sudo vi /etc/my.cnf
 ~~~
-추가할 내용
+-> 내용 추가
 ~~~
 [client]
 default-character-set = utf8mb4
