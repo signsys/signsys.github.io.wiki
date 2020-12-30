@@ -2,14 +2,32 @@ MySQL Community Downloads(메인): https://dev.mysql.com/downloads/
 MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/mysql/  
 
 ***
-# MySQL 5.6 설치 on CentOS 7 (RPM 설치)
-참조: https://sparkdia.tistory.com/11  
-다운로드: https://dev.mysql.com/downloads/mysql/  
-.  
-RPM 다운로드 및 설치
+# MySQL Community Server 5.6.50 RPM 설치 on CentOS 7 (X86, 64bit)
+RPM 파일 다운로드
 ~~~
 $ sudo yum install -y wget
+$ mkdir ~/Downloads
+$ cd ~/Downloads
+$ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-server-5.6.50-1.el7.x86_64.rpm
+~~~
+설치
+~~~
+$ sudo yum -y localinstall mysql-community-*
+~~~
+
+***
+# MySQL 5.6 설치 on CentOS 7 (RPM 설치)
+참조: https://sparkdia.tistory.com/11  
+.  
+RPM Bundle 파일 다운로드
+~~~
+$ sudo yum install -y wget
+$ mkdir ~/Downloads
+$ cd ~/Downloads
 $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.49-1.el7.x86_64.rpm-bundle.tar
+~~~
+설치
+~~~
 $ tar xvf MySQL-5.6.49-1.el7.x86_64.rpm-bundle.tar
 $ sudo yum -y localinstall mysql-community-*
 ~~~
