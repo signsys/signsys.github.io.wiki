@@ -12,6 +12,7 @@ $ sudo yum remove -y mariadb-libs.x86_64     --> mariadb 관련 패키지 삭제
 ~~~
 RPM Bundle 파일 다운로드
 ~~~
+$ sudo yum update
 $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
@@ -21,6 +22,12 @@ $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.r
 ~~~
 $ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
 $ sudo yum install -y MySQL-{server,client}-*
+~~~
+서비스 등록, 시작, 상태
+~~~
+$ sudo systemctl enable mysqld
+$ sudo systemctl start mysqld
+$ sudo systemctl status mysqld
 ~~~
 ***
 # MySQL 5.7 설치 on CentOS 7 (RPM 설치)
