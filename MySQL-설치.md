@@ -21,11 +21,42 @@ $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.r
 $ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
 $ sudo yum install -y MySQL-{server,client}-*
 ~~~
-서비스 시작, 중지, 상태
+서비스 --> YUM 방식과 다르다.
 ~~~
-$ sudo service mysql start
-$ sudo service mysql stop
-$ sudo service mysql status
+$ sudo service mysql start  --> 시작
+$ sudo service mysql stop   --> 정지
+$ sudo service mysql status --> 상태
+~~~
+***
+# MySQL 5.6 설치 on CentOS 7 (Yum Repository 방식)
+참고: https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
+.  
+MySQL Yum Repository 추가
+~~~
+$ sudo yum install -y wget
+$ sudo yum install -y yum-utils
+$ mkdir ~/Downloads
+$ cd ~/Downloads
+$ wget https://dev.mysql.com/get/mysql80-community-release-el7-3.noarch.rpm
+$ sudo yum install -y mysql80-community-release-el7-3.noarch.rpm
+~~~
+Release Series 선택 -> MySQL 5.6/5.7 경우
+~~~
+$ sudo yum repolist all | grep mysql
+$ sudo yum-config-manager --disable mysql80-community --> 8.0 해제
+$ sudo yum-config-manager --enable mysql56-community  --> 5.6 설정
+~~~
+설치
+~~~
+$ sudo yum install -y mysql-community-server
+~~~
+서비스
+~~~
+$ sudo systemctl enable mysqld   --> 자동시작 등록
+$ sudo systemctl start mysqld    --> 시작
+$ sudo systemctl stop mysqld     --> 정지
+$ sudo systemctl restart mysqld  --> 재시작
+$ sudo systemctl status mysqld   --> 상태
 ~~~
 ***
 # MySQL 5.7 설치 on CentOS 7 (RPM 설치)
@@ -47,9 +78,10 @@ https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html
 MySQL Yum Repository 추가
 ~~~
 $ sudo yum install -y wget
-$ sudo yum install -y yum-utils
+$ mkdir ~/Dowloads
+$ cd ~/Dowloads
 $ wget https://dev.mysql.com/get/mysql80-community-release-el7-3.noarch.rpm
-$ sudo yum localinstall -y mysql80-community-release-el7-3.noarch.rpm
+$ sudo yum install -y mysql80-community-release-el7-3.noarch.rpm
 ~~~
 Release Series 선택 -> MySQL 5.6/5.7 경우
 ~~~
