@@ -50,6 +50,22 @@ character-set-server = utf8mb4
 collation-server = utf8mb4_unicode_ci
 lower_case_table_names = 1              --> 대소문자 구분하지 않음
 ~~~
+설정 확인
+~~~
+$ sudo service mysql stop
+$ sudo service mysql start
+$ mysql -u root -p
+
+mysql> show variables like 'c%';
+mysql> show variables like 'lower_case_table_names';
+~~~
+사용자 추가 / 권한부여 / DB 생성
+~~~
+mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+msyql> create database mydb;
+~~~
+
 ***
 # MySQL 5.6 설치 on CentOS 7 (Yum Repository 방식)
 참고: https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
