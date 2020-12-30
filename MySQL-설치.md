@@ -30,6 +30,7 @@ $ sudo service mysql status --> 상태
 ~~~
 보안설정 -> 참조: https://dejavuqa.tistory.com/349
 ~~~
+$ sudo cat /root/.mysql_secret  --> 패스워드 확인
 $ mysql_secure_installation
 ~~~
 UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
