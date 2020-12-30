@@ -1,5 +1,4 @@
 MySQL Community Downloads(메인): https://dev.mysql.com/downloads/  
-MySQL Yum Repository Download: https://dev.mysql.com/downloads/repo/yum/  
 MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/mysql/  
 
 ***
