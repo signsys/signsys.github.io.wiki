@@ -1,12 +1,7 @@
-# MySQL 8.0 설치 on CentOS 8 (오프라인)
-프로그램 설치
-~~~
-$ cd ~/Downloads
-$ tar zxvf offline-mysql-rpms.tar.gz
-$ mv ./offline-mysql-rpms /var/tmp/
-$ sudo cp offline-mysql.repo /etc/yum.repos.d/
-$ sudo yum install -y --disablerepo=\* --enablerepo=offline-mysql mysql
-~~~
+MySQL Community Downloads(메인): https://dev.mysql.com/downloads/  
+MySQL Yum Repository Download: https://dev.mysql.com/downloads/repo/yum/  
+MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/mysql/  
+
 ***
 # MySQL 5.6 설치 on CentOS 7 (RPM 설치)
 참조: https://sparkdia.tistory.com/11  
