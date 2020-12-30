@@ -20,7 +20,7 @@ $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.r
 설치
 ~~~
 $ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
-$ sudo yum install MySQL-{server,client}-*
+$ sudo yum install -y MySQL-{server,client}-*
 ~~~
 서비스 --> YUM 방식과 다르다.
 ~~~
