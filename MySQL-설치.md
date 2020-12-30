@@ -27,6 +27,11 @@ $ sudo service mysql start  --> 시작
 $ sudo service mysql stop   --> 정지
 $ sudo service mysql status --> 상태
 ~~~
+보안설정 -> 참조: https://dejavuqa.tistory.com/349
+~~~
+$ mysql_secure_installation
+~~~
+
 ***
 # MySQL 5.6 설치 on CentOS 7 (Yum Repository 방식)
 참고: https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
