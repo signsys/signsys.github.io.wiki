@@ -23,11 +23,11 @@ $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.r
 $ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
 $ sudo yum install -y MySQL-{server,client}-*
 ~~~
-서비스 등록, 시작, 상태
+서비스 시작, 중지, 상태
 ~~~
-$ sudo systemctl enable mysql
-$ sudo systemctl start mysql
-$ sudo systemctl status mysql
+$ sudo service mysql start
+$ sudo service mysql stop
+$ sudo service mysql status
 ~~~
 ***
 # MySQL 5.7 설치 on CentOS 7 (RPM 설치)
