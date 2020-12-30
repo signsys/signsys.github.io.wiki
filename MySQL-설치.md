@@ -12,7 +12,7 @@ $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-server-5.6.50-1.el7.x
 ~~~
 설치
 ~~~
-$ sudo yum -y localinstall mysql-community-*
+$ sudo yum -y localinstall MySQL-server-5.6.50-1.el7.x86_64.rpm
 ~~~
 
 ***
