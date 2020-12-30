@@ -31,7 +31,24 @@ $ sudo service mysql status --> 상태
 ~~~
 $ mysql_secure_installation
 ~~~
+UTF8MB4 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
+~~~
+$ sudo cp /etc/my.cnf /etc/my.cnf.20201230
+$ sudo vi /etc/my.cnf
+~~~
+추가할 내용
+~~~
+[client]
+default-character-set = utf8mb4
 
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+character-set-client-handshake = FALSE
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+~~~
 ***
 # MySQL 5.6 설치 on CentOS 7 (Yum Repository 방식)
 참고: https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
