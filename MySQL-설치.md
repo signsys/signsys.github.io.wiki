@@ -25,9 +25,9 @@ $ sudo yum install -y MySQL-{server,client}-*
 ~~~
 서비스 등록, 시작, 상태
 ~~~
-$ sudo systemctl enable mysqld
-$ sudo systemctl start mysqld
-$ sudo systemctl status mysqld
+$ sudo systemctl enable mysql
+$ sudo systemctl start mysql
+$ sudo systemctl status mysql
 ~~~
 ***
 # MySQL 5.7 설치 on CentOS 7 (RPM 설치)
