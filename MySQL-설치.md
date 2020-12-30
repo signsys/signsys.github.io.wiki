@@ -10,7 +10,6 @@ $ sudo yum remove -y mariadb-libs.x86_64     --> mariadb 관련 패키지 삭제
 ~~~
 RPM Bundle 파일 다운로드 (MySQL 5.6.50)
 ~~~
-$ sudo yum update
 $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
