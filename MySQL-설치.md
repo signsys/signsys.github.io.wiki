@@ -3,6 +3,8 @@ MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/m
 
 ***
 # MySQL 5.6 RPM 설치 on CentOS 7 (X86, 64bit)
+참고: https://dev.mysql.com/doc/refman/5.6/en/linux-installation-rpm.html  
+.
 설치 도중 Transaction check error 방지 -> YUM 방식은 자동처리됨.
 ~~~
 $ sudo yum list installed | grep -i mariadb  --> mariadb 관련 패키지 확인
