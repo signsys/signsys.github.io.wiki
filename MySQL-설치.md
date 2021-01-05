@@ -1,3 +1,8 @@
+* [MySQL 5.6 RPM 설치 on CentOS 7 (X86, 64bit)](https://github.com/signsys/signsys.github.io/wiki/MySQL-%EC%84%A4%EC%B9%98/_edit#mysql-56-rpm-%EC%84%A4%EC%B9%98-on-centos-7-x86-64bit)
+* 11
+> 11
+
+
 MySQL Community Downloads(메인): https://dev.mysql.com/downloads/  
 MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/mysql/  
 
@@ -16,17 +21,12 @@ $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
 $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
+--> PC로 파일을 받아 전송해도 됨.
 ~~~
 설치
 ~~~
 $ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
 $ sudo yum install -y MySQL-{server,client}-*
-~~~
-보안설정 -> 참조: https://dejavuqa.tistory.com/349
-~~~
-$ sudo service mysql start
-$ sudo cat /root/.mysql_secret  --> 패스워드 확인
-$ sudo mysql_secure_installation
 ~~~
 UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
 ~~~
@@ -47,6 +47,12 @@ character-set-client-handshake = FALSE
 character-set-server = utf8mb4
 collation-server = utf8mb4_unicode_ci
 lower_case_table_names = 1              --> 대소문자 구분하지 않음
+~~~
+보안설정 -> 참조: https://dejavuqa.tistory.com/349
+~~~
+$ sudo service mysql start
+$ sudo cat /root/.mysql_secret  --> 패스워드 확인
+$ sudo mysql_secure_installation
 ~~~
 설정 확인
 ~~~
@@ -71,6 +77,85 @@ $ sudo service mysql status --> 상태
 ~~~
 
 ***
+# MySQL 8.0 RPM 설치 on CentOS 7 (X86, 64bit)
+참고: https://dev.mysql.com/doc/refman/8.0/en/linux-installation-rpm.html  
+.  
+RPM Bundle 파일 다운로드 (MySQL 8.0.22)
+~~~
+$ sudo yum install -y wget
+$ mkdir ~/Downloads
+$ cd ~/Downloads
+$ wget https://dev.mysql.com/get/Downloads/MySQL-8.0/mysql-8.0.22-1.el7.x86_64.rpm-bundle.tar
+--> PC로 파일을 받아 전송해도 됨.
+~~~
+설치
+~~~
+$ tar xvf mysql-8.0.22-1.el7.x86_64.rpm-bundle.tar
+$ sudo yum install -y mysql-community-{server,client,common,libs}-*
+~~~
+MySQL 데이터 디렉토리 삭제/생성
+~~~
+$ sudo ls -alh /var/lib/mysql/    --> 디렉토리에 파일이 있으면 아래 명령 실행
+$ sudo rm -rf /var/lib/mysql
+$ sudo mkdir /var/lib/mysql
+$ sudo chown mysql:mysql /var/lib/mysql
+$ sudo chmod 700 /var/lib/mysql
+~~~
+UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
+~~~
+$ sudo vi /etc/my.cnf
+~~~
+-> 내용 추가
+~~~
+[client]
+default-character-set = utf8mb4
+
+[mysql]
+default-character-set = utf8mb4
+
+[mysqld]
+character-set-client-handshake = FALSE
+character-set-server = utf8mb4
+collation-server = utf8mb4_unicode_ci
+lower_case_table_names = 1              --> 대소문자 구분하지 않음
+~~~
+보안설정 -> 참조: https://dejavuqa.tistory.com/349
+~~~
+$ sudo systemctl enable mysqld
+$ sudo systemctl start mysqld
+$ sudo systemctl status mysqld
+$ sudo grep 'temporary password' /var/log/mysqld.log  --> 패스워드 확인
+$ sudo mysql_secure_installation
+~~~
+설정 확인
+~~~
+$ sudo systemctl restart mysqld
+$ sudo systemctl status mysqld
+$ mysql -u root -p
+
+mysql> show variables like 'c%';
+mysql> show variables like 'lower_case_table_names';
+~~~
+사용자 추가 / 권한부여 / DB 생성
+~~~
+mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+msyql> create database mydb;
+~~~
+서비스
+~~~
+$ sudo systemctl enable mysqld   --> 자동시작 등록
+$ sudo systemctl start mysqld    --> 시작
+$ sudo systemctl stop mysqld     --> 정지
+$ sudo systemctl restart mysqld  --> 재시작
+$ sudo systemctl status mysqld   --> 상태
+~~~
+
+***
+***
+***
+
+
 # MySQL 5.6 설치 on CentOS 7 (Yum Repository 방식)
 참고: https://dev.mysql.com/doc/refman/5.6/en/linux-installation-yum-repo.html  
 .  
