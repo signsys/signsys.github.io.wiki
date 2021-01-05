@@ -1,4 +1,4 @@
-* [MySQL 5.6 RPM 설치 on CentOS 7 (X86, 64bit)](https://github.com/signsys/signsys.github.io/wiki/MySQL-%EC%84%A4%EC%B9%98/_edit#mysql-56-rpm-%EC%84%A4%EC%B9%98-on-centos-7-x86-64bit)
+* [MySQL 5.6 RPM 설치 on CentOS 7 (X86, 64bit)](https://github.com/signsys/signsys.github.io/wiki/MySQL-%EC%84%A4%EC%B9%98#mysql-56-rpm-%EC%84%A4%EC%B9%98-on-centos-7-x86-64bit)
 * [MySQL 8.0 RPM 설치 on CentOS 7 (X86, 64bit)](https://github.com/signsys/signsys.github.io/wiki/MySQL-%EC%84%A4%EC%B9%98#mysql-80-rpm-%EC%84%A4%EC%B9%98-on-centos-7-x86-64bit)
 
 
