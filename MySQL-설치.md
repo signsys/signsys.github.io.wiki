@@ -151,7 +151,11 @@ $ sudo systemctl status mysqld   --> 상태
 ~~~
 
 ***
+.  
 ***
+.  
+***
+.  
 ***
 
 
