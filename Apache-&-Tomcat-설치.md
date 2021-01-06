@@ -93,6 +93,11 @@ $ sudo vi /opt/tomcat/latest/webapps/host-manager/META-INF/context.xml
 -->
 </Context>
 ~~~
+방화벽 포트 오픈
+~~~
+$ sudo firewall-cmd --zone=public --permanent --add-port=8080/tcp
+$ sudo firewall-cmd --reload
+~~~
 서비스 등록
 ~~~
 $ sudo systemctl daemon-reload
