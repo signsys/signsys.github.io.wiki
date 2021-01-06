@@ -1,8 +1,11 @@
 # Tomcat 9 설치 on CentOS 7
 참고: https://linuxize.com/post/how-to-install-tomcat-9-on-centos-7/  
+선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
 .  
-
-
+시스템 유저 tomcat 생성
+~~~
+$ sudo useradd -m -U -d /opt/tomcat -s /bin/false tomcat
+~~~
 
 ***
 .  
