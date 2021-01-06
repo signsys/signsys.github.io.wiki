@@ -1,10 +1,103 @@
 # Tomcat 9 설치 on CentOS 7
 참고: https://linuxize.com/post/how-to-install-tomcat-9-on-centos-7/  
+다운로드: https://tomcat.apache.org/download-90.cgi  
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
 .  
-시스템 유저 tomcat 생성
+서비스 기동을 위한 시스템 유저 tomcat 생성
 ~~~
 $ sudo useradd -m -U -d /opt/tomcat -s /bin/false tomcat
+~~~
+Tomcat 다운로드/압축해제
+~~~
+$ sudo yum install -y wget
+$ mkdir ~/Downloads
+$ cd ~/Downloads
+$ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.41/bin/apache-tomcat-9.0.41.tar.gz
+$ tar zxvf apache-tomcat-9.0.41.tar.gz
+~~~
+Tomcat 디렉토리 이동/링크/소유변경/실행속성
+~~~
+$ sudo mv ./apache-tomcat-9.0.41 /opt/tomcat/
+$ sudo ln -s /opt/tomcat/apache-tomcat-9.0.41 /opt/tomcat/latest
+$ sudo chown -R tomcat: /opt/tomcat
+$ sudo sh -c 'chmod +x /opt/tomcat/latest/bin/*.sh'
+~~~
+systemd unit file 생성
+~~~
+$ sudo vi /etc/systemd/system/tomcat.service
+~~~
+--> 내용 추가
+~~~
+[Unit]
+Description=Tomcat 9 servlet container
+After=network.target
+
+[Service]
+Type=forking
+
+User=tomcat
+Group=tomcat
+
+Environment="JAVA_HOME=/usr/lib/jvm/jre"
+Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
+
+Environment="CATALINA_BASE=/opt/tomcat/latest"
+Environment="CATALINA_HOME=/opt/tomcat/latest"
+Environment="CATALINA_PID=/opt/tomcat/latest/temp/tomcat.pid"
+Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+
+ExecStart=/opt/tomcat/latest/bin/startup.sh
+ExecStop=/opt/tomcat/latest/bin/shutdown.sh
+
+[Install]
+WantedBy=multi-user.target
+~~~
+Tomcat Manager 사용자 등록
+~~~
+$ sudo vi /opt/tomcat/latest/conf/tomcat-users.xml
+~~~
+--> 내용 수정
+~~~
+<tomcat-users>
+<!--
+    Comments
+-->
+   <role rolename="admin-gui"/>
+   <role rolename="manager-gui"/>
+   <user username="admin" password="admin_password" roles="admin-gui,manager-gui"/>
+</tomcat-users>
+~~~
+manager 접속 IP 제한 해제
+~~~
+$ sudo vi /opt/tomcat/latest/webapps/manager/META-INF/context.xml
+~~~
+--> 내용 수정
+~~~
+<Context antiResourceLocking="false" privileged="true" >
+<!--
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1" />
+-->
+</Context>
+~~~
+host-manager 접속 IP 제한 해제
+~~~
+$ sudo vi /opt/tomcat/latest/webapps/host-manager/META-INF/context.xml
+~~~
+--> 내용 수정
+~~~
+<Context antiResourceLocking="false" privileged="true" >
+<!--
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1" />
+-->
+</Context>
+~~~
+서비스 등록
+~~~
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable tomcat
+$ sudo systemctl start tomcat
 ~~~
 
 ***
