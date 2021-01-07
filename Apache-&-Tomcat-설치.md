@@ -1,8 +1,36 @@
 * [Apache 2.4 설치 on CentOS 7](https://github.com/signsys/signsys.github.io/wiki/Apache-&-Tomcat-%EC%84%A4%EC%B9%98#apache-24-%EC%84%A4%EC%B9%98-on-centos-7)
 * [Tomcat 9.0 설치 on CentOS 7](https://github.com/signsys/signsys.github.io/wiki/Apache-&-Tomcat-%EC%84%A4%EC%B9%98#tomcat-90-%EC%84%A4%EC%B9%98-on-centos-7)
-*
+.  
+***
 
 # Apache 2.4 설치 on CentOS 7
+사전설치
+~~~
+# yum install -y wget
+# yum install -y gcc-c++ openssl-devel expat-devel
+~~~
+소스 다운로드
+~~~
+# wget https://downloads.apache.org/httpd/httpd-2.4.46.tar.gz
+# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
+# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
+# wget https://ftp.pcre.org/pub/pcre/pcre-8.44.tar.gz
+# mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
+# mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
+~~~
+pcre 설치
+~~~
+# cd /usr/local/src/pcre-8.44/
+# ./configure
+# make
+# make install
+~~~
+httpd 설치
+~~~
+# cd /usr/local/src/httpd-2.4.46/
+# ./configure --prefix=/usr/local/httpd-2.4.46 --enable-mods-shared=most --enable-rewrite --enable-ssl --enable-expires
+~~~
+
 
 ***
 
