@@ -7,19 +7,13 @@
 사전설치
 ~~~
 # yum install -y wget
-# yum install -y gcc-c++ openssl-devel expat-devel
-~~~
-소스 다운로드
-~~~
-# wget https://downloads.apache.org/httpd/httpd-2.4.46.tar.gz
-# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
-# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
-# wget https://ftp.pcre.org/pub/pcre/pcre-8.44.tar.gz
-# mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
-# mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
+# yum install -y gcc-c++ expat-devel openssl-devel
 ~~~
 pcre 설치
 ~~~
+# cd /usr/local/src/
+# wget https://ftp.pcre.org/pub/pcre/pcre-8.44.tar.gz
+# tar zxvf pcre-8.44.tar.gz
 # cd /usr/local/src/pcre-8.44/
 # ./configure
 # make
@@ -27,10 +21,25 @@ pcre 설치
 ~~~
 httpd 설치
 ~~~
+# cd /usr/local/src/
+# wget https://downloads.apache.org/httpd/httpd-2.4.46.tar.gz
+# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
+# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
+# tar zxvf httpd-2.4.46.tar.gz
+# tar zxvf apr-1.7.0.tar.gz
+# tar zxvf apr-util-1.6.1.tar.gz
+# mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
+# mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
 # cd /usr/local/src/httpd-2.4.46/
-# ./configure --prefix=/usr/local/httpd-2.4.46 --enable-mods-shared=most --enable-rewrite --enable-ssl --enable-expires
+# ./configure --prefix=/usr/local/apache --enable-mods-shared=most --enable-rewrite --enable-ssl --enable-expires
 ~~~
-
+서비스 등록
+~~~
+# vi /usr/lib/systemd/system/httpd.service
+~~~
+--> 내용 추가
+~~~
+~~~
 
 ***
 
