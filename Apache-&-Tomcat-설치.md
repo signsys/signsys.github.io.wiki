@@ -7,7 +7,7 @@
 사전설치
 ~~~
 # yum install -y wget
-# yum install -y gcc-c++ expat-devel openssl-devel
+# yum install -y gcc gcc-c++ expat-devel openssl-devel
 ~~~
 pcre 설치
 ~~~
@@ -31,7 +31,9 @@ httpd 설치
 # mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
 # mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
 # cd /usr/local/src/httpd-2.4.46/
-# ./configure --prefix=/usr/local/apache --enable-mods-shared=most --enable-rewrite --enable-ssl --enable-expires
+#  ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
+# make
+# make install
 ~~~
 서비스 등록
 ~~~
@@ -39,6 +41,20 @@ httpd 설치
 ~~~
 --> 내용 추가
 ~~~
+[Unit]
+Description=The Apache HTTP Server
+
+[Service]
+Type=forking
+PIDFile=/home/name/httpd-2.4.29/logs/httpd.pid
+ExecStart=/home/name/httpd-2.4.29/bin/apachectl start
+ExecReload=/home/name/httpd-2.4.29/bin/apachectl graceful
+ExecStop=/home/name/httpd-2.4.29/bin/apachectl stop
+KillSignal=SIGCONT
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
 ~~~
 
 ***
