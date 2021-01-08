@@ -64,6 +64,15 @@ $ sudo systemctl start httpd   --> 시작
 $ sudo systemctl stop httpd    --> 정지
 $ sudo systemctl status httpd  --> 상태
 ~~~
+보안설정
+~~~
+# vi /usr/local/apache2/conf/httpd.conf
+~~~
+--> 내용 추가
+~~~
+ServerTokens OS     --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
+ServerSignature On  --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
+~~~
 
 ***
 
