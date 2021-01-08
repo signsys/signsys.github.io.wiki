@@ -66,6 +66,7 @@ $ sudo systemctl status httpd  --> 상태
 ~~~
 보안설정
 ~~~
+# cp /usr/local/apache2/conf/httpd.conf /usr/local/apache2/conf/httpd.conf.20210108
 # vi /usr/local/apache2/conf/httpd.conf
 ~~~
 --> 내용 추가
