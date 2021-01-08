@@ -75,8 +75,9 @@ $ sudo systemctl status httpd  --> 상태
 ~~~
 --> 내용 추가
 ~~~
-ServerTokens OS     --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
-ServerSignature On  --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
+ServerTokens OS         --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
+ServerSignature On      --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
+AddDefaultCharset UTF-8 --> Charset 설정
 ~~~
 httpd 재기동
 ~~~
