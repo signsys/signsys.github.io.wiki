@@ -46,10 +46,10 @@ Description=The Apache HTTP Server
 
 [Service]
 Type=forking
-PIDFile=/home/name/httpd-2.4.29/logs/httpd.pid
-ExecStart=/home/name/httpd-2.4.29/bin/apachectl start
-ExecReload=/home/name/httpd-2.4.29/bin/apachectl graceful
-ExecStop=/home/name/httpd-2.4.29/bin/apachectl stop
+PIDFile=/usr/local/apache2/logs/httpd.pid
+ExecStart=/usr/local/apache2/bin/apachectl start
+ExecReload=/usr/local/apache2/bin/apachectl graceful
+ExecStop=/usr/local/apache2/bin/apachectl stop
 KillSignal=SIGCONT
 PrivateTmp=true
 
