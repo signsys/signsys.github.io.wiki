@@ -195,6 +195,17 @@ $ sudo systemctl start tomcat   --> 시작
 $ sudo systemctl stop tomcat    --> 정지
 $ sudo systemctl status tomcat  --> 상태
 ~~~
+Manager에 등록할 어플리케이션 생성
+~~~
+$ mkdir -p ~/www/WEB-INF
+$ cat > index.jsp
+tomcat test
+^C
+$ cd WEB-INF/
+$ cat > web.xml
+<web-app/>
+^C
+~~~
 
 ***
 .  
