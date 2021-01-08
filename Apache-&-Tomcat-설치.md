@@ -9,10 +9,17 @@
 # yum install -y wget
 # yum install -y gcc gcc-c++ expat-devel openssl-devel
 ~~~
-pcre 설치
+다운로드
 ~~~
 # cd /usr/local/src/
 # wget https://ftp.pcre.org/pub/pcre/pcre-8.44.tar.gz
+# wget https://downloads.apache.org/httpd/httpd-2.4.46.tar.gz
+# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
+# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
+~~~
+pcre 설치
+~~~
+# cd /usr/local/src/
 # tar zxvf pcre-8.44.tar.gz
 # cd /usr/local/src/pcre-8.44/
 # ./configure
@@ -22,9 +29,6 @@ pcre 설치
 httpd 설치
 ~~~
 # cd /usr/local/src/
-# wget https://downloads.apache.org/httpd/httpd-2.4.46.tar.gz
-# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
-# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
 # tar zxvf httpd-2.4.46.tar.gz
 # tar zxvf apr-1.7.0.tar.gz
 # tar zxvf apr-util-1.6.1.tar.gz
@@ -73,6 +77,10 @@ $ sudo systemctl status httpd  --> 상태
 ~~~
 ServerTokens OS     --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
 ServerSignature On  --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
+~~~
+httpd 재기동
+~~~
+# systemctl restart httpd
 ~~~
 
 ***
