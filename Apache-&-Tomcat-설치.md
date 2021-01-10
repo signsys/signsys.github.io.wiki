@@ -113,20 +113,27 @@ $ sudo vi /etc/systemd/system/tomcat.service
 [Unit]
 Description=Apache Tomcat 9
 After=syslog.target network.target
+
 [Service]
 Type=forking
+
 Environment="JAVA_HOME=/usr/lib/jvm/jre"
 Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
+
 Environment="CATALINA_BASE=/usr/local/tomcat/latest"
+
 Environment="CATALINA_HOME=/usr/local/tomcat/latest"
 Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat.pid"
 Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+
 ExecStart=/usr/local/tomcat/latest/bin/startup.sh
 ExecStop=/usr/local/tomcat/latest/bin/shutdown.sh
+
 User=root
 Group=root
 UMask=0007
 RestartSec=10
+
 [Install]
 WantedBy=multi-user.target
 ~~~
