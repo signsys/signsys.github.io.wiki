@@ -97,6 +97,100 @@ $ cd ~/Downloads
 $ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.41/bin/apache-tomcat-9.0.41.tar.gz
 $ tar zxvf apache-tomcat-9.0.41.tar.gz
 ~~~
+Tomcat 디렉토리 이동/링크/소유변경/실행속성
+~~~
+$ sudo mv ./apache-tomcat-9.0.41 /usr/local/tomcat/
+$ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.41 /usr/local/tomcat/latest
+$ sudo sh -c 'chmod +x /usr/local/tomcat/latest/bin/*.sh'
+~~~
+서비스 등록
+~~~
+$ sudo vi /etc/systemd/system/tomcat.service
+~~~
+--> 내용 추가
+~~~
+[Unit]
+Description=Apache Tomcat 9
+After=syslog.target network.target
+
+[Service]
+Type=forking
+
+Environment="JAVA_HOME=/usr/lib/jvm/jre"
+Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
+
+Environment="CATALINA_BASE=/usr/local/tomcat/latest"
+
+Environment="CATALINA_HOME=/usr/local/tomcat/latest"
+Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat.pid"
+Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+
+ExecStart=/usr/local/tomcat/latest/bin/startup.sh
+ExecStop=/usr/local/tomcat/latest/bin/shutdown.sh
+
+User=root
+Group=root
+UMask=0007
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+~~~
+Tomcat Manager 사용자 등록
+~~~
+$ sudo vi /usr/local/tomcat/latest/conf/tomcat-users.xml
+~~~
+--> 내용 수정
+~~~
+<tomcat-users>
+<!--
+    Comments
+-->
+   <role rolename="admin-gui"/>
+   <role rolename="manager-gui"/>
+   <user username="admin" password="admin_password" roles="admin-gui,manager-gui"/>
+</tomcat-users>
+~~~
+manager 접속 IP 제한 해제
+~~~
+$ sudo vi /usr/local/tomcat/latest/webapps/manager/META-INF/context.xml
+~~~
+--> 내용 수정
+~~~
+<Context antiResourceLocking="false" privileged="true" >
+<!--
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1" />
+-->
+</Context>
+~~~
+host-manager 접속 IP 제한 해제
+~~~
+$ sudo vi /usr/local/tomcat/latest/webapps/host-manager/META-INF/context.xml
+~~~
+--> 내용 수정
+~~~
+<Context antiResourceLocking="false" privileged="true" >
+<!--
+  <Valve className="org.apache.catalina.valves.RemoteAddrValve"
+         allow="127\.\d+\.\d+\.\d+|::1|0:0:0:0:0:0:0:1" />
+-->
+</Context>
+~~~
+방화벽 포트 오픈
+~~~
+$ sudo firewall-cmd --zone=public --permanent --add-port=8080/tcp
+$ sudo firewall-cmd --reload
+~~~
+서비스 등록
+~~~
+$ sudo systemctl daemon-reload
+$ sudo systemctl enable tomcat  --> 상태
+$ sudo systemctl start tomcat   --> 시작
+$ sudo systemctl stop tomcat    --> 정지
+$ sudo systemctl status tomcat  --> 상태
+~~~
+
 ***
 
 
