@@ -102,7 +102,7 @@ Tomcat 디렉토리 이동/링크/소유변경/실행속성
 $ sudo mv ./apache-tomcat-9.0.41 /usr/local/tomcat/
 $ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.41 /usr/local/tomcat/latest
 ~~~
-서비스 등록
+systemd unit file 생성
 ~~~
 $ sudo vi /etc/systemd/system/tomcat.service
 ~~~
