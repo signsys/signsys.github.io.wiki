@@ -101,7 +101,6 @@ Tomcat 디렉토리 이동/링크/소유변경/실행속성
 ~~~
 $ sudo mv ./apache-tomcat-9.0.41 /usr/local/tomcat/
 $ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.41 /usr/local/tomcat/latest
-$ sudo sh -c 'chmod +x /usr/local/tomcat/latest/bin/*.sh'
 ~~~
 서비스 등록
 ~~~
