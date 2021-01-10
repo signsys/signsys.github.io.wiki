@@ -3,7 +3,7 @@
 https://blog.hanumoka.net/2018/04/30/centOs-20180430-centos-install-jdk/
 ~~~
 $ sudo yum list java*jdk-devel
-$ sudo yum install -y java-1.8.0-openjdk-devel.x86_64 -> OpenJDK 1.8 설치
+$ sudo yum install -y java-1.8.0-openjdk-devel.x86_64   --> OpenJDK 1.8 설치
 $ sudo javac -version -> 설치확인
 $ sudo rpm -qa java*jdk-devel -> 설치확인
 ~~~
