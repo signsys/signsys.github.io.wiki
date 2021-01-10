@@ -89,17 +89,18 @@ httpd 재기동
 다운로드: https://tomcat.apache.org/download-90.cgi  
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
 .  
-Tomcat 다운로드/압축해제
+Tomcat 다운로드
 ~~~
 $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
 $ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.41/bin/apache-tomcat-9.0.41.tar.gz
+
+~~~
+Tomcat 압축해제/이동/링크
+~~~
 $ tar zxvf apache-tomcat-9.0.41.tar.gz
-~~~
-Tomcat 디렉토리 이동/링크/소유변경/실행속성
-~~~
-$ sudo mv ./apache-tomcat-9.0.41 /usr/local/tomcat/
+$ sudo mv ./apache-tomcat-9.0.41/ /usr/local/tomcat/
 $ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.41 /usr/local/tomcat/latest
 ~~~
 systemd unit file 생성
