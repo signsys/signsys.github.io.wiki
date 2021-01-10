@@ -191,7 +191,13 @@ $ sudo systemctl start tomcat   --> 시작
 $ sudo systemctl stop tomcat    --> 정지
 $ sudo systemctl status tomcat  --> 상태
 ~~~
-
+CATALINA_BASE 변경
+~~~
+$ cd ~/
+$ mkdir www
+$ cd www
+$ sudo cp -r /usr/local/tomcat/latest/conf ./
+~~~
 ***
 
 
