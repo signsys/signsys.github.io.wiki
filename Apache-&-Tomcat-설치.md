@@ -100,7 +100,8 @@ $ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.41/bin/apache-tomcat-9.
 Tomcat 압축해제/이동/링크
 ~~~
 $ tar zxvf apache-tomcat-9.0.41.tar.gz
-$ sudo mv ./apache-tomcat-9.0.41/ /usr/local/tomcat/
+$ sudo mkdir /usr/local/tomcat
+$ sudo mv ./apache-tomcat-9.0.41 /usr/local/tomcat/
 $ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.41 /usr/local/tomcat/latest
 ~~~
 systemd unit file 생성
