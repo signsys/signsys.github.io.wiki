@@ -83,8 +83,7 @@ httpd 재기동
 ~~~
 # systemctl restart httpd
 ~~~
-
-***
+.  
 
 ***
 # Tomcat 9.0 설치 on CentOS 7
