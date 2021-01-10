@@ -141,7 +141,7 @@ Tomcat Manager 사용자 등록
 ~~~
 $ sudo vi /usr/local/tomcat/latest/conf/tomcat-users.xml
 ~~~
---> 내용 수정
+--> 내용 수정 (username/password 수정 필수)
 ~~~
 <tomcat-users>
 <!--
