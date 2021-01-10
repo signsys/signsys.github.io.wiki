@@ -193,11 +193,29 @@ $ sudo systemctl status tomcat  --> 상태
 ~~~
 CATALINA_BASE 변경
 ~~~
+$ sudo systemctl stop tomcat
 $ cd ~/
 $ mkdir www
 $ cd www
 $ sudo cp -r /usr/local/tomcat/latest/conf ./
+$ sudo cp -r /usr/local/tomcat/latest/logs ./
+$ sudo cp -r /usr/local/tomcat/latest/temp ./
+$ sudo cp -r /usr/local/tomcat/latest/webapps ./
+$ sudo cp -r /usr/local/tomcat/latest/work ./
+$ sudo vi /etc/systemd/system/tomcat.service
 ~~~
+--> 내용변경
+~~~
+변경 전: Environment="CATALINA_BASE=/usr/local/tomcat/latest"
+변경 후: Environment="CATALINA_BASE=/home/name/www"
+~~~
+tomcat 재시작
+~~~
+$ sudo systemctl daemon-reload
+$ sudo systemctl start tomcat   --> 시작
+~~~
+
+
 ***
 
 
