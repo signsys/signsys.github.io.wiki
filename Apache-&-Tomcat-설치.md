@@ -85,9 +85,22 @@ httpd 재기동
 ~~~
 
 ***
-
-
 # Tomcat 9.0 설치 on CentOS 7
+다운로드: https://tomcat.apache.org/download-90.cgi  
+선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
+.  
+Tomcat 다운로드/압축해제
+~~~
+$ sudo yum install -y wget
+$ mkdir ~/Downloads
+$ cd ~/Downloads
+$ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.41/bin/apache-tomcat-9.0.41.tar.gz
+$ tar zxvf apache-tomcat-9.0.41.tar.gz
+~~~
+***
+
+
+# Tomcat 9.0 설치 on CentOS 7 (B)
 참고: https://linuxize.com/post/how-to-install-tomcat-9-on-centos-7/  
 다운로드: https://tomcat.apache.org/download-90.cgi  
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
