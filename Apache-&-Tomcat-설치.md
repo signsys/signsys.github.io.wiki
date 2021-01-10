@@ -147,9 +147,9 @@ $ sudo vi /usr/local/tomcat/latest/conf/tomcat-users.xml
 <!--
     Comments
 -->
-   <role rolename="admin-gui"/>
-   <role rolename="manager-gui"/>
-   <user username="admin" password="admin_password" roles="admin-gui,manager-gui"/>
+  <role rolename="admin-gui"/>
+  <role rolename="manager-gui"/>
+  <user username="admin" password="admin_password" roles="admin-gui,manager-gui"/>
 </tomcat-users>
 ~~~
 manager 접속 IP 제한 해제
