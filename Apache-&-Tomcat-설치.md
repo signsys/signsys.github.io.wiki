@@ -207,12 +207,39 @@ $ sudo cp -r /usr/local/tomcat/latest/temp ./
 $ sudo cp -r /usr/local/tomcat/latest/webapps ./
 $ sudo cp -r /usr/local/tomcat/latest/work ./
 $ sudo chown -R name: ~/tomcat
-$ sudo vi /etc/systemd/system/tomcat.service
 ~~~
---> 내용변경
+systemd unit file 생성
 ~~~
-변경 전: Environment="CATALINA_BASE=/usr/local/tomcat/latest"
-변경 후: Environment="CATALINA_BASE=/home/name/tomcat"
+$ sudo vi /etc/systemd/system/tomcat-fo.service
+~~~
+--> 내용 추가
+~~~
+[Unit]
+Description=Apache Tomcat 9 - fo
+After=syslog.target network.target
+
+[Service]
+Type=forking
+
+Environment="JAVA_HOME=/usr/lib/jvm/jre"
+Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
+
+Environment="CATALINA_BASE=/home/name/kihs-fo"
+
+Environment="CATALINA_HOME=/usr/local/tomcat/latest"
+Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat.pid"
+Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+
+ExecStart=/usr/local/tomcat/latest/bin/startup.sh
+ExecStop=/usr/local/tomcat/latest/bin/shutdown.sh
+
+User=root
+Group=root
+UMask=0007
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
 ~~~
 tomcat 재시작
 ~~~
