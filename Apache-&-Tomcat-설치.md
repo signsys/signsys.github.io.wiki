@@ -202,6 +202,7 @@ $ sudo cp -r /usr/local/tomcat/latest/logs ./
 $ sudo cp -r /usr/local/tomcat/latest/temp ./
 $ sudo cp -r /usr/local/tomcat/latest/webapps ./
 $ sudo cp -r /usr/local/tomcat/latest/work ./
+$ sudo chown -R name: ~/www
 $ sudo vi /etc/systemd/system/tomcat.service
 ~~~
 --> 내용변경
