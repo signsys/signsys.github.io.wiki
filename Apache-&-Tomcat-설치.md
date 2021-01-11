@@ -92,6 +92,7 @@ httpd 재기동
 .  
 Tomcat 다운로드
 ~~~
+$ sudo yum install -y net-tools
 $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
