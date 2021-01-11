@@ -218,6 +218,7 @@ $ sudo systemctl start tomcat   --> 시작
 Manager에 등록할 어플리케이션 생성
 ~~~
 $ mkdir -p ~/www/WEB-INF
+$ cd www
 $ cat > index.jsp
 tomcat test
 ^C
