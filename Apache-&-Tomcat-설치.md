@@ -202,11 +202,11 @@ $ netstat -ntpl
 $ cd ~/
 $ mkdir tomcat_fo
 $ cd tomcat_fo
-$ sudo cp -r /usr/local/tomcat_fo/latest/conf ./
-$ sudo cp -r /usr/local/tomcat_fo/latest/logs ./
-$ sudo cp -r /usr/local/tomcat_fo/latest/temp ./
-$ sudo cp -r /usr/local/tomcat_fo/latest/webapps ./
-$ sudo cp -r /usr/local/tomcat_fo/latest/work ./
+$ sudo cp -r /usr/local/tomcat/latest/conf ./
+$ sudo cp -r /usr/local/tomcat/latest/logs ./
+$ sudo cp -r /usr/local/tomcat/latest/temp ./
+$ sudo cp -r /usr/local/tomcat/latest/webapps ./
+$ sudo cp -r /usr/local/tomcat/latest/work ./
 $ sudo chown -R name: ~/tomcat_fo
 ~~~
 systemd unit file 생성
