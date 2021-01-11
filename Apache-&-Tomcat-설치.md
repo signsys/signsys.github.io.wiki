@@ -245,7 +245,7 @@ WantedBy=multi-user.target
 tomcat 재시작
 ~~~
 $ sudo systemctl daemon-reload
-$ sudo systemctl start tomcat   --> 시작
+$ sudo systemctl start tomcat_fo   --> 시작
 ~~~
 Manager에 등록할 어플리케이션 생성
 ~~~
