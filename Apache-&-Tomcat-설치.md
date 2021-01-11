@@ -191,6 +191,10 @@ $ sudo systemctl start tomcat   --> 시작
 $ sudo systemctl stop tomcat    --> 정지
 $ sudo systemctl status tomcat  --> 상태
 ~~~
+
+
+***
+# Tomcat 설정
 CATALINA_BASE 변경
 ~~~
 $ sudo systemctl stop tomcat
