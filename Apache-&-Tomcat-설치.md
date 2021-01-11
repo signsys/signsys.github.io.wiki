@@ -198,6 +198,7 @@ $ sudo systemctl status tomcat  --> 상태
 CATALINA_BASE 변경
 ~~~
 $ sudo systemctl stop tomcat
+$ netstat -ntpl
 $ cd ~/
 $ mkdir tomcat
 $ cd tomcat
