@@ -200,18 +200,18 @@ CATALINA_BASE 변경
 $ sudo systemctl stop tomcat
 $ netstat -ntpl
 $ cd ~/
-$ mkdir tomcat
-$ cd tomcat
-$ sudo cp -r /usr/local/tomcat/latest/conf ./
-$ sudo cp -r /usr/local/tomcat/latest/logs ./
-$ sudo cp -r /usr/local/tomcat/latest/temp ./
-$ sudo cp -r /usr/local/tomcat/latest/webapps ./
-$ sudo cp -r /usr/local/tomcat/latest/work ./
-$ sudo chown -R name: ~/tomcat
+$ mkdir tomcat_fo
+$ cd tomcat_fo
+$ sudo cp -r /usr/local/tomcat_fo/latest/conf ./
+$ sudo cp -r /usr/local/tomcat_fo/latest/logs ./
+$ sudo cp -r /usr/local/tomcat_fo/latest/temp ./
+$ sudo cp -r /usr/local/tomcat_fo/latest/webapps ./
+$ sudo cp -r /usr/local/tomcat_fo/latest/work ./
+$ sudo chown -R name: ~/tomcat_fo
 ~~~
 systemd unit file 생성
 ~~~
-$ sudo vi /etc/systemd/system/tomcat-fo.service
+$ sudo vi /etc/systemd/system/tomcat_fo.service
 ~~~
 --> 내용 추가
 ~~~
@@ -225,7 +225,7 @@ Type=forking
 Environment="JAVA_HOME=/usr/lib/jvm/jre"
 Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
 
-Environment="CATALINA_BASE=/home/name/kihs-fo"
+Environment="CATALINA_BASE=/home/name/tomcat_fo"
 
 Environment="CATALINA_HOME=/usr/local/tomcat/latest"
 Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat.pid"
