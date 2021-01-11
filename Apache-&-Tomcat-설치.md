@@ -186,7 +186,6 @@ $ sudo firewall-cmd --reload
 서비스 등록
 ~~~
 $ sudo systemctl daemon-reload
-$ sudo systemctl enable tomcat  --> 상태
 $ sudo systemctl start tomcat   --> 시작
 $ sudo systemctl stop tomcat    --> 정지
 $ sudo systemctl status tomcat  --> 상태
