@@ -375,13 +375,11 @@ WantedBy=multi-user.target
 $ sudo systemctl daemon-reload
 $ sudo systemctl start tomcat_fo   --> 시작
 $ sudo systemctl start tomcat_bo   --> 시작
-
-***
-
-***
+~~~
 
 
-***
+
+
 
 
 ***
