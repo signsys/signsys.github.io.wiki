@@ -370,6 +370,14 @@ RestartSec=10
 [Install]
 WantedBy=multi-user.target
 ~~~
+방화벽 포트 오픈
+~~~
+$ sudo firewall-cmd --zone=public --permanent --add-port=11080/tcp
+$ sudo firewall-cmd --zone=public --permanent --add-port=11009/tcp
+$ sudo firewall-cmd --zone=public --permanent --add-port=12080/tcp
+$ sudo firewall-cmd --zone=public --permanent --add-port=12009/tcp
+$ sudo firewall-cmd --reload
+~~~
 서비스 등록
 ~~~
 $ sudo systemctl daemon-reload
