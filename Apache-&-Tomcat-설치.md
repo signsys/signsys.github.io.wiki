@@ -220,7 +220,6 @@ $ vi ~/tomcat_fo/conf/server.xml
       </Host>
     </Engine>
   </Service>
-
 </Server>
 ~~~
 server.xml 수정 - bo
@@ -284,7 +283,7 @@ $ cd ~/tomcat_fo/webapps
 $ mkdir -p ./www/WEB-INF
 $ cd www
 $ cat > index.jsp
-tomcat test
+Tomcat - fo
 ^C
 $ cd WEB-INF/
 $ cat > web.xml
@@ -297,7 +296,7 @@ $ cd ~/tomcat_bo/webapps
 $ mkdir -p ./cms/WEB-INF
 $ cd cms
 $ cat > index.jsp
-tomcat test
+Tomcat - bo
 ^C
 $ cd WEB-INF/
 $ cat > web.xml
