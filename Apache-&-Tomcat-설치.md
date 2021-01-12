@@ -338,7 +338,7 @@ WantedBy=multi-user.target
 ~~~
 systemd unit file 생성 - bo
 ~~~
-$ sudo vi /etc/systemd/system/tomcat_fo.service
+$ sudo vi /etc/systemd/system/tomcat_bo.service
 ~~~
 --> 내용 추가
 ~~~
