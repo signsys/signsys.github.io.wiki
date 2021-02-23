@@ -16,3 +16,8 @@
 --> 아이디/비번 입력
 ~~~
 참고: https://opentutorials.org/course/3841/22831
+
+***
+# gitlab-runner 설정
+참조: https://allroundplaying.tistory.com/21  
+.  
