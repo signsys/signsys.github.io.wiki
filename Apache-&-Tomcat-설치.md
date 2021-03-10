@@ -62,11 +62,11 @@ WantedBy=multi-user.target
 ~~~
 서비스 등록
 ~~~
-$ sudo systemctl daemon-reload
-$ sudo systemctl enable httpd  --> 상태
-$ sudo systemctl start httpd   --> 시작
-$ sudo systemctl stop httpd    --> 정지
-$ sudo systemctl status httpd  --> 상태
+# systemctl daemon-reload
+# systemctl enable httpd  --> 상태
+# systemctl start httpd   --> 시작
+# systemctl stop httpd    --> 정지
+# systemctl status httpd  --> 상태
 ~~~
 보안설정
 ~~~
