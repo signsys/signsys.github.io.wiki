@@ -98,14 +98,14 @@ $ sudo yum install -y net-tools
 $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
-$ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.41/bin/apache-tomcat-9.0.41.tar.gz
+$ wget https://downloads.apache.org/tomcat/tomcat-9/v9.0.44/bin/apache-tomcat-9.0.44.tar.gz
 ~~~
 Tomcat 압축해제/이동/링크
 ~~~
-$ tar zxvf apache-tomcat-9.0.41.tar.gz
+$ tar zxvf apache-tomcat-9.0.44.tar.gz
 $ sudo mkdir /usr/local/tomcat
-$ sudo mv ./apache-tomcat-9.0.41 /usr/local/tomcat/
-$ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.41 /usr/local/tomcat/latest
+$ sudo mv ./apache-tomcat-9.0.44 /usr/local/tomcat/
+$ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.44 /usr/local/tomcat/latest
 ~~~
 Tomcat Manager 사용자 등록
 ~~~
