@@ -5,11 +5,32 @@
 ***
 
 # NGINX 설치 on CentOS 7
-참고: https://linuxize.com/post/how-to-install-nginx-on-centos-7/  
+참고: https://goodlife-coding.tistory.com/entry/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B4%80%EB%A6%AC%EC%9E%90%EB%A5%BC-%ED%86%B5%ED%95%B4-NGINX-%EC%B5%9C%EC%8B%A0-%EB%B2%84%EC%A0%84MainlineStable-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0  
+Repository 추가
+~~~
+$ sudo vi /etc/yum.repos.d/nginx.repo
+~~~
+--> 내용추가
+~~~
+[nginx-stable]
+name=nginx stable repo
+baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
+gpgcheck=1
+enabled=1
+gpgkey=https://nginx.org/keys/nginx_signing.key
+
+[nginx-mainline]
+name=nginx mainline repo
+baseurl=http://nginx.org/packages/mainline/centos/$releasever/$basearch/
+gpgcheck=1
+enabled=0
+gpgkey=https://nginx.org/keys/nginx_signing.key
+~~~
 NGINX 설치
 ~~~
-# yum install -y epel-release
-# yum install -y nginx
+$ sudo yum install -y yum-utils
+$ sudo yum-config-manager --enable nginx-mainline
+$ sudo yum install -y nginx
 ~~~
 
 ***
