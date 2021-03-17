@@ -3,6 +3,16 @@
 
 ***
 
+# NGINX 설치 on CentOS 7
+참고: https://linuxize.com/post/how-to-install-nginx-on-centos-7/  
+NGINX 설치
+~~~
+# yum install -y epel-release
+# yum install -y nginx
+~~~
+
+***
+
 # Apache 2.4 설치 on CentOS 7
 사전설치
 ~~~
