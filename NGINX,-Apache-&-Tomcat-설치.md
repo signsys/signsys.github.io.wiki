@@ -29,7 +29,7 @@ gpgkey=https://nginx.org/keys/nginx_signing.key
 NGINX 설치
 ~~~
 $ sudo yum install -y yum-utils
-$ sudo yum-config-manager --enable nginx-mainline
+$ sudo yum-config-manager --enable nginx-mainline    --> mainline 선택
 $ sudo yum install -y nginx
 ~~~
 
