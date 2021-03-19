@@ -139,6 +139,236 @@ $ sudo mkdir /usr/local/tomcat
 $ sudo mv ./apache-tomcat-9.0.44 /usr/local/tomcat/
 $ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.44 /usr/local/tomcat/latest
 ~~~
+CATALINA_BASE 복사
+~~~
+$ cd ~/
+$ mkdir tomcat_site_fo
+$ cd tomcat_site_fo
+$ sudo cp -r /usr/local/tomcat/latest/conf ./
+$ sudo cp -r /usr/local/tomcat/latest/logs ./
+$ sudo cp -r /usr/local/tomcat/latest/temp ./
+$ sudo cp -r /usr/local/tomcat/latest/webapps ./
+$ sudo cp -r /usr/local/tomcat/latest/work ./
+$ cd ~/
+$ sudo chown -R name: ~/tomcat_site_fo
+$ cp -r tomcat_site_fo tomcat_site_bo
+~~~
+server.xml 수정 - fo
+~~~
+$ vi ~/tomcat_site_fo/conf/server.xml
+~~~
+--> 전체 내용 변경
+~~~
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="11005" shutdown="SHUTDOWN">
+  <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+  <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
+  <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
+  <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
+  <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
+
+  <GlobalNamingResources>
+    <Resource name="UserDatabase" auth="Container"
+              type="org.apache.catalina.UserDatabase"
+              description="User database that can be updated and saved"
+              factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
+              pathname="conf/tomcat-users.xml" />
+  </GlobalNamingResources>
+
+  <Service name="Catalina_site_fo">
+
+    <Connector port="11080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               URIEncoding="UTF-8"
+               redirectPort="11443" />
+    <Connector port="11009" protocol="AJP/1.3"
+               address="0.0.0.0"
+               URIEncoding="UTF-8"
+               secretRequired="false"
+               redirectPort="11443" />
+
+    <Engine name="Catalina_site_fo" defaultHost="localhost">
+
+      <Realm className="org.apache.catalina.realm.LockOutRealm">
+        <Realm className="org.apache.catalina.realm.UserDatabaseRealm"
+               resourceName="UserDatabase"/>
+      </Realm>
+
+      <Host name="localhost"  appBase="webapps"
+            unpackWARs="true" autoDeploy="true">
+
+        <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
+               prefix="localhost_access_log" suffix=".txt"
+               pattern="%h %l %u %t &quot;%r&quot; %s %b" />
+               
+        <Context docBase="www" path="/" reloadable="true" />
+
+      </Host>
+    </Engine>
+  </Service>
+</Server>
+~~~
+server.xml 수정 - bo
+~~~
+$ vi ~/tomcat_site_bo/conf/server.xml
+~~~
+--> 전체 내용 변경
+~~~
+<?xml version="1.0" encoding="UTF-8"?>
+<Server port="12005" shutdown="SHUTDOWN">
+  <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+  <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
+  <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
+  <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
+  <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
+
+  <GlobalNamingResources>
+    <Resource name="UserDatabase" auth="Container"
+              type="org.apache.catalina.UserDatabase"
+              description="User database that can be updated and saved"
+              factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
+              pathname="conf/tomcat-users.xml" />
+  </GlobalNamingResources>
+
+  <Service name="Catalina_site_bo">
+
+    <Connector port="12080" protocol="HTTP/1.1"
+               connectionTimeout="20000"
+               URIEncoding="UTF-8"
+               redirectPort="12443" />
+    <Connector port="12009" protocol="AJP/1.3"
+               address="0.0.0.0"
+               URIEncoding="UTF-8"
+               secretRequired="false"
+               redirectPort="12443" />
+
+    <Engine name="Catalina_site_bo" defaultHost="localhost">
+
+      <Realm className="org.apache.catalina.realm.LockOutRealm">
+        <Realm className="org.apache.catalina.realm.UserDatabaseRealm"
+               resourceName="UserDatabase"/>
+      </Realm>
+
+      <Host name="localhost"  appBase="webapps"
+            unpackWARs="true" autoDeploy="true">
+
+        <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
+               prefix="localhost_access_log" suffix=".txt"
+               pattern="%h %l %u %t &quot;%r&quot; %s %b" />
+               
+        <Context docBase="cms" path="/cms" reloadable="true" />
+
+      </Host>
+    </Engine>
+  </Service>
+</Server>
+~~~
+어플리케이션 생성 - fo
+~~~
+$ cd ~/tomcat_site_fo/webapps
+$ mkdir -p ./www/WEB-INF
+$ cd www
+$ cat > index.jsp
+Tomcat - fo
+^C
+$ cd WEB-INF/
+$ cat > web.xml
+<web-app/>
+^C
+~~~
+어플리케이션 생성 - bo
+~~~
+$ cd ~/tomcat_site_bo/webapps
+$ mkdir -p ./cms/WEB-INF
+$ cd cms
+$ cat > index.jsp
+Tomcat - bo
+^C
+$ cd WEB-INF/
+$ cat > web.xml
+<web-app/>
+^C
+~~~
+systemd unit file 생성 - fo
+~~~
+$ sudo vi /etc/systemd/system/tomcat_site_fo.service
+~~~
+--> 내용 추가
+~~~
+[Unit]
+Description=Apache Tomcat 9 - tomcat_site_fo
+After=syslog.target network.target
+
+[Service]
+Type=forking
+
+Environment="JAVA_HOME=/usr/lib/jvm/jre"
+Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
+
+Environment="CATALINA_HOME=/usr/local/tomcat/latest"
+Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+
+Environment="CATALINA_BASE=/home/name/tomcat_site_fo"
+Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat_site_fo.pid"
+
+ExecStart=/usr/local/tomcat/latest/bin/startup.sh
+ExecStop=/usr/local/tomcat/latest/bin/shutdown.sh
+
+User=root
+Group=root
+UMask=0007
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+~~~
+systemd unit file 생성 - bo
+~~~
+$ sudo vi /etc/systemd/system/tomcat_site_bo.service
+~~~
+--> 내용 추가
+~~~
+[Unit]
+Description=Apache Tomcat 9 - tomcat_site_bo
+After=syslog.target network.target
+
+[Service]
+Type=forking
+
+Environment="JAVA_HOME=/usr/lib/jvm/jre"
+Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
+
+Environment="CATALINA_HOME=/usr/local/tomcat/latest"
+Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
+
+Environment="CATALINA_BASE=/home/name/tomcat_site_bo"
+Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat_site_bo.pid"
+
+ExecStart=/usr/local/tomcat/latest/bin/startup.sh
+ExecStop=/usr/local/tomcat/latest/bin/shutdown.sh
+
+User=root
+Group=root
+UMask=0007
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
+~~~
+방화벽 포트 오픈
+~~~
+$ sudo firewall-cmd --zone=public --permanent --add-port=11080/tcp
+$ sudo firewall-cmd --zone=public --permanent --add-port=11009/tcp
+$ sudo firewall-cmd --zone=public --permanent --add-port=12080/tcp
+$ sudo firewall-cmd --zone=public --permanent --add-port=12009/tcp
+$ sudo firewall-cmd --reload
+~~~
+서비스 등록
+~~~
+$ sudo systemctl daemon-reload
+$ sudo systemctl start tomcat_site_fo   --> 시작
+$ sudo systemctl start tomcat_site_bo   --> 시작
+~~~
 Tomcat Manager 사용자 등록
 ~~~
 $ sudo vi /usr/local/tomcat/latest/conf/tomcat-users.xml
@@ -184,236 +414,6 @@ $ sudo vi /usr/local/tomcat/latest/webapps/host-manager/META-INF/context.xml
 ~~~
 $ sudo firewall-cmd --zone=public --permanent --add-port=8080/tcp
 $ sudo firewall-cmd --reload
-~~~
-CATALINA_BASE 복사
-~~~
-$ cd ~/
-$ mkdir tomcat_fo
-$ cd tomcat_fo
-$ sudo cp -r /usr/local/tomcat/latest/conf ./
-$ sudo cp -r /usr/local/tomcat/latest/logs ./
-$ sudo cp -r /usr/local/tomcat/latest/temp ./
-$ sudo cp -r /usr/local/tomcat/latest/webapps ./
-$ sudo cp -r /usr/local/tomcat/latest/work ./
-$ cd ~/
-$ sudo chown -R name: ~/tomcat_fo
-$ cp -r tomcat_fo tomcat_bo
-~~~
-server.xml 수정 - fo
-~~~
-$ vi ~/tomcat_fo/conf/server.xml
-~~~
---> 전체 내용 변경
-~~~
-<?xml version="1.0" encoding="UTF-8"?>
-<Server port="11005" shutdown="SHUTDOWN">
-  <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
-  <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
-  <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
-  <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
-  <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
-
-  <GlobalNamingResources>
-    <Resource name="UserDatabase" auth="Container"
-              type="org.apache.catalina.UserDatabase"
-              description="User database that can be updated and saved"
-              factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
-              pathname="conf/tomcat-users.xml" />
-  </GlobalNamingResources>
-
-  <Service name="Catalina_fo">
-
-    <Connector port="11080" protocol="HTTP/1.1"
-               connectionTimeout="20000"
-               URIEncoding="UTF-8"
-               redirectPort="11443" />
-    <Connector port="11009" protocol="AJP/1.3"
-               address="::1"
-               URIEncoding="UTF-8"
-               secretRequired="false"
-               redirectPort="11443" />
-
-    <Engine name="Catalina_fo" defaultHost="localhost">
-
-      <Realm className="org.apache.catalina.realm.LockOutRealm">
-        <Realm className="org.apache.catalina.realm.UserDatabaseRealm"
-               resourceName="UserDatabase"/>
-      </Realm>
-
-      <Host name="localhost"  appBase="webapps"
-            unpackWARs="true" autoDeploy="true">
-
-        <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
-               prefix="localhost_access_log" suffix=".txt"
-               pattern="%h %l %u %t &quot;%r&quot; %s %b" />
-               
-        <Context docBase="www" path="/" reloadable="true" />
-
-      </Host>
-    </Engine>
-  </Service>
-</Server>
-~~~
-server.xml 수정 - bo
-~~~
-$ vi ~/tomcat_bo/conf/server.xml
-~~~
---> 전체 내용 변경
-~~~
-<?xml version="1.0" encoding="UTF-8"?>
-<Server port="12005" shutdown="SHUTDOWN">
-  <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
-  <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
-  <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
-  <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
-  <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
-
-  <GlobalNamingResources>
-    <Resource name="UserDatabase" auth="Container"
-              type="org.apache.catalina.UserDatabase"
-              description="User database that can be updated and saved"
-              factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
-              pathname="conf/tomcat-users.xml" />
-  </GlobalNamingResources>
-
-  <Service name="Catalina_bo">
-
-    <Connector port="12080" protocol="HTTP/1.1"
-               connectionTimeout="20000"
-               URIEncoding="UTF-8"
-               redirectPort="12443" />
-    <Connector port="12009" protocol="AJP/1.3"
-               address="::1"
-               URIEncoding="UTF-8"
-               secretRequired="false"
-               redirectPort="12443" />
-
-    <Engine name="Catalina_bo" defaultHost="localhost">
-
-      <Realm className="org.apache.catalina.realm.LockOutRealm">
-        <Realm className="org.apache.catalina.realm.UserDatabaseRealm"
-               resourceName="UserDatabase"/>
-      </Realm>
-
-      <Host name="localhost"  appBase="webapps"
-            unpackWARs="true" autoDeploy="true">
-
-        <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
-               prefix="localhost_access_log" suffix=".txt"
-               pattern="%h %l %u %t &quot;%r&quot; %s %b" />
-               
-        <Context docBase="cms" path="/cms" reloadable="true" />
-
-      </Host>
-    </Engine>
-  </Service>
-</Server>
-~~~
-어플리케이션 생성 - fo
-~~~
-$ cd ~/tomcat_fo/webapps
-$ mkdir -p ./www/WEB-INF
-$ cd www
-$ cat > index.jsp
-Tomcat - fo
-^C
-$ cd WEB-INF/
-$ cat > web.xml
-<web-app/>
-^C
-~~~
-어플리케이션 생성 - bo
-~~~
-$ cd ~/tomcat_bo/webapps
-$ mkdir -p ./cms/WEB-INF
-$ cd cms
-$ cat > index.jsp
-Tomcat - bo
-^C
-$ cd WEB-INF/
-$ cat > web.xml
-<web-app/>
-^C
-~~~
-systemd unit file 생성 - fo
-~~~
-$ sudo vi /etc/systemd/system/tomcat_fo.service
-~~~
---> 내용 추가
-~~~
-[Unit]
-Description=Apache Tomcat 9 - fo
-After=syslog.target network.target
-
-[Service]
-Type=forking
-
-Environment="JAVA_HOME=/usr/lib/jvm/jre"
-Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
-
-Environment="CATALINA_HOME=/usr/local/tomcat/latest"
-Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
-
-Environment="CATALINA_BASE=/home/name/tomcat_fo"
-Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat_fo.pid"
-
-ExecStart=/usr/local/tomcat/latest/bin/startup.sh
-ExecStop=/usr/local/tomcat/latest/bin/shutdown.sh
-
-User=root
-Group=root
-UMask=0007
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-~~~
-systemd unit file 생성 - bo
-~~~
-$ sudo vi /etc/systemd/system/tomcat_bo.service
-~~~
---> 내용 추가
-~~~
-[Unit]
-Description=Apache Tomcat 9 - bo
-After=syslog.target network.target
-
-[Service]
-Type=forking
-
-Environment="JAVA_HOME=/usr/lib/jvm/jre"
-Environment="JAVA_OPTS=-Djava.security.egd=file:///dev/urandom"
-
-Environment="CATALINA_HOME=/usr/local/tomcat/latest"
-Environment="CATALINA_OPTS=-Xms512M -Xmx1024M -server -XX:+UseParallelGC"
-
-Environment="CATALINA_BASE=/home/name/tomcat_bo"
-Environment="CATALINA_PID=/usr/local/tomcat/latest/temp/tomcat_bo.pid"
-
-ExecStart=/usr/local/tomcat/latest/bin/startup.sh
-ExecStop=/usr/local/tomcat/latest/bin/shutdown.sh
-
-User=root
-Group=root
-UMask=0007
-RestartSec=10
-
-[Install]
-WantedBy=multi-user.target
-~~~
-방화벽 포트 오픈
-~~~
-$ sudo firewall-cmd --zone=public --permanent --add-port=11080/tcp
-$ sudo firewall-cmd --zone=public --permanent --add-port=11009/tcp
-$ sudo firewall-cmd --zone=public --permanent --add-port=12080/tcp
-$ sudo firewall-cmd --zone=public --permanent --add-port=12009/tcp
-$ sudo firewall-cmd --reload
-~~~
-서비스 등록
-~~~
-$ sudo systemctl daemon-reload
-$ sudo systemctl start tomcat_fo   --> 시작
-$ sudo systemctl start tomcat_bo   --> 시작
 ~~~
 
 
