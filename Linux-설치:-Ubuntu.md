@@ -1,3 +1,19 @@
+# Linux 설치: Ubuntu 20.04
+Ubuntu Server 설치 참고  
+https://vincetory.com/46  
+
+Ubuntu 고정IP 설정  
+참고: https://www.manualfactory.net/13079
+~~~
+$ cd /etc/netplan
+$ ls -alh                            --> yaml 파일 찾기
+$ sudo vi 00-installer-config.yaml   --> IP 설정
+$ sudo netplan apply
+~~~
+
+***
+
+# Linux 설치: Ubuntu 16.04
 설치 참고  
 http://itstudyblog.tistory.com/387  
 
