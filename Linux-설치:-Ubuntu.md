@@ -2,13 +2,18 @@
 Ubuntu Server 설치 참고  
 https://vincetory.com/46  
 
-Ubuntu 고정IP 설정  
+IP 변경 (18.04, 20.04)
 참고: https://www.manualfactory.net/13079
 ~~~
 $ cd /etc/netplan
 $ ls -alh                            --> yaml 파일 찾기
 $ sudo vi 00-installer-config.yaml   --> IP 설정
 $ sudo netplan apply
+~~~
+hostname 설정
+~~~
+$ sudo hostname
+$ sudo hostnamectl set-hostname abc
 ~~~
 
 ***
