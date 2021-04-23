@@ -1,5 +1,4 @@
 # Docker CE 설치 on CentOS 7
-## Repository를 이용한 Docker 설치  
 https://docs.docker.com/engine/install/centos/  
 Docker 설치 및 repository 설정
 ~~~
@@ -25,7 +24,6 @@ $ docker-compose --version
 ***
 
 # Docker CE 설치 on Ubuntu 16.04
-## Repository를 이용한 Docker 설치
 Docker repository 설정
 ~~~
 $ sudo apt-get update
