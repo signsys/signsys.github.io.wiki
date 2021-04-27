@@ -32,6 +32,30 @@ $ sudo yum install -y yum-utils
 $ sudo yum-config-manager --enable nginx-mainline    --> 1.19 설치를 위해 mainline 선택
 $ sudo yum install -y nginx
 ~~~
+
+***
+# NGINX 1.20 설치 on CentOS 7
+참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
+nginx.repo 파일 생성
+~~~
+$ sudo touch /etc/yum.repos.d/nginx.repo
+$ sudo vi /etc/yum.repos.d/nginx.repo
+~~~
+--> 내용추가
+~~~
+[nginx]
+name=nginx repo
+baseurl=https://nginx.org/packages/rhel/7/$basearch/
+gpgcheck=0
+enabled=1
+~~~
+설치
+~~~
+$ sudo yum install -y nginx.x86_64
+$ sudo systemctl start nginx
+$ sudo systemctl enable nginx
+$ curl http://localhost
+~~~
 에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
 ~~~
 $ sudo chown -R nginx:nginx /var/cache/nginx
