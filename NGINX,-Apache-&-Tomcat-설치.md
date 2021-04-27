@@ -32,6 +32,10 @@ $ sudo yum install -y yum-utils
 $ sudo yum-config-manager --enable nginx-mainline    --> 1.19 설치를 위해 mainline 선택
 $ sudo yum install -y nginx
 ~~~
+에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
+~~~
+$ sudo chown -R nginx:nginx /var/cache/nginx
+~~~
 
 ***
 
