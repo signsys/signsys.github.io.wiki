@@ -1,8 +1,35 @@
-* [NGINX 1.19 설치 on CentOS 7](https://github.com/signsys/signsys.github.io/wiki/Apache-&-Tomcat-%EC%84%A4%EC%B9%98#nginx-%EC%84%A4%EC%B9%98-on-centos-7)
+* [NGINX Yum 설치 on CentOS 7](https://github.com/signsys/signsys.github.io/wiki/NGINX,-Apache-&-Tomcat-%EC%84%A4%EC%B9%98#nginx-120-%EC%84%A4%EC%B9%98-on-centos-7)
+* [NGINX 컴파일 설치 on CentOS 7](https://github.com/signsys/signsys.github.io/wiki/Apache-&-Tomcat-%EC%84%A4%EC%B9%98#nginx-%EC%84%A4%EC%B9%98-on-centos-7)
 * [Apache 2.4 설치 on CentOS 7](https://github.com/signsys/signsys.github.io/wiki/Apache-&-Tomcat-%EC%84%A4%EC%B9%98#apache-24-%EC%84%A4%EC%B9%98-on-centos-7)
 * [Tomcat 9.0 설치 on CentOS 7](https://github.com/signsys/signsys.github.io/wiki/Apache-&-Tomcat-%EC%84%A4%EC%B9%98#tomcat-90-%EC%84%A4%EC%B9%98-on-centos-7)
 
 ***
+# NGINX 1.20 설치 on CentOS 7
+참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
+nginx.repo 파일 생성
+~~~
+$ sudo touch /etc/yum.repos.d/nginx.repo
+$ sudo vi /etc/yum.repos.d/nginx.repo
+~~~
+--> 내용추가
+~~~
+[nginx]
+name=nginx repo
+baseurl=https://nginx.org/packages/rhel/7/$basearch/
+gpgcheck=0
+enabled=1
+~~~
+설치
+~~~
+$ sudo yum install -y nginx.x86_64
+$ sudo systemctl start nginx
+$ sudo systemctl enable nginx
+$ curl http://localhost
+~~~
+에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
+~~~
+$ sudo chown -R nginx:nginx /var/cache/nginx
+~~~
 
 # NGINX 1.19 설치 on CentOS 7
 참고: https://goodlife-coding.tistory.com/entry/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B4%80%EB%A6%AC%EC%9E%90%EB%A5%BC-%ED%86%B5%ED%95%B4-NGINX-%EC%B5%9C%EC%8B%A0-%EB%B2%84%EC%A0%84MainlineStable-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0  
@@ -34,32 +61,6 @@ $ sudo yum install -y nginx
 ~~~
 
 ***
-# NGINX 1.20 설치 on CentOS 7
-참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
-nginx.repo 파일 생성
-~~~
-$ sudo touch /etc/yum.repos.d/nginx.repo
-$ sudo vi /etc/yum.repos.d/nginx.repo
-~~~
---> 내용추가
-~~~
-[nginx]
-name=nginx repo
-baseurl=https://nginx.org/packages/rhel/7/$basearch/
-gpgcheck=0
-enabled=1
-~~~
-설치
-~~~
-$ sudo yum install -y nginx.x86_64
-$ sudo systemctl start nginx
-$ sudo systemctl enable nginx
-$ curl http://localhost
-~~~
-에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
-~~~
-$ sudo chown -R nginx:nginx /var/cache/nginx
-~~~
 
 ***
 
