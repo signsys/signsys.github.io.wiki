@@ -30,6 +30,10 @@ $ curl http://localhost
 ~~~
 $ sudo chown -R nginx:nginx /var/cache/nginx
 ~~~
+에러: 502 Bad Gateway
+~~~
+$ sudo setsebool -P httpd_can_network_connect true
+~~~
 
 # NGINX 1.19 설치 on CentOS 7
 참고: https://goodlife-coding.tistory.com/entry/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B4%80%EB%A6%AC%EC%9E%90%EB%A5%BC-%ED%86%B5%ED%95%B4-NGINX-%EC%B5%9C%EC%8B%A0-%EB%B2%84%EC%A0%84MainlineStable-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0  
