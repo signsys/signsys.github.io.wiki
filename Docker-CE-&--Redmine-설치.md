@@ -76,28 +76,29 @@ $ sudo vi docker-compose.yml
 version: '3.2'
 
 services:
+
      redmine:
-          image: redmine:3.4.4
+          image: redmine:4.2
           restart: always
           container_name: redmine
-          ports:
-               - 3000:3000
           volumes:
                - ./redmine/files:/usr/src/redmine/files
                - ./redmine/plugins:/usr/src/redmine/plugins
                - ./redmine/themes:/usr/src/redmine/public/themes
+          ports:
+               - 3000:3000
           environment:
                REDMINE_DB_MYSQL: db
                REDMINE_DB_PASSWORD: redmine
                REDMINE_DB_DATABASE: redmine
                REDMINE_DB_ENCODING: utf8
+               REDMINE_SECRET_KEY_BASE: supersecretkey
+               
      db:
           image: mysql:5.7
           restart: always
           ports:
                - 3306:3306
-          volumes:
-               - ./redmine/db:/var/lib/mysql
           environment:
                MYSQL_ROOT_PASSWORD: redmine
                MYSQL_DATABASE: redmine
