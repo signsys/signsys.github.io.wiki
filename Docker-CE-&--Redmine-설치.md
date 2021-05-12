@@ -141,7 +141,7 @@ $ sudo docker exec docker_db_1 sh -c 'exec mysqldump --all-databases -uroot -p"$
 ~~~
 DB 백업 파일 복사
 ~~~
-$ sudo docker exec -it docker_db_1 bash
+$ cd /srv/docker
 $ sudo docker cp ./redmine.sql docker_db_1:/root/
 $ sudo docker exec -it docker_db_1 bash
 ~~~
@@ -159,6 +159,7 @@ $ sudo docker exec -it redmine bash
 ~~~
 # bundle exec rake db:migrate RAILS_ENV=production
 # bundle exec rake tmp:cache:clear bundle exec rake tmp:sessions:clear
+# exit
 ~~~
 Docker 재기동
 ~~~
