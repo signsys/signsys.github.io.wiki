@@ -134,6 +134,37 @@ $ sudo docker exec -it redmine bash
 ~~~
 admin / admin
 ~~~
+첨부파일 백업: /srv/docker/redmine/files  
+DB 백업
+~~~
+$ sudo docker exec docker_db_1 sh -c 'exec mysqldump --all-databases -uroot -p"$MYSQL_ROOT_PASSWORD"' > /srv/docker/redmine.sql
+~~~
+DB 백업 파일 복사
+~~~
+$ sudo docker exec -it docker_db_1 bash
+$ sudo docker cp ./redmine.sql docker_db_1:/root/
+$ sudo docker exec -it docker_db_1 bash
+~~~
+DB 복원
+~~~   
+# cd /root
+# mysql -uroot -predmine < ./redmine.sql
+# exit
+~~~
+레드마인 서버 쉘
+~~~   
+$ sudo docker exec -it redmine bash
+~~~
+마이그레이션
+~~~
+# bundle exec rake db:migrate RAILS_ENV=production
+# bundle exec rake tmp:cache:clear bundle exec rake tmp:sessions:clear
+~~~
+Docker 재기동
+~~~
+$ sudo docker-compose restart
+~~~
+
 .  
 .  
 # Redmine Plugin 설치
