@@ -452,9 +452,38 @@ $ sudo firewall-cmd --reload
 ***
 # Tomcat 8.5 설치 on Windows
 참고: https://wookoa.tistory.com/102  
+애플리케이션 생성 - fo
+~~~
+> cd C:\apache-tomcat-8.5.66-fo\webapps
+> mkdir -p .\www\WEB-INF
+> cd www
+> copy con index.jsp
+Tomcat - fo
+^Z
+> cd WEB-INF
+> copy con web.xml
+<web-app/>
+^Z
+~~~
+애플리케이션 생성 - bo
+~~~
+> cd C:\apache-tomcat-8.5.66-bo\webapps
+> mkdir -p .\cms\WEB-INF
+> cd cms
+> copy con index.jsp
+Tomcat - bo
+^Z
+> cd WEB-INF
+> copy con web.xml
+<web-app/>
+^Z
+~~~
+서비스 설치
 ~~~
 > cd C:\apache-tomcat-8.5.66-fo\bin
 > service.bat install Tomcat8SiteFo
+> cd C:\apache-tomcat-8.5.66-bo\bin
+> service.bat install Tomcat8SiteBo
 ~~~
 
 
