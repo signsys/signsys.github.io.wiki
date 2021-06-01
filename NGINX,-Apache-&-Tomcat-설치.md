@@ -449,7 +449,13 @@ $ sudo firewall-cmd --zone=public --permanent --add-port=8080/tcp
 $ sudo firewall-cmd --reload
 ~~~
 
-
+***
+# Tomcat 8.5 설치 on Windows
+참고: https://wookoa.tistory.com/102  
+~~~
+> cd C:\apache-tomcat-8.5.66-fo\bin
+> service.bat install Tomcat8SiteFo
+~~~
 
 
 
