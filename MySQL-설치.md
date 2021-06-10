@@ -296,3 +296,9 @@ $ sudo docker cp ./all-databases.sql docker_db_1:/
 $ sudo docker exec -it docker_db_1 bash
 # mysql -uroot -p < all-databases.sql
 ~~~
+
+***
+
+~~~
+sql_mode = NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
+~~~
