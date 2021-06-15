@@ -302,3 +302,16 @@ $ sudo docker exec -it docker_db_1 bash
 ~~~
 sql_mode = NO_AUTO_CREATE_USER,NO_ENGINE_SUBSTITUTION
 ~~~
+
+
+***
+
+Tibero 환경변수 적용
+~~~
+# su tibero
+$ cd ~
+$ source .bash_profile
+$ tbboot
+$ tbdown
+$ tbsql sys/tibero
+~~~
