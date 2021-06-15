@@ -150,7 +150,28 @@ httpd 재기동
 ~~~
 .  
 
-
+***
+# Tomcat Connector 설치 on CentOS 7
+참고: https://tomcat.apache.org/connectors-doc/  
+참고: https://bamdule.tistory.com/130  
+~~~
+# yum install -y autoconf
+# yum install -y libtool
+# yum install -y perl
+# vi /usr/local/apache2/bin/apxs
+--> 경로변경 전 #!/replace/with/path/to/perl/interpreter -w
+--> 경로변경 후 #!/usr/bin/perl -w
+~~~
+~~~
+# cd /usr/local/src/
+# wget https://mirror.navercorp.com/apache/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.48-src.tar.gz
+# tar zxvf tomcat-connectors-1.2.48-src.tar.gz
+# cd /usr/local/src/tomcat-connectors-1.2.48-src/native
+# ./buildconf.sh
+# ./configure --with-apxs=/usr/local/apache2/bin/apxs
+# make
+# make install
+~~~
 
 ***
 # Tomcat 9.0 설치 on CentOS 7
