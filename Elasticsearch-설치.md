@@ -1,7 +1,4 @@
 # Elasticsearch 7.6.2 archive 설치 on CentOS 7
-Java 8 설치  
-https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%ED%99%88%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC  
-.  
 user "sigmoid" 추가
 ~~~
 $ sudo adduser sigmoid
@@ -47,6 +44,22 @@ elasticsearch-7.6.2-linux-x86_64.tar.gz.sha512
 ~~~
 $ sha512sum -c elasticsearch-7.6.2-linux-x86_64.tar.gz.sha512
 $ tar zxvf elasticsearch-7.6.2-linux-x86_64.tar.gz
+~~~
+JAVA PATH 추가 및 JAVA_HOME 설정
+~~~
+$ vi ~/.bash_profile
+~~~
+--> 내용추가
+~~~
+PATH=$PATH:$HOME/amazon-corretto-8.312.07.1-linux-x64/bin
+export PATH
+export JAVA_HOME=$HOME/amazon-corretto-8.312.07.1-linux-x64
+~~~
+JAVA 환경변수 적용
+~~~
+$ source ~/.bash_profile
+$ java -version
+$ echo $JAVA_HOME
 ~~~
 API 외부접속 설정 -> elasticsearch.yml 내용변경
 ~~~
