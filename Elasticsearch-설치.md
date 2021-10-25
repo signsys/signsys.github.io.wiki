@@ -78,6 +78,11 @@ $ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
 $ curl -XGET 'localhost:9200'
 $ pkill -F pid  --> 프로세스 종료
 ~~~
+설치확인
+~~~
+$ curl -XGET 'localhost:9200'
+~~~
+..
 
 ***
 
