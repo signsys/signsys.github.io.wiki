@@ -13,7 +13,18 @@ $ sudo usermod -aG wheel sigmoid -> sudo group에 추가
 $ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
 $ sudo firewall-cmd --reload
 ~~~
-sysctl.conf 편집
+max file descriptors 변경
+~~~
+$ sudo vi /etc/security/limits.conf
+~~~
+--> 맨 아래 내용추가
+~~~
+* hard nofile 70000
+* soft nofile 70000
+root hard nofile 70000
+root soft nofile 70000
+~~~
+vc.max_map_count 설정 변경
 ~~~
 $ sudo vi /etc/sysctl.conf
 ~~~
