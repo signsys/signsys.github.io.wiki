@@ -51,9 +51,9 @@ $ vi ~/.bash_profile
 ~~~
 --> 내용추가
 ~~~
-PATH=$PATH:$HOME/amazon-corretto-8.312.07.1-linux-x64/bin
+PATH=$PATH:$HOME/elasticsearch-7.6.2/jdk/bin
 export PATH
-export JAVA_HOME=$HOME/amazon-corretto-8.312.07.1-linux-x64
+export JAVA_HOME=$HOME/elasticsearch-7.6.2/jdk
 ~~~
 JAVA 환경변수 적용
 ~~~
