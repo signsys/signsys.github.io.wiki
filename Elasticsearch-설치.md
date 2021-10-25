@@ -32,9 +32,10 @@ $ sudo vi /etc/sysctl.conf
 ~~~
 vm.max_map_count=262144
 ~~~
-설정 확인
+설정 확인 및 재부팅
 ~~~
 $ sudo sysctl -p
+$ sudo shutdown -r now
 ~~~
 .tar.gz archive 파일 전송
 ~~~
