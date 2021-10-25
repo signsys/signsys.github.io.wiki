@@ -1,3 +1,32 @@
+# OpenJDK 설치 on CentOS 7 (오프라인, 홈디렉토리)
+참조한 글  
+https://dev-box.tistory.com/64
+~~~
+--> amazon-corretto-8.312.07.1-linux-x64.tar 파일을 홈디렉토리에 FTP 전송
+~~~
+압축해제
+~~~
+$ tar zxvf amazon-corretto-8.312.07.1-linux-x64.tar
+~~~
+PATH 추가 및 JAVA_HOME 설정
+~~~
+$ vi ~/.bash_profile
+~~~
+--> 내용추가
+~~~
+PATH=$PATH:$HOME/amazon-corretto-8.312.07.1-linux-x64/bin
+export PATH
+export JAVA_HOME=$HOME/amazon-corretto-8.312.07.1-linux-x64
+~~~
+환경변수 적용
+~~~
+$ source ~/.bash_profile
+$ java -version
+$ echo $JAVA_HOME
+~~~
+
+***
+
 # OpenJDK 설치 on CentOS 7
 참조한 글  
 https://blog.hanumoka.net/2018/04/30/centOs-20180430-centos-install-jdk/
