@@ -1,6 +1,6 @@
-# Elasticsearch 7.8 archive 설치 on CentOS 7
+# Elasticsearch 7.6.2 archive 설치 on CentOS 7
 Java 8 설치  
-https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
+https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7-%EC%98%A4%ED%94%84%EB%9D%BC%EC%9D%B8-%ED%99%88%EB%94%94%EB%A0%89%ED%86%A0%EB%A6%AC  
 .  
 user "sigmoid" 추가
 ~~~
@@ -13,26 +13,33 @@ $ sudo usermod -aG wheel sigmoid -> sudo group에 추가
 $ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
 $ sudo firewall-cmd --reload
 ~~~
-.tar.gz archive 다운로드 및 설치
+.tar.gz archive 파일 전송
 ~~~
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-linux-x86_64.tar.gz
-$ wget https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512
-$ sha512sum -c elasticsearch-7.8.0-linux-x86_64.tar.gz.sha512 
-$ tar -xzf elasticsearch-7.8.0-linux-x86_64.tar.gz
+--> 아래 두 파일을 홈디렉토리에 FTP 전송
+elasticsearch-7.6.2-linux-x86_64.tar.gz
+elasticsearch-7.6.2-linux-x86_64.tar.gz.sha512
+~~~
+압축해제
+~~~
+$ sha512sum -c elasticsearch-7.6.2-linux-x86_64.tar.gz.sha512
+$ tar zxvf elasticsearch-7.6.2-linux-x86_64.tar.gz
 ~~~
 API 외부접속 설정 -> elasticsearch.yml 내용변경
 ~~~
-$ cd ~/elasticsearch-7.8.0
+$ cd elasticsearch-7.6.2
 $ vi ./config/elasticsearch.yml
-network.host: 0.0.0.0         # 내부+외부 접속
-network.host: 172.16.6.6      # 서버의 IP에 외부에서만 접속
+~~~
+--> elasticsearch.yml 변경 내용
+~~~
+network.host: 0.0.0.0                       --> 내부+외부 접속
+cluster.initial_master_nodes: [172.16.7.23] --> 오류 방지
 ~~~
 데몬으로 실행
 ~~~
-$ cd ~/elasticsearch-7.8.0/ 
+$ cd ~/elasticsearch-7.6.2/ 
 $ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
 $ netstat -ntlp | grep :9200
-$ curl 'http://localhost:9200/'
+$ curl -XGET 'localhost:9200'
 $ pkill -F pid  --> 프로세스 종료
 ~~~
 
