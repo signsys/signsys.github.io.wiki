@@ -13,6 +13,18 @@ $ sudo usermod -aG wheel sigmoid -> sudo group에 추가
 $ sudo firewall-cmd --permanent --zone=public --add-port=9200/tcp
 $ sudo firewall-cmd --reload
 ~~~
+sysctl.conf 편집
+~~~
+$ sudo vi /etc/sysctl.conf
+~~~
+--> 맨 아래 내용추가
+~~~
+vm.max_map_count=262144
+~~~
+설정 확인
+~~~
+$ sudo sysctl -p
+~~~
 .tar.gz archive 파일 전송
 ~~~
 --> 아래 두 파일을 홈디렉토리에 FTP 전송
