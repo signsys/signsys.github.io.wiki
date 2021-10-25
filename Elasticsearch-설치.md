@@ -1,4 +1,4 @@
-# Elasticsearch 7.6.2 archive 설치 on CentOS 7
+# Elasticsearch 7.6.2 archive 설치 on CentOS 7 (홈디렉토리)
 user "sigmoid" 추가
 ~~~
 $ sudo adduser sigmoid
