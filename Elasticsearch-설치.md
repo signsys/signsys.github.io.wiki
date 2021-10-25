@@ -75,7 +75,6 @@ cluster.initial_master_nodes: [172.16.7.23] --> 오류 방지
 ~~~
 $ cd ~/elasticsearch-7.6.2/ 
 $ ./bin/elasticsearch -d -p pid  --> 데몬으로 실행
-$ netstat -ntlp | grep :9200
 $ curl -XGET 'localhost:9200'
 $ pkill -F pid  --> 프로세스 종료
 ~~~
