@@ -66,7 +66,9 @@ mysql> show variables like 'lower_case_table_names';
 ~~~
 mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
 mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
-msyql> create database mydb;
+mysql> create database mydb;
+mysql> select user, host from user;    --> 사용자 확인
+mysql> show databases;                 --> Database 확인
 ~~~
 서비스 --> YUM 방식과 다르다.
 ~~~
