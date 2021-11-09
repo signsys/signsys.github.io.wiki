@@ -14,14 +14,14 @@ $ sudo yum install -y net-tools
 $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
-$ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.44/bin/apache-tomcat-9.0.44.tar.gz
+$ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.54/bin/apache-tomcat-9.0.54.tar.gz
 ~~~
 Tomcat 압축해제/이동/링크
 ~~~
-$ tar zxvf apache-tomcat-9.0.44.tar.gz
+$ tar zxvf apache-tomcat-9.0.54.tar.gz
 $ sudo mkdir /usr/local/tomcat
-$ sudo mv ./apache-tomcat-9.0.44 /usr/local/tomcat/
-$ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.44 /usr/local/tomcat/latest
+$ sudo mv ./apache-tomcat-9.0.54 /usr/local/tomcat/
+$ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.54 /usr/local/tomcat/latest
 ~~~
 CATALINA_BASE 복사
 ~~~
