@@ -20,4 +20,8 @@
 ***
 # gitlab-runner 설정
 참조: https://allroundplaying.tistory.com/21  
+~~~
+Description: /pub_d_2021/buyeo/
+Tags: pub_d_2021_buyeo
+~~~
 .  
