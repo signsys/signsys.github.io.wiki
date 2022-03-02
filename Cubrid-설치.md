@@ -44,7 +44,7 @@ $ cubrid service status    --> 상태
 
 ***
 
-# Cubrid 9.2.30 rpm 설치 on CentOS 7
+# Cubrid 9.2.29 rpm 설치 on CentOS 7
 참조  
 https://www.cubrid.org/manual/ko/9.2.0/install.html  
 .  
@@ -63,14 +63,14 @@ $ sudo firewall-cmd --permanent --zone=public --add-port=33000/tcp --> Cubrid Br
 $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ~~~
-RPM 다운로드 및 설치 -> Cubrid 9.2.30(64bit)   
-RPM 파일: https://ftp.cubrid.org/CUBRID_Engine/9.2.30/cubrid-9.2.30.0004-el5.x86_64.rpm  
+RPM 다운로드 및 설치 -> Cubrid 9.2.29(64bit)   
+RPM 파일: https://ftp.cubrid.org/CUBRID_Engine/9.2.29/cubrid-9.2.29.0001-el5.x86_64.rpm  
 설치경로: /opt/cubrid  
 ~~~
 $ sudo yum install wget -y
 $ mkdir ~/Downloads
 $ cd ~/Downloads
-$ wget --no-check-certificate https://ftp.cubrid.org/CUBRID_Engine/9.2.30/cubrid-9.2.30.0004-el5.x86_64.rpm
+$ wget --no-check-certificate https://ftp.cubrid.org/CUBRID_Engine/9.2.29/cubrid-9.2.29.0001-el5.x86_64.rpm
 $ sudo yum localinstall -y cubrid-9.2.30.0004-el5.x86_64.rpm
 ~~~
 cubrid 계정 비번 변경
