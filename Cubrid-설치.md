@@ -64,7 +64,7 @@ $ sudo firewall-cmd --reload
 $ sudo firewall-cmd --list-all
 ~~~
 RPM 다운로드 및 설치 -> Cubrid 9.2.30(64bit)   
-RPM 파일: http://ftp.cubrid.org/CUBRID_Engine/10.2.1/CUBRID-10.2.1.8849-de852d6-Linux.x86_64.rpm  
+RPM 파일: https://ftp.cubrid.org/CUBRID_Engine/9.2.30/cubrid-9.2.30.0004-el5.x86_64.rpm  
 설치경로: /opt/cubrid  
 ~~~
 $ sudo yum install wget -y
