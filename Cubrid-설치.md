@@ -71,7 +71,7 @@ $ sudo yum install wget -y
 $ mkdir ~/Downloads
 $ cd ~/Downloads
 $ wget --no-check-certificate https://ftp.cubrid.org/CUBRID_Engine/9.2.29/cubrid-9.2.29.0001-el5.x86_64.rpm
-$ sudo yum localinstall -y cubrid-9.2.30.0004-el5.x86_64.rpm
+$ sudo yum localinstall -y cubrid-9.2.29.0001-el5.x86_64.rpm
 ~~~
 cubrid 계정 비번 변경
 ~~~
