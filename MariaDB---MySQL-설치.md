@@ -1,6 +1,7 @@
-* [MySQL 5.6 RPM 설치 on CentOS 7 (X86, 64bit)](https://github.com/signsys/signsys.github.io/wiki/MySQL-%EC%84%A4%EC%B9%98#mysql-56-rpm-%EC%84%A4%EC%B9%98-on-centos-7-x86-64bit)
-* [MySQL 8.0 RPM 설치 on CentOS 7 (X86, 64bit)](https://github.com/signsys/signsys.github.io/wiki/MySQL-%EC%84%A4%EC%B9%98#mysql-80-rpm-%EC%84%A4%EC%B9%98-on-centos-7-x86-64bit)
+# MariaDB 설치
+참고: https://linuxize.com/post/install-mariadb-on-centos-7/#install-mariadb-103-on-centos-7
 
+***
 
 MySQL Community Downloads(메인): https://dev.mysql.com/downloads/  
 MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/mysql/  
