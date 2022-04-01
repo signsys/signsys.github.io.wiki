@@ -471,6 +471,10 @@ $ curl http://localhost
 ~~~
 $ sudo chown -R nginx:nginx /var/cache/nginx
 ~~~
+에러: nginx에서 특정포트 (예를 들어 8989) 포트를 신규로 추가할때 13: Permission denied
+~~~
+$ sudo semanage port -a -t http_port_t -p tcp 8989
+~~~
 에러: 502 Bad Gateway
 ~~~
 $ sudo setsebool -P httpd_can_network_connect true
