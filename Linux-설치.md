@@ -145,7 +145,9 @@ $ sudo shutdown -r now
 ~~~
 
 ***
-# Linux 설치: Ubuntu 20.04
+
+# Ubuntu 설치
+## Ubuntu 20.04 설치
 Ubuntu Server 설치 참고  
 https://vincetory.com/46  
 
@@ -164,7 +166,7 @@ $ sudo hostnamectl set-hostname abc
 ~~~
 
 ***
-# Ubuntu 설치
+
 ## Ubuntu 16.04 설치
 설치 참고  
 http://itstudyblog.tistory.com/387  
