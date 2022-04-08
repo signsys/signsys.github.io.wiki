@@ -1,4 +1,5 @@
-# CentOS 7 설치  
+# CentOS 설치
+## CentOS 7 설치  
 설치 중 화면이 안나오고 검은 화면만 보이는 경우  
 ~~~
 -> choose troubleshooting 선택  
@@ -121,7 +122,7 @@ $ sudo yum install -y --disablerepo=\* --enablerepo=offline-wget wget
 ~~~
 .  
 .  
-# CentOS 6 VMware 복제
+## CentOS 6 VMware 복제
 VM을 clone 후  MAC을 확인하여 메모
 ~~~
 # vi /etc/udev/rules.d/70-persistent-net.rules -> MAC 일치 항목 eth0로 수정(나머지 삭제)
@@ -136,7 +137,7 @@ VM을 clone 후  MAC을 확인하여 메모
 ~~~
 .  
 .  
-# CentOS 8 VMware 복제
+## CentOS 8 VMware 복제
 IP변경 - CentOS 8
 ~~~
 $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens33
