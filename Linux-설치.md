@@ -147,10 +147,17 @@ $ sudo shutdown -r now
 ***
 
 # Ubuntu 설치
-## Ubuntu 20.04 설치
-Ubuntu Server 설치 참고  
-https://vincetory.com/46  
 
+## Ubuntu 20.04 설치
+Ubuntu Server 설치  
+참고: https://vincetory.com/46  
+.  
+ssh 설치
+~~~
+$ sudo apt-get update
+$ sudo apt-get upgrade
+$ sudo apt-get install ssh (server와 client 동시 설치)
+~~~
 IP 변경 (18.04, 20.04)
 참고: https://www.manualfactory.net/13079
 ~~~
@@ -212,7 +219,6 @@ vi 바꾸기 명령어 사용하여 sources.list 파일의 repository 변경
 ```
 
 ssh 설치
-
 ~~~
 $ sudo apt-get update
 $ sudo apt-get upgrade
