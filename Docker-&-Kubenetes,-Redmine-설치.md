@@ -34,7 +34,7 @@ $ sudo apt-get -y install ca-certificates curl gnupg lsb-release
 ~~~
 GPG key 추가
 ~~~
-curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 ~~~
 Repository 설정(**stable** repository)
 ~~~
