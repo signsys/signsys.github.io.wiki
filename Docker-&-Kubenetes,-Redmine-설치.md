@@ -47,7 +47,11 @@ Docker Engine 설치
 $ sudo apt-get update
 $ sudo apt-get install -y docker-ce docker-ce-cli containerd.io
 ~~~
-
+Docker Version 확인
+~~~
+$ docker version
+$ sudo systemctl status docker
+~~~
 
 
 
