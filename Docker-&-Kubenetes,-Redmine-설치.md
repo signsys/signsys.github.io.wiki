@@ -30,7 +30,7 @@ $ sudo apt-get remove docker docker-engine docker.io containerd runc
 업데이트 및 패키지 설치
 ~~~
 $ sudo apt-get update
-$ sudo apt-get install ca-certificates curl gnupg lsb-release
+$ sudo apt-get -y install ca-certificates curl gnupg lsb-release
 ~~~
 GPG key 추가
 ~~~
@@ -45,7 +45,7 @@ $ echo \
 Docker Engine 설치
 ~~~
 $ sudo apt-get update
-$ sudo apt-get install docker-ce docker-ce-cli containerd.io
+$ sudo apt-get install -y docker-ce docker-ce-cli containerd.io
 ~~~
 
 
