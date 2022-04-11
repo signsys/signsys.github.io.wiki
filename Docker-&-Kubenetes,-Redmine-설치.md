@@ -25,7 +25,7 @@ $ docker-compose --version
 참고: https://docs.docker.com/engine/install/ubuntu/  
 이전 버전 삭제
 ~~~
-$  sudo apt-get remove docker docker-engine docker.io containerd runc
+$ sudo apt-get remove docker docker-engine docker.io containerd runc
 ~~~
 업데이트 및 패키지 설치
 ~~~
