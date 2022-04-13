@@ -52,7 +52,7 @@ Docker Engine 설치
 
 Swap 해제
 
-    $ sudo swapoff -a && sed -i '/swap/s/^/#/' /etc/fstab
+    $ sudo swapoff -a && sudo sed -i '/swap/s/^/#/' /etc/fstab
 
 Letting iptables see bridged traffic
 
