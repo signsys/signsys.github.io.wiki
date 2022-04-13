@@ -21,7 +21,7 @@ $ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.4/docke
 $ sudo chmod +x /usr/local/bin/docker-compose
 $ docker-compose --version
 ~~~
-# Docker & Kubernetes 설치  on Ubunto 20.04
+# Docker & Kubernetes 설치  on Ubuntu 20.04
 ## Docker 설치
 참고: https://docs.docker.com/engine/install/ubuntu/  
 이전 버전 삭제
