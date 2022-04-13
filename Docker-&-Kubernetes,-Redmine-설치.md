@@ -1,7 +1,7 @@
 # Docker & Kubernetes 설치 on CentOS 7
 ## Docker 설치
 Docker 설치  
-https://docs.docker.com/engine/install/centos/
+참고: https://docs.docker.com/engine/install/centos/
 
     $ sudo yum update
     $ sudo yum install -y yum-utils
@@ -12,7 +12,7 @@ https://docs.docker.com/engine/install/centos/
     $ docker version
 
 Docker Compose 설치  
-https://docs.docker.com/compose/install/  
+참고: https://docs.docker.com/compose/install/  
 
     $ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
     $ sudo chmod +x /usr/local/bin/docker-compose
@@ -23,10 +23,6 @@ https://docs.docker.com/compose/install/
 # Docker & Kubernetes 설치  on Ubuntu 20.04
 ## Docker 설치
 참고: https://docs.docker.com/engine/install/ubuntu/  
-이전 버전 삭제
-~~~
-$ sudo apt-get remove docker docker-engine docker.io containerd runc
-~~~
 업데이트 및 패키지 설치
 ~~~
 $ sudo apt-get update
@@ -37,21 +33,19 @@ GPG key 추가
 $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
 ~~~
 Repository 설정(**stable** repository)
-~~~
-$ echo \
-  "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
-  $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-~~~
+
+    $ echo \
+      "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu \
+      $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
 Docker Engine 설치
-~~~
-$ sudo apt-get update
-$ sudo apt-get install -y docker-ce docker-ce-cli containerd.io
-~~~
-Docker Version 확인
-~~~
-$ docker version
-$ sudo systemctl status docker
-~~~
+
+    $ sudo apt-get update
+    $ sudo apt-get install -y docker-ce docker-ce-cli containerd.io
+    $ sudo systemctl start docker
+    $ sudo systemctl enable docker
+    $ docker version
+
 
 
 
