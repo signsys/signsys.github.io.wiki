@@ -1,7 +1,8 @@
 # Docker & Kubernetes 설치 on CentOS 7
 ## Docker 설치
-Docker 설치  
 참고: https://docs.docker.com/engine/install/centos/
+
+Docker 설치  
 
     $ sudo yum update
     $ sudo yum install -y yum-utils
@@ -23,15 +24,16 @@ Docker Compose 설치
 # Docker & Kubernetes 설치  on Ubuntu 20.04
 ## Docker 설치
 참고: https://docs.docker.com/engine/install/ubuntu/  
+
 업데이트 및 패키지 설치
-~~~
-$ sudo apt-get update
-$ sudo apt-get -y install ca-certificates curl gnupg lsb-release
-~~~
+
+    $ sudo apt-get update
+    $ sudo apt-get -y install ca-certificates curl gnupg lsb-release
+
 GPG key 추가
-~~~
-$ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-~~~
+
+    $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
+
 Repository 설정(**stable** repository)
 
     $ echo \
@@ -46,9 +48,33 @@ Docker Engine 설치
     $ sudo systemctl enable docker
     $ docker version
 
+## Kubernetes 설치
 
+Swap 해제
 
+    $ sudo swapoff -a && sed -i '/swap/s/^/#/' /etc/fstab
 
+Letting iptables see bridged traffic
+
+    $ cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
+    br_netfilter
+    EOF
+    $ cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+    net.bridge.bridge-nf-call-ip6tables = 1
+    net.bridge.bridge-nf-call-iptables = 1
+    EOF
+    $ sudo sysctl --system
+
+방화벽 설정
+
+    $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
 
 
 
