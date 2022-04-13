@@ -1,7 +1,7 @@
 # Docker & Kubernetes 설치 on CentOS 7
 ## Docker 설치
+Docker 설치
 https://docs.docker.com/engine/install/centos/  
-Docker 설치 및 repository 설정
 
     $ sudo yum update
     $ sudo yum install -y yum-utils
@@ -11,7 +11,7 @@ Docker 설치 및 repository 설정
     $ sudo systemctl enable docker
     $ docker version
 
-Linux에 Docker Compose 설치  
+Docker Compose 설치  
 https://docs.docker.com/compose/install/  
 
     $ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
