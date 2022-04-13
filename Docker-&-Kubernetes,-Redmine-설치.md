@@ -2,18 +2,15 @@
 ## Docker 설치
 https://docs.docker.com/engine/install/centos/  
 Docker 설치 및 repository 설정
-~~~
-$ sudo yum -y update
-$ sudo yum install -y yum-utils
-$ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-$ sudo yum install -y docker-ce docker-ce-cli containerd.io
-$ sudo systemctl start docker
-$ sudo docker run hello-world
-~~~
-부팅 시 Docker 자동시작 설정
-~~~
-$ sudo systemctl enable docker
-~~~
+
+    $ sudo yum update
+    $ sudo yum install -y yum-utils
+    $ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    $ sudo yum install -y docker-ce docker-ce-cli containerd.io
+    $ sudo systemctl start docker
+    $ sudo systemctl enable docker
+    $ docker version
+
 Linux에 Docker Compose 설치  
 https://docs.docker.com/compose/install/  
 ~~~
