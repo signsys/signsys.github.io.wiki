@@ -52,6 +52,9 @@ kubeadm, kubelet, kubectl 설치
     enabled=1
     gpgcheck=0
     EOF
+    $ sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
+    $ sudo systemctl start kubelet
+    $ sudo systemctl enable kubelet
 
 
     
