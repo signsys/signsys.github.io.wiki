@@ -116,12 +116,18 @@ Letting iptables see bridged traffic
     EOF
     $ sudo sysctl --system
 
-kubeadm, kubelet, kubectl 설치
+업데이트 및 패키지 설치
 
     $ sudo apt-get update
     $ sudo apt-get install -y apt-transport-https ca-certificates curl
+
+GPG key 추가 & Repository 설정
+
     $ sudo curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
     $ echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+kubeadm, kubelet, kubectl 설치
+
     $ sudo apt-get update
     $ sudo apt-get install -y kubelet kubeadm kubectl
     $ sudo apt-mark hold kubelet kubeadm kubectl
