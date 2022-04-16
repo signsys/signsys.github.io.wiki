@@ -10,7 +10,7 @@ Docker 설치
     $ sudo yum install -y docker-ce docker-ce-cli containerd.io
     $ sudo systemctl start docker
     $ sudo systemctl enable docker
-    $ docker version
+    $ sudo docker version
 
 Docker Compose 설치  
 참고: https://docs.docker.com/compose/install/  
@@ -94,7 +94,7 @@ Docker Engine 설치
     $ sudo apt-get install -y docker-ce docker-ce-cli containerd.io
     $ sudo systemctl start docker
     $ sudo systemctl enable docker
-    $ docker version
+    $ sudo docker version
 
 ## Kubernetes 설치
 참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
