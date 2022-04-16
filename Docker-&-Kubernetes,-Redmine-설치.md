@@ -39,6 +39,17 @@ Letting iptables see bridged traffic
     EOF
     $ sudo sysctl --system
 
+방화벽 설정
+
+    $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
+
 Set SELinux in permissive mode (effectively disabling it)
 
     $ sudo setenforce 0
@@ -104,17 +115,6 @@ Letting iptables see bridged traffic
     net.bridge.bridge-nf-call-iptables = 1
     EOF
     $ sudo sysctl --system
-
-방화벽 설정
-
-    $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
-    $ sudo firewall-cmd --reload
-    $ sudo firewall-cmd --list-all
 
 kubeadm, kubelet, kubectl 설치
 
