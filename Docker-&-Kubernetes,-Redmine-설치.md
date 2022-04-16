@@ -20,6 +20,7 @@ Docker Compose 설치
     $ docker-compose --version
 
 ## Kubernetes 설치
+참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
 Swap 해제
 
@@ -85,6 +86,7 @@ Docker Engine 설치
     $ docker version
 
 ## Kubernetes 설치
+참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
 Swap 해제
 
