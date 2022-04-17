@@ -132,6 +132,13 @@ kubeadm, kubelet, kubectl 설치
     $ sudo apt-get install -y kubelet kubeadm kubectl
     $ sudo apt-mark hold kubelet kubeadm kubectl
 
+## Create a cluster with kubeadm
+참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
+
+Control-plane node 초기화
+
+    $ sudo kubeadm init
+
 
 
 
