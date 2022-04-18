@@ -12,13 +12,6 @@ Docker 설치
     $ sudo systemctl enable docker
     $ sudo docker version
 
-Docker Compose 설치  
-참고: https://docs.docker.com/compose/install/  
-
-    $ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-    $ sudo chmod +x /usr/local/bin/docker-compose
-    $ docker-compose --version
-
 ## Kubernetes 설치
 참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
@@ -154,6 +147,14 @@ Control-plane node 초기화
 
     $ sudo kubeadm init
 
+***
+
+# Docker Compose 설치
+참고: https://docs.docker.com/compose/install/  
+
+    $ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+    $ sudo chmod +x /usr/local/bin/docker-compose
+    $ docker-compose --version
 
 
 
