@@ -43,20 +43,24 @@ iptables가 bridged traffic을 보게 설정
     $ sudo firewall-cmd --reload
     $ sudo firewall-cmd --list-all
 
-Docker의 cgroup 변경: https://waspro.tistory.com/556
+Docker의 cgroup 변경: https://morian-kim.tistory.com/17
 
     $ sudo docker info | grep -i cgroup
-    $ vi /etc/systemd/system/docker.service
-
---> 내용변경
-
-    ExecStart=/usr/bin/dockerd --exec-opt native.cgroupdriver=systemd\
-    
-Docker의 cgroup 변경 확인
-
+    $ cat <<EOF | sudo tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "100m"
+      },
+      "storage-driver": "overlay2",
+      "storage-opts": [
+        "overlay2.override_kernel_check=true"
+      ]
+    }
+    EOF
     $ sudo systemctl restart docker
     $ sudo docker info | grep -i cgroup
-
 
 permissive 모드로 SELinux 설정(효과적으로 비활성화)
 
