@@ -52,6 +52,7 @@ iptables가 bridged traffic을 보게 설정
 
 Docker의 cgroup 변경: https://waspro.tistory.com/556
 
+    $ sudo docker info | grep -i cgroup
     $ vi /etc/systemd/system/docker.service
 
 --> 내용변경
@@ -60,6 +61,7 @@ Docker의 cgroup 변경: https://waspro.tistory.com/556
     
 Docker의 cgroup 변경 확인
 
+    $ sudo systemctl restart docker
     $ sudo docker info | grep -i cgroup
 
 
