@@ -20,7 +20,7 @@ Docker Compose 설치
     $ docker-compose --version
 
 ## Kubernetes 설치
-참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
 Swap 해제
 
@@ -28,7 +28,7 @@ Swap 해제
     $ sudo sed -i '/swap/s/^/#/' /etc/fstab
     $ sudo shutdown -r now
 
-Letting iptables see bridged traffic
+iptables가 bridged traffic을 보게 설정
 
     $ cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
     br_netfilter
@@ -50,7 +50,20 @@ Letting iptables see bridged traffic
     $ sudo firewall-cmd --reload
     $ sudo firewall-cmd --list-all
 
-Set SELinux in permissive mode (effectively disabling it)
+Docker의 cgroup 변경: https://waspro.tistory.com/556
+
+    $ vi /etc/systemd/system/docker.service
+
+--> 내용변경
+
+    ExecStart=/usr/bin/dockerd --exec-opt native.cgroupdriver=systemd\
+    
+Docker의 cgroup 변경 확인
+
+    $ sudo docker info | grep -i cgroup
+
+
+permissive 모드로 SELinux 설정(효과적으로 비활성화)
 
     $ sudo setenforce 0
     $ sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
