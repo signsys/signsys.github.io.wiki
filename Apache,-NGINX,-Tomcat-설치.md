@@ -146,7 +146,6 @@ $ sudo setsebool -P httpd_can_network_connect true
 # Tomcat 9.0 설치 on CentOS 7
 
 ## 개별 설치
-# Tomcat 9.0 설치 on CentOS 7
 
 다운로드: https://tomcat.apache.org/download-90.cgi  
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
