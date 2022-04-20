@@ -1,5 +1,7 @@
 # Apache 2.4 설치 on CentOS 7
 
+## Apache 2.4 설치
+
 사전설치
 
     # yum install -y wget
@@ -81,8 +83,8 @@ httpd 재기동
 
 .  
 
-***
-# Tomcat Connector 설치 on CentOS 7
+## Tomcat Connector 설치 on CentOS 7
+
 참고: https://tomcat.apache.org/connectors-doc/  
 참고: https://bamdule.tistory.com/130  
 ~~~
