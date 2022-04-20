@@ -153,7 +153,7 @@ $ sudo yum install -y net-tools
 $ sudo yum install -y wget
 $ mkdir ~/Downloads
 $ cd ~/Downloads
-$ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.54/bin/apache-tomcat-9.0.54.tar.gz
+$ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.62/bin/apache-tomcat-9.0.62.tar.gz
 ~~~
 Tomcat 압축해제/이동/링크
 ~~~
