@@ -288,11 +288,11 @@ server.xml 수정 - bo
     $ mv ROOT ROOT.bak
     $ mkdir -p ./ROOT/WEB-INF
     $ cd ROOT
-    $ cat > index.jsp
+    $ cat << EOF | tee index.jsp 
     Tomcat Site - fo
     EOF
     $ cd WEB-INF/
-    $ cat > web.xml
+    $ cat << EOF | tee web.xml
     <web-app/>
     EOF
 
@@ -302,11 +302,11 @@ server.xml 수정 - bo
     $ mv ROOT ROOT.bak
     $ mkdir -p ./ROOT/WEB-INF
     $ cd ROOT
-    $ cat > index.jsp
+    $ cat << EOF | tee index.jsp
     Tomcat Site - bo
     EOF
     $ cd WEB-INF/
-    $ cat > web.xml
+    $ cat << EOF | tee web.xml
     <web-app/>
     EOF
 
