@@ -144,6 +144,177 @@ $ sudo setsebool -P httpd_can_network_connect true
 
 ***
 # Tomcat 9.0 설치 on CentOS 7
+
+## 개별 설치
+# Tomcat 9.0 설치 on CentOS 7
+
+다운로드: https://tomcat.apache.org/download-90.cgi  
+선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
+.  
+
+방화벽 포트 오픈
+
+    $ sudo firewall-cmd --zone=public --permanent --add-port=11080/tcp
+    $ sudo firewall-cmd --zone=public --permanent --add-port=11009/tcp
+    $ sudo firewall-cmd --zone=public --permanent --add-port=12080/tcp
+    $ sudo firewall-cmd --zone=public --permanent --add-port=12009/tcp
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
+
+Tomcat 다운로드
+
+    $ sudo yum install -y net-tools
+    $ sudo yum install -y wget
+    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.62/bin/apache-tomcat-9.0.62.tar.gz
+
+Tomcat 압축해제/이동/링크
+
+    $ tar zxvf apache-tomcat-9.0.54.tar.gz
+    $ mv apache-tomcat-9.0.54.tar.gz tomcat_site_fo
+    $ tar zxvf apache-tomcat-9.0.54.tar.gz
+    $ mv apache-tomcat-9.0.54.tar.gz tomcat_site_bo
+
+server.xml 수정 - fo
+
+    $ vi ~/tomcat_site_fo/conf/server.xml
+
+--> 전체 내용 변경
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <Server port="11005" shutdown="SHUTDOWN">
+      <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+      <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
+      <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
+      <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
+      <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
+
+      <GlobalNamingResources>
+        <Resource name="UserDatabase" auth="Container"
+                  type="org.apache.catalina.UserDatabase"
+                  description="User database that can be updated and saved"
+                  factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
+                  pathname="conf/tomcat-users.xml" />
+      </GlobalNamingResources>
+
+      <Service name="Catalina_site_fo">
+
+        <Connector port="11080" protocol="HTTP/1.1"
+                   connectionTimeout="20000"
+                   URIEncoding="UTF-8"
+                   redirectPort="11443" />
+        <Connector port="11009" protocol="AJP/1.3"
+                   address="0.0.0.0"
+                   URIEncoding="UTF-8"
+                   secretRequired="false"
+                   redirectPort="11443" />
+
+        <Engine name="Catalina_site_fo" defaultHost="localhost">
+
+          <Realm className="org.apache.catalina.realm.LockOutRealm">
+            <Realm className="org.apache.catalina.realm.UserDatabaseRealm"
+                   resourceName="UserDatabase"/>
+          </Realm>
+
+          <Host name="localhost"  appBase="webapps"
+                unpackWARs="true" autoDeploy="true">
+
+            <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
+                   prefix="localhost_access_log" suffix=".txt"
+                   pattern="%h %l %u %t &quot;%r&quot; %s %b" />
+                   
+
+          </Host>
+        </Engine>
+      </Service>
+    </Server>
+
+server.xml 수정 - bo
+
+    $ vi ~/tomcat_site_bo/conf/server.xml
+
+--> 전체 내용 변경
+
+    <?xml version="1.0" encoding="UTF-8"?>
+    <Server port="12005" shutdown="SHUTDOWN">
+      <Listener className="org.apache.catalina.startup.VersionLoggerListener" />
+      <Listener className="org.apache.catalina.core.AprLifecycleListener" SSLEngine="on" />
+      <Listener className="org.apache.catalina.core.JreMemoryLeakPreventionListener" />
+      <Listener className="org.apache.catalina.mbeans.GlobalResourcesLifecycleListener" />
+      <Listener className="org.apache.catalina.core.ThreadLocalLeakPreventionListener" />
+
+      <GlobalNamingResources>
+        <Resource name="UserDatabase" auth="Container"
+                  type="org.apache.catalina.UserDatabase"
+                  description="User database that can be updated and saved"
+                  factory="org.apache.catalina.users.MemoryUserDatabaseFactory"
+                  pathname="conf/tomcat-users.xml" />
+      </GlobalNamingResources>
+
+      <Service name="Catalina_site_bo">
+
+        <Connector port="12080" protocol="HTTP/1.1"
+                   connectionTimeout="20000"
+                   URIEncoding="UTF-8"
+                   redirectPort="12443" />
+        <Connector port="12009" protocol="AJP/1.3"
+                   address="0.0.0.0"
+                   URIEncoding="UTF-8"
+                   secretRequired="false"
+                   redirectPort="12443" />
+
+        <Engine name="Catalina_site_bo" defaultHost="localhost">
+
+          <Realm className="org.apache.catalina.realm.LockOutRealm">
+            <Realm className="org.apache.catalina.realm.UserDatabaseRealm"
+                   resourceName="UserDatabase"/>
+          </Realm>
+
+          <Host name="localhost"  appBase="webapps"
+                unpackWARs="true" autoDeploy="true">
+
+            <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
+                   prefix="localhost_access_log" suffix=".txt"
+                   pattern="%h %l %u %t &quot;%r&quot; %s %b" />
+                   
+            <Context docBase="cms" path="/cms" reloadable="true" />
+
+          </Host>
+        </Engine>
+      </Service>
+    </Server>
+
+어플리케이션 생성 - fo
+
+    $ cd ~/tomcat_site_fo/webapps
+    $ mv ROOT ROOT.bak
+    $ mkdir -p ./ROOT/WEB-INF
+    $ cd ROOT
+    $ cat > index.jsp
+    Tomcat Site - fo
+    EOF
+    $ cd WEB-INF/
+    $ cat > web.xml
+    <web-app/>
+    EOF
+
+어플리케이션 생성 - bo
+
+    $ cd ~/tomcat_site_bo/webapps
+    $ mv ROOT ROOT.bak
+    $ mkdir -p ./ROOT/WEB-INF
+    $ cd ROOT
+    $ cat > index.jsp
+    Tomcat Site - bo
+    EOF
+    $ cd WEB-INF/
+    $ cat > web.xml
+    <web-app/>
+    EOF
+
+
+
+## systemd 등록 방식
+
 다운로드: https://tomcat.apache.org/download-90.cgi  
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
 .  
