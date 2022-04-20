@@ -25,12 +25,12 @@ pcre 설치
 httpd 설치
 
     # cd /usr/local/src/
-    # tar zxvf httpd-2.4.46.tar.gz
+    # tar zxvf httpd-2.4.53.tar.gz
     # tar zxvf apr-1.7.0.tar.gz
     # tar zxvf apr-util-1.6.1.tar.gz
-    # mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
-    # mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
-    # cd /usr/local/src/httpd-2.4.46/
+    # mv apr-1.7.0 ./httpd-2.4.53/srclib/apr
+    # mv apr-util-1.6.1 ./httpd-2.4.53/srclib/apr-util
+    # cd /usr/local/src/httpd-2.4.53/
     # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy- 
 balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
     # make
@@ -58,28 +58,28 @@ balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-
     WantedBy=multi-user.target
 
 서비스 등록
-~~~
-# systemctl daemon-reload
-# systemctl enable httpd  --> 상태
-# systemctl start httpd   --> 시작
-# systemctl stop httpd    --> 정지
-# systemctl status httpd  --> 상태
-~~~
+
+    # systemctl daemon-reload
+    # systemctl enable httpd  --> 상태
+    # systemctl start httpd   --> 시작
+    # systemctl stop httpd    --> 정지
+    # systemctl status httpd  --> 상태
+
 보안설정
-~~~
-# cp /usr/local/apache2/conf/httpd.conf /usr/local/apache2/conf/httpd.conf.20210108
-# vi /usr/local/apache2/conf/httpd.conf
-~~~
+
+    # cp /usr/local/apache2/conf/httpd.conf /usr/local/apache2/conf/httpd.conf.20210108
+    # vi /usr/local/apache2/conf/httpd.conf
+
 --> 내용 추가
-~~~
-ServerTokens OS         --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
-ServerSignature On      --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
-AddDefaultCharset UTF-8 --> Charset 설정
-~~~
+
+    ServerTokens OS         --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
+    ServerSignature On      --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
+    AddDefaultCharset UTF-8 --> Charset 설정
+
 httpd 재기동
-~~~
-# systemctl restart httpd
-~~~
+
+    # systemctl restart httpd
+
 .  
 
 ***
