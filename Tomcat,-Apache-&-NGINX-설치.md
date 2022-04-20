@@ -1,3 +1,145 @@
+# Apache 2.4 설치 on CentOS 7
+사전설치
+~~~
+# yum install -y wget
+# yum install -y gcc gcc-c++ expat-devel openssl-devel
+~~~
+다운로드
+~~~
+# cd /usr/local/src/
+# wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
+# wget https://downloads.apache.org/httpd/httpd-2.4.53.tar.gz
+# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
+# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
+~~~
+pcre 설치
+~~~
+# cd /usr/local/src/
+# tar zxvf pcre-8.44.tar.gz
+# cd /usr/local/src/pcre-8.44/
+# ./configure
+# make
+# make install
+~~~
+httpd 설치
+~~~
+# cd /usr/local/src/
+# tar zxvf httpd-2.4.46.tar.gz
+# tar zxvf apr-1.7.0.tar.gz
+# tar zxvf apr-util-1.6.1.tar.gz
+# mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
+# mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
+# cd /usr/local/src/httpd-2.4.46/
+# ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
+# make
+# make install
+~~~
+서비스 등록
+~~~
+# vi /usr/lib/systemd/system/httpd.service
+~~~
+--> 내용 추가
+~~~
+[Unit]
+Description=The Apache HTTP Server
+
+[Service]
+Type=forking
+PIDFile=/usr/local/apache2/logs/httpd.pid
+ExecStart=/usr/local/apache2/bin/apachectl start
+ExecReload=/usr/local/apache2/bin/apachectl graceful
+ExecStop=/usr/local/apache2/bin/apachectl stop
+KillSignal=SIGCONT
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
+~~~
+서비스 등록
+~~~
+# systemctl daemon-reload
+# systemctl enable httpd  --> 상태
+# systemctl start httpd   --> 시작
+# systemctl stop httpd    --> 정지
+# systemctl status httpd  --> 상태
+~~~
+보안설정
+~~~
+# cp /usr/local/apache2/conf/httpd.conf /usr/local/apache2/conf/httpd.conf.20210108
+# vi /usr/local/apache2/conf/httpd.conf
+~~~
+--> 내용 추가
+~~~
+ServerTokens OS         --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
+ServerSignature On      --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
+AddDefaultCharset UTF-8 --> Charset 설정
+~~~
+httpd 재기동
+~~~
+# systemctl restart httpd
+~~~
+.  
+
+***
+# Tomcat Connector 설치 on CentOS 7
+참고: https://tomcat.apache.org/connectors-doc/  
+참고: https://bamdule.tistory.com/130  
+~~~
+# yum install -y autoconf
+# yum install -y libtool
+# yum install -y perl
+# vi /usr/local/apache2/bin/apxs
+--> 경로변경 전 #!/replace/with/path/to/perl/interpreter -w
+--> 경로변경 후 #!/usr/bin/perl -w
+~~~
+~~~
+# cd /usr/local/src/
+# wget https://mirror.navercorp.com/apache/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.48-src.tar.gz
+# tar zxvf tomcat-connectors-1.2.48-src.tar.gz
+# cd /usr/local/src/tomcat-connectors-1.2.48-src/native
+# ./buildconf.sh
+# ./configure --with-apxs=/usr/local/apache2/bin/apxs
+# make
+# make install
+~~~
+
+***
+# NGINX 1.20 설치 on CentOS 7
+참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
+nginx.repo 파일 생성
+~~~
+$ sudo touch /etc/yum.repos.d/nginx.repo
+$ sudo vi /etc/yum.repos.d/nginx.repo
+~~~
+--> 내용추가
+~~~
+[nginx]
+name=nginx repo
+baseurl=https://nginx.org/packages/rhel/7/$basearch/
+gpgcheck=0
+enabled=1
+~~~
+설치
+~~~
+$ sudo yum install -y nginx.x86_64
+$ sudo systemctl start nginx
+$ sudo systemctl enable nginx
+$ curl http://localhost
+~~~
+에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
+~~~
+$ sudo chown -R nginx:nginx /var/cache/nginx
+~~~
+에러: nginx에서 특정포트 (예를 들어 8989) 포트를 신규로 추가할때 13: Permission denied
+~~~
+$ sudo semanage port -a -t http_port_t -p tcp 8989
+~~~
+에러: 502 Bad Gateway
+~~~
+$ sudo setsebool -P httpd_can_network_connect true
+~~~
+
+***
 # Tomcat 9.0 설치 on CentOS 7
 다운로드: https://tomcat.apache.org/download-90.cgi  
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
@@ -333,146 +475,6 @@ Tomcat - bo
 
 ***
 
-# Apache 2.4 설치 on CentOS 7
-사전설치
-~~~
-# yum install -y wget
-# yum install -y gcc gcc-c++ expat-devel openssl-devel
-~~~
-다운로드
-~~~
-# cd /usr/local/src/
-# wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
-# wget https://downloads.apache.org/httpd/httpd-2.4.53.tar.gz
-# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
-# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
-~~~
-pcre 설치
-~~~
-# cd /usr/local/src/
-# tar zxvf pcre-8.44.tar.gz
-# cd /usr/local/src/pcre-8.44/
-# ./configure
-# make
-# make install
-~~~
-httpd 설치
-~~~
-# cd /usr/local/src/
-# tar zxvf httpd-2.4.46.tar.gz
-# tar zxvf apr-1.7.0.tar.gz
-# tar zxvf apr-util-1.6.1.tar.gz
-# mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
-# mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
-# cd /usr/local/src/httpd-2.4.46/
-# ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
-# make
-# make install
-~~~
-서비스 등록
-~~~
-# vi /usr/lib/systemd/system/httpd.service
-~~~
---> 내용 추가
-~~~
-[Unit]
-Description=The Apache HTTP Server
-
-[Service]
-Type=forking
-PIDFile=/usr/local/apache2/logs/httpd.pid
-ExecStart=/usr/local/apache2/bin/apachectl start
-ExecReload=/usr/local/apache2/bin/apachectl graceful
-ExecStop=/usr/local/apache2/bin/apachectl stop
-KillSignal=SIGCONT
-PrivateTmp=true
-
-[Install]
-WantedBy=multi-user.target
-~~~
-서비스 등록
-~~~
-# systemctl daemon-reload
-# systemctl enable httpd  --> 상태
-# systemctl start httpd   --> 시작
-# systemctl stop httpd    --> 정지
-# systemctl status httpd  --> 상태
-~~~
-보안설정
-~~~
-# cp /usr/local/apache2/conf/httpd.conf /usr/local/apache2/conf/httpd.conf.20210108
-# vi /usr/local/apache2/conf/httpd.conf
-~~~
---> 내용 추가
-~~~
-ServerTokens OS         --> HTTP 헤더에 OS, 아파치 버전 정보를 숨김
-ServerSignature On      --> 404 페이지에서 OS, 아파치 버전 정보를 숨김
-AddDefaultCharset UTF-8 --> Charset 설정
-~~~
-httpd 재기동
-~~~
-# systemctl restart httpd
-~~~
-.  
-
-***
-# Tomcat Connector 설치 on CentOS 7
-참고: https://tomcat.apache.org/connectors-doc/  
-참고: https://bamdule.tistory.com/130  
-~~~
-# yum install -y autoconf
-# yum install -y libtool
-# yum install -y perl
-# vi /usr/local/apache2/bin/apxs
---> 경로변경 전 #!/replace/with/path/to/perl/interpreter -w
---> 경로변경 후 #!/usr/bin/perl -w
-~~~
-~~~
-# cd /usr/local/src/
-# wget https://mirror.navercorp.com/apache/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.48-src.tar.gz
-# tar zxvf tomcat-connectors-1.2.48-src.tar.gz
-# cd /usr/local/src/tomcat-connectors-1.2.48-src/native
-# ./buildconf.sh
-# ./configure --with-apxs=/usr/local/apache2/bin/apxs
-# make
-# make install
-~~~
-
-***
-# NGINX 1.20 설치 on CentOS 7
-참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
-nginx.repo 파일 생성
-~~~
-$ sudo touch /etc/yum.repos.d/nginx.repo
-$ sudo vi /etc/yum.repos.d/nginx.repo
-~~~
---> 내용추가
-~~~
-[nginx]
-name=nginx repo
-baseurl=https://nginx.org/packages/rhel/7/$basearch/
-gpgcheck=0
-enabled=1
-~~~
-설치
-~~~
-$ sudo yum install -y nginx.x86_64
-$ sudo systemctl start nginx
-$ sudo systemctl enable nginx
-$ curl http://localhost
-~~~
-에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
-~~~
-$ sudo chown -R nginx:nginx /var/cache/nginx
-~~~
-에러: nginx에서 특정포트 (예를 들어 8989) 포트를 신규로 추가할때 13: Permission denied
-~~~
-$ sudo semanage port -a -t http_port_t -p tcp 8989
-~~~
-에러: 502 Bad Gateway
-~~~
-$ sudo setsebool -P httpd_can_network_connect true
-~~~
 
 # NGINX 1.19 설치 on CentOS 7
 참고: https://goodlife-coding.tistory.com/entry/%ED%8C%A8%ED%82%A4%EC%A7%80-%EA%B4%80%EB%A6%AC%EC%9E%90%EB%A5%BC-%ED%86%B5%ED%95%B4-NGINX-%EC%B5%9C%EC%8B%A0-%EB%B2%84%EC%A0%84MainlineStable-%EC%84%A4%EC%B9%98%ED%95%98%EA%B8%B0  
