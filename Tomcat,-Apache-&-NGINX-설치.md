@@ -342,7 +342,7 @@ Tomcat - bo
 다운로드
 ~~~
 # cd /usr/local/src/
-# wget https://ftp.pcre.org/pub/pcre/pcre-8.44.tar.gz
+# wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
 # wget https://downloads.apache.org/httpd/httpd-2.4.53.tar.gz
 # wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
 # wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
