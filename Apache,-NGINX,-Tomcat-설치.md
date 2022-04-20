@@ -83,7 +83,7 @@ httpd 재기동
 
 .  
 
-## Tomcat Connector 설치 on CentOS 7
+## Tomcat Connector 설치
 
 참고: https://tomcat.apache.org/connectors-doc/  
 참고: https://bamdule.tistory.com/130  
