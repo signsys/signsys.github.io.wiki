@@ -507,21 +507,7 @@ $ sudo yum install -y nginx
 
 ***
 
-
-
-
-
-
-***
-.  
-
-***
-.  
-***
-.  
-***
-
-# mod_jk 설정
+## mod_jk 설정
 CentOS7 에서 Yum 으로 설치한 Apache 의 경우에는 설정하는데 카테고리별로 디렉토리를 분리를 해놨다.
 
 * 모듈 로딩 설정 디렉토리: /etc/httpd/conf.modules.d
