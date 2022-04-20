@@ -1,60 +1,62 @@
 # Apache 2.4 설치 on CentOS 7
+
 사전설치
-~~~
-# yum install -y wget
-# yum install -y gcc gcc-c++ expat-devel openssl-devel
-~~~
+
+    # yum install -y wget
+    # yum install -y gcc gcc-c++ expat-devel openssl-devel
+
 다운로드
-~~~
-# cd /usr/local/src/
-# wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
-# wget https://downloads.apache.org/httpd/httpd-2.4.53.tar.gz
-# wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
-# wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
-~~~
+
+    # cd /usr/local/src/
+    # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
+    # wget https://downloads.apache.org/httpd/httpd-2.4.53.tar.gz
+    # wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
+    # wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
+
 pcre 설치
-~~~
-# cd /usr/local/src/
-# tar zxvf pcre-8.44.tar.gz
-# cd /usr/local/src/pcre-8.44/
-# ./configure
-# make
-# make install
-~~~
+
+    # cd /usr/local/src/
+    # tar zxvf pcre2-10.40.tar.gz
+    # cd /usr/local/src/pcre2-10.40/
+    # ./configure
+    # make
+    # make install
+
 httpd 설치
-~~~
-# cd /usr/local/src/
-# tar zxvf httpd-2.4.46.tar.gz
-# tar zxvf apr-1.7.0.tar.gz
-# tar zxvf apr-util-1.6.1.tar.gz
-# mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
-# mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
-# cd /usr/local/src/httpd-2.4.46/
-# ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
-# make
-# make install
-~~~
+
+    # cd /usr/local/src/
+    # tar zxvf httpd-2.4.46.tar.gz
+    # tar zxvf apr-1.7.0.tar.gz
+    # tar zxvf apr-util-1.6.1.tar.gz
+    # mv apr-1.7.0 ./httpd-2.4.46/srclib/apr
+    # mv apr-util-1.6.1 ./httpd-2.4.46/srclib/apr-util
+    # cd /usr/local/src/httpd-2.4.46/
+    # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy- 
+balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
+    # make
+    # make install
+
 서비스 등록
-~~~
-# vi /usr/lib/systemd/system/httpd.service
-~~~
+
+    # vi /usr/lib/systemd/system/httpd.service
+
 --> 내용 추가
-~~~
-[Unit]
-Description=The Apache HTTP Server
 
-[Service]
-Type=forking
-PIDFile=/usr/local/apache2/logs/httpd.pid
-ExecStart=/usr/local/apache2/bin/apachectl start
-ExecReload=/usr/local/apache2/bin/apachectl graceful
-ExecStop=/usr/local/apache2/bin/apachectl stop
-KillSignal=SIGCONT
-PrivateTmp=true
+    [Unit]
+    Description=The Apache HTTP Server
+    
+    [Service]
+    Type=forking
+    PIDFile=/usr/local/apache2/logs/httpd.pid
+    ExecStart=/usr/local/apache2/bin/apachectl start
+    ExecReload=/usr/local/apache2/bin/apachectl graceful
+    ExecStop=/usr/local/apache2/bin/apachectl stop
+    KillSignal=SIGCONT
+    PrivateTmp=true
+    
+    [Install]
+    WantedBy=multi-user.target
 
-[Install]
-WantedBy=multi-user.target
-~~~
 서비스 등록
 ~~~
 # systemctl daemon-reload
