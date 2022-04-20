@@ -31,8 +31,7 @@ httpd 설치
     # mv apr-1.7.0 ./httpd-2.4.53/srclib/apr
     # mv apr-util-1.6.1 ./httpd-2.4.53/srclib/apr-util
     # cd /usr/local/src/httpd-2.4.53/
-    # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy- 
-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
+    # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
     # make
     # make install
 
