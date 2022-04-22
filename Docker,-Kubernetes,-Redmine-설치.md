@@ -1,11 +1,13 @@
 # Docker & Kubernetes 설치 on CentOS 7
+
 ## Docker 설치
+
 참고: https://docs.docker.com/engine/install/centos/
 
 Docker 설치  
 
     $ sudo yum update -y
-    $ sudo yum install -y yum-utils
+    $ sudo yum install -y yum-utils net-tools
     $ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
     $ sudo yum install -y docker-ce docker-ce-cli containerd.io
     $ sudo systemctl start docker
@@ -13,6 +15,7 @@ Docker 설치
     $ sudo docker version
 
 ## Kubernetes 설치
+
 참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
 Swap 해제
@@ -87,7 +90,9 @@ kubeadm, kubelet, kubectl 설치
 ***
 
 # Docker & Kubernetes 설치  on Ubuntu 20.04
+
 ## Docker 설치
+
 참고: https://docs.docker.com/engine/install/ubuntu/  
 
 업데이트 및 패키지 설치
@@ -109,7 +114,8 @@ Docker Engine 설치
     $ sudo docker version
 
 ## Kubernetes 설치
-참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+
+참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
 Swap 해제
 
@@ -117,7 +123,7 @@ Swap 해제
     $ sudo sed -i '/swap/s/^/#/' /etc/fstab
     $ sudo shutdown -r now
 
-Letting iptables see bridged traffic
+iptables가 bridged traffic을 보게 설정
 
     $ cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
     br_netfilter
@@ -128,10 +134,40 @@ Letting iptables see bridged traffic
     EOF
     $ sudo sysctl --system
 
+방화벽 설정 또는 방화벽 해제
+
+    $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
+
+Docker의 cgroup 변경: https://morian-kim.tistory.com/17
+
+    $ sudo docker info | grep -i cgroup
+    $ cat <<EOF | sudo tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "100m"
+      },
+      "storage-driver": "overlay2",
+      "storage-opts": [
+        "overlay2.override_kernel_check=true"
+      ]
+    }
+    EOF
+    $ sudo systemctl restart docker
+    $ sudo docker info | grep -i cgroup
+
 업데이트 및 패키지 설치
 
     $ sudo apt-get update
-    $ sudo apt-get install -y apt-transport-https ca-certificates curl
+    $ sudo apt-get install -y apt-transport-https ca-certificates curl net-tools
 
 GPG key 추가 & Repository 설정
 
@@ -165,120 +201,123 @@ Control-plane node 초기화
 ***
 
 # Redmine
+
 ## Redmine 설치
+
 https://hub.docker.com/_/redmine  
 Docker 이미지(Redmine, MySQL) 다운로드
-~~~
-$ sudo docker pull redmine
-$ sudo docker pull mysql
-~~~
+
+    $ sudo docker pull redmine
+    $ sudo docker pull mysql
+
 Docker 및 Redmine 디렉토리 생성
-~~~
-$ cd /srv
-$ sudo mkdir docker
-$ sudo chmod 757 docker
-$ cd docker
-$ sudo mkdir redmine
-$ sudo chmod 757 redmine
-~~~
+
+    $ cd /srv
+    $ sudo mkdir docker
+    $ sudo chmod 757 docker
+    $ cd docker
+    $ sudo mkdir redmine
+    $ sudo chmod 757 redmine
+
 
 docker-compose.yml 작성
-~~~
-$ sudo vi docker-compose.yml
-~~~
-~~~
-version: '3.2'
 
-services:
+    $ sudo vi docker-compose.yml
 
-     redmine:
-          image: redmine:4.2
-          restart: always
-          container_name: redmine
-          volumes:
-               - ./redmine/files:/usr/src/redmine/files
-               - ./redmine/plugins:/usr/src/redmine/plugins
-               - ./redmine/themes:/usr/src/redmine/public/themes
-          ports:
-               - 3000:3000
-          environment:
-               REDMINE_DB_MYSQL: db
-               REDMINE_DB_PASSWORD: redmine
-               REDMINE_DB_DATABASE: redmine
-               REDMINE_DB_ENCODING: utf8
-               REDMINE_SECRET_KEY_BASE: supersecretkey
-               
-     db:
-          image: mysql:5.7
-          restart: always
-          ports:
-               - 3306:3306
-          environment:
-               MYSQL_ROOT_PASSWORD: redmine
-               MYSQL_DATABASE: redmine
-          command:
-               - --character-set-server=utf8mb4
-               - --collation-server=utf8mb4_unicode_ci
-~~~
+-> 내용
+
+    version: '3.2'
+
+    services:
+
+         redmine:
+              image: redmine:4.2
+              restart: always
+              container_name: redmine
+              volumes:
+                   - ./redmine/files:/usr/src/redmine/files
+                   - ./redmine/plugins:/usr/src/redmine/plugins
+                   - ./redmine/themes:/usr/src/redmine/public/themes
+              ports:
+                   - 3000:3000
+              environment:
+                   REDMINE_DB_MYSQL: db
+                   REDMINE_DB_PASSWORD: redmine
+                   REDMINE_DB_DATABASE: redmine
+                   REDMINE_DB_ENCODING: utf8
+                   REDMINE_SECRET_KEY_BASE: supersecretkey
+                   
+         db:
+              image: mysql:5.7
+              restart: always
+              ports:
+                   - 3306:3306
+              environment:
+                   MYSQL_ROOT_PASSWORD: redmine
+                   MYSQL_DATABASE: redmine
+              command:
+                   - --character-set-server=utf8mb4
+                   - --collation-server=utf8mb4_unicode_ci
+
 docker container 생성 및 기동
-~~~
-$ sudo docker-compose up -d
-$ sudo docker ps -a
-~~~
+
+    $ sudo docker-compose up -d
+    $ sudo docker ps -a
+
 docker container 접근
-~~~
-$ sudo docker exec -it redmine bash
-$ sudo docker exec -it docker_db_1 bash
-~~~
+
+    $ sudo docker exec -it redmine bash
+    $ sudo docker exec -it docker_db_1 bash
+
 SMTP 설정파일(configuration.yml) 수정 및 복사  
 (삽질하지 말고 Gmail을 쓰자!! 보안수준 낮은 앱 https://support.google.com/accounts/answer/6010255?hl=ko#)
-~~~
-$ cd /srv/docker
-$ sudo docker cp redmine:/usr/src/redmine/config/configuration.yml.example ./configuration.yml
-$ sudo vi configuration.yml
-$ sudo docker cp ./configuration.yml redmine:/usr/src/redmine/config/
-$ sudo docker-compose restart
-~~~
+
+    $ cd /srv/docker
+    $ sudo docker cp redmine:/usr/src/redmine/config/configuration.yml.example ./configuration.yml
+    $ sudo vi configuration.yml
+    $ sudo docker cp ./configuration.yml redmine:/usr/src/redmine/config/
+    $ sudo docker-compose restart
+
 기본 데이터 입력
-~~~
-$ sudo docker exec -it redmine bash
-# rake redmine:load_default_data RAILS_ENV=production
-~~~
+
+    $ sudo docker exec -it redmine bash
+    # rake redmine:load_default_data RAILS_ENV=production
+
 초기 패스워드
-~~~
-admin / admin
-~~~
+
+    admin / admin
+
 첨부파일 백업: /srv/docker/redmine/files  
 DB 백업
-~~~
-$ sudo docker exec docker_db_1 sh -c 'exec mysqldump --all-databases -uroot -p"$MYSQL_ROOT_PASSWORD"' > /srv/docker/redmine.sql
-~~~
+
+    $ sudo docker exec docker_db_1 sh -c 'exec mysqldump --all-databases -uroot -p"$MYSQL_ROOT_PASSWORD"' > /srv/docker/redmine.sql
+
 DB 백업 파일 복사
-~~~
-$ cd /srv/docker
-$ sudo docker cp ./redmine.sql docker_db_1:/root/
-$ sudo docker exec -it docker_db_1 bash
-~~~
+
+    $ cd /srv/docker
+    $ sudo docker cp ./redmine.sql docker_db_1:/root/
+    $ sudo docker exec -it docker_db_1 bash
+
 DB 복원
-~~~   
-# cd /root
-# mysql -uroot -predmine < ./redmine.sql
-# exit
-~~~
+
+    # cd /root
+    # mysql -uroot -predmine < ./redmine.sql
+    # exit
+
 레드마인 서버 쉘
-~~~   
-$ sudo docker exec -it redmine bash
-~~~
+
+    $ sudo docker exec -it redmine bash
+
 마이그레이션
-~~~
-# bundle exec rake db:migrate RAILS_ENV=production
-# bundle exec rake tmp:cache:clear bundle exec rake tmp:sessions:clear
-# exit
-~~~
+
+    # bundle exec rake db:migrate RAILS_ENV=production
+    # bundle exec rake tmp:cache:clear bundle exec rake tmp:sessions:clear
+    # exit
+
 Docker 재기동
-~~~
-$ sudo docker-compose restart
-~~~
+
+    $ sudo docker-compose restart
+
 
 .  
 .  
