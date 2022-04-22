@@ -98,7 +98,7 @@ kubeadm, kubelet, kubectl 설치
 업데이트 및 패키지 설치
 
     $ sudo apt-get update
-    $ sudo apt-get -y install ca-certificates curl gnupg lsb-release
+    $ sudo apt-get -y install ca-certificates curl gnupg lsb-release net-tools
 
 GPG key 추가 & Repository 설정(**stable** repository)
 
@@ -167,7 +167,7 @@ Docker의 cgroup 변경: https://morian-kim.tistory.com/17
 업데이트 및 패키지 설치
 
     $ sudo apt-get update
-    $ sudo apt-get install -y apt-transport-https ca-certificates curl net-tools
+    $ sudo apt-get install -y apt-transport-https ca-certificates curl
 
 GPG key 추가 & Repository 설정
 
