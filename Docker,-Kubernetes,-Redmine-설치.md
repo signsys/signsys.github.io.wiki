@@ -180,7 +180,7 @@ kubeadm, kubelet, kubectl 설치
     $ sudo apt-get install -y kubelet kubeadm kubectl
     $ sudo apt-mark hold kubelet kubeadm kubectl
 
-## kubeadm으로 cluster 생성 (Master만 실행)
+## Master 작업: kubeadm으로 cluster 생성
 
 참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
 
@@ -198,13 +198,26 @@ root의 kubectl 사용을 위한 명령
 
     # export KUBECONFIG=/etc/kubernetes/admin.conf
 
+kubeadmin jon 명령 저장
+
+    $ cat > toket.txt
+
 Pod Network add-on 설치(Weave Net add-on 설치)
 
     $ kubectl get nodes
     $ kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
     $ kubectl get nodes
 
+## Work Node 추가
 
+Node 추가
+    $ su -
+    # kubeadm join 172.16.9.10:6443 --token pejjft.2jakn85tcm2m3776 \
+	--discovery-token-ca-cert-hash sha256:04ee29295e1582a90013e73129766623c506c93319ef5291acc979db6b58eabb
+
+Master에서 확인
+
+    $ kubectl get nodes -o wide
 
 
 ***
