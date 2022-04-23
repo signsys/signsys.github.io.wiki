@@ -180,6 +180,17 @@ kubeadm, kubelet, kubectl 설치
     $ sudo apt-get install -y kubelet kubeadm kubectl
     $ sudo apt-mark hold kubelet kubeadm kubectl
 
+명령 자동 완성(일반 user)
+
+    $ source <(kubectl completion bash)
+    $ echo "source <(kubectl completion bash)" >> ~/.bashrc
+
+명령 자동 완성(root)
+
+    # source <(kubectl completion bash)
+    # echo "source <(kubectl completion bash)" >> ~/.bashrc
+
+
 ## Master 작업: kubeadm으로 cluster 생성
 
 참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
