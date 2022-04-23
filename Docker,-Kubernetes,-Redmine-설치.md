@@ -210,7 +210,8 @@ Pod Network add-on 설치(Weave Net add-on 설치)
 
 ## Work Node 추가
 
-Node 추가
+Node 추가(root로 실행)
+
     $ su -
     # kubeadm join 172.16.9.10:6443 --token pejjft.2jakn85tcm2m3776 \
 	--discovery-token-ca-cert-hash sha256:04ee29295e1582a90013e73129766623c506c93319ef5291acc979db6b58eabb
