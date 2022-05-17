@@ -23,6 +23,13 @@ git 갱신
 
 참조: https://allroundplaying.tistory.com/21  
 
+설치
+
+    $ sudo yum install http://opensource.wandisco.com/centos/7/git/x86_64/wandisco-git-release-7-1.noarch.rpm
+    $ sudo yum install -y git
+
+Description & Tags 참고
+
     Description: /pub_d_2021/buyeo/
     Tags: pub_d_2021_buyeo
 
