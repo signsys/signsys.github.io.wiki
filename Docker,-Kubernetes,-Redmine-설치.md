@@ -1,4 +1,6 @@
-# Docker & Docker Compose 설치
+# Docker & Docker Compose 설치(Ubuntu 20)
+
+## Docker 설치
 
 참고: https://docs.docker.com/engine/install/ubuntu/
 
@@ -9,6 +11,7 @@ Docker 설치
     $ cat > install-docker.sh        --> 아래 내용 복사
     $ chmod u+x install-docker.sh
     $ ./install-docker.sh
+    $ exit
 
 --> 내용
 
@@ -41,6 +44,9 @@ Docker 설치
     # Use Docker without root
     sudo usermod -aG docker $DOCKER_USER
 
+Docker 확인
+
+    $ docker --version
 
 
 ***
