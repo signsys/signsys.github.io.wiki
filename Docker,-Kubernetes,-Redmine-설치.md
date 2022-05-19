@@ -11,7 +11,7 @@
     $ cat > install-docker.sh        --> 아래 내용 복사
     $ chmod u+x install-docker.sh
     $ ./install-docker.sh
-    $ shutdown -r now
+    $ shutdown -r now                --> usermod 적용
 
 --> 내용
 
