@@ -1,12 +1,12 @@
 # Docker & Docker Compose 설치(Ubuntu 20)
 
-## 설치
+## Docker 설치
 
 참고: https://docs.docker.com/engine/install/ubuntu/
 
 참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-docker.sh
 
-Docker 설치
+설치
 
     $ cat > install-docker.sh        --> 아래 내용 복사
     $ chmod u+x install-docker.sh
