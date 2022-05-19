@@ -48,6 +48,35 @@ Docker 확인
 
     $ docker --version
 
+## Docker Compose 설치
+
+참고: https://docs.docker.com/compose/install/
+
+참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-docker-compose.sh
+
+Docker 설치
+
+    $ cat > install-docker-compose.sh        --> 아래 내용 복사
+    $ chmod u+x install-docker-compose.sh
+    $ ./install-docker-compose.sh
+
+--> 내용
+
+    #!/usr/bin/env bash
+    ## INFO: https://docs.docker.com/compose/install/
+
+    set -euf -o pipefail
+
+    DOCKER_COMPOSE_VERSION=v2.5.1
+
+    # Download and install
+    sudo curl -L "https://github.com/docker/compose/releases/download/${DOCKER_COMPOSE_VERSION}/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+    sudo chmod +x /usr/local/bin/docker-compose
+
+
+
+
+
 
 ***
 
