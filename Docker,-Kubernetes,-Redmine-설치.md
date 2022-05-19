@@ -11,7 +11,7 @@ Docker 설치
     $ cat > install-docker.sh        --> 아래 내용 복사
     $ chmod u+x install-docker.sh
     $ ./install-docker.sh
-    $ exit
+    $ exit                           --> 로그 아웃 후 다시 로그 인
 
 --> 내용
 
