@@ -1,6 +1,6 @@
 # Docker & Docker Compose 설치(Ubuntu 20)
 
-## Docker 설치
+## 설치
 
 참고: https://docs.docker.com/engine/install/ubuntu/
 
@@ -44,7 +44,7 @@ Docker 설치
     # Use Docker without root
     sudo usermod -aG docker $DOCKER_USER
 
-Docker 확인
+확인
 
     $ docker --version
 
@@ -54,7 +54,7 @@ Docker 확인
 
 참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-docker-compose.sh
 
-Docker 설치
+설치
 
     $ cat > install-docker-compose.sh        --> 아래 내용 복사
     $ chmod u+x install-docker-compose.sh
