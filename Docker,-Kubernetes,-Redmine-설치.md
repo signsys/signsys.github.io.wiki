@@ -1,4 +1,4 @@
-# Docker & Docker Compose 설치(Ubuntu 20)
+# Docker & Kubernetes 설치(Ubuntu 20)
 
 ## Docker 설치
 
@@ -48,6 +48,7 @@
 
     $ docker --version
 
+
 ## Docker Compose 설치
 
 참고: https://docs.docker.com/compose/install/
@@ -76,6 +77,81 @@
 확인
 
     $ docker-compose --version
+
+
+## kubectl 설치
+
+참고: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-using-native-package-management
+
+참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-kubectl.sh
+
+설치
+
+    $ cat > install-kubectl.sh                --> 아래 내용 복사
+    $ chmod u+x install-kubectl.sh
+    $ ./install-kubectl.sh
+
+
+--> 내용
+
+    #!/usr/bin/env bash
+    ## INFO: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-using-native-package-management
+
+    set -euf -o pipefail
+
+    # Install dependencies
+    sudo apt-get update && sudo apt-get install -y \
+      apt-transport-https \
+      ca-certificates \
+      curl \
+      gnupg \
+      lsb-release
+
+    # Add kubectl's official GPG key
+    curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/kubernetes-archive-keyring.gpg
+
+    # Set up the repository
+    echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
+
+    # Install kubectl
+    sudo apt-get update && sudo apt-get install -y kubectl
+
+확인
+
+    $ kubectl info
+
+
+## kustomize 설치
+
+참고: https://kubectl.docs.kubernetes.io/installation/kustomize/binaries/
+
+참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-kustomize.sh
+
+설치
+
+    $ cat > install-kustomize.sh                --> 아래 내용 복사
+    $ chmod u+x install-kustomize.sh
+    $ ./install-kustomize.sh
+
+
+--> 내용
+
+    #!/usr/bin/env bash
+    ## INFO: https://kubectl.docs.kubernetes.io/installation/kustomize/binaries/
+
+    set -euf -o pipefail
+
+    KUSTOMIZE_VERSION=v4.4.1
+
+    # Download kustomize binary
+    curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/kustomize/${KUSTOMIZE_VERSION}/hack/install_kustomize.sh"  | bash
+
+    # Install to /usr/local/bin
+    sudo install -o root -g root -m 0755 kustomize /usr/local/bin/kustomize
+
+확인
+
+    $ kustomize version
 
 
 
