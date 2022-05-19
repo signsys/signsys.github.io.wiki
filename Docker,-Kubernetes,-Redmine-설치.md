@@ -1,4 +1,4 @@
-# Docker & Kubernetes 설치(Ubuntu 20)
+# Docker & Kubernetes 설치(Ubuntu 20.04)
 
 ## Docker 설치
 
