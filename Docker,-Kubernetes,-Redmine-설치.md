@@ -45,7 +45,7 @@
 
 확인
 
-    $ shutdown -r now                --> usermod 적용
+    $ sudo shutdown -r now                --> usermod 적용
     $ docker version
 
 
