@@ -9,8 +9,6 @@
 설치: install-docker.sh
 
     $ cat > install-docker.sh        --> 아래 내용 복사
-    $ chmod u+x install-docker.sh
-    $ ./install-docker.sh
 
 --> 내용
 
@@ -45,6 +43,8 @@
 
 확인
 
+    $ chmod u+x install-docker.sh
+    $ ./install-docker.sh
     $ sudo shutdown -r now                --> usermod 적용
     $ docker version
 
@@ -58,8 +58,6 @@
 설치: install-docker-compose.sh
 
     $ cat > install-docker-compose.sh        --> 아래 내용 복사
-    $ chmod u+x install-docker-compose.sh
-    $ ./install-docker-compose.sh
 
 --> 내용
 
@@ -76,6 +74,8 @@
 
 확인
 
+    $ chmod u+x install-docker-compose.sh
+    $ ./install-docker-compose.sh
     $ docker-compose --version
 
 
@@ -145,8 +145,6 @@ iptables가 bridged traffic을 보게 설정
 kubelet, kubeadm, kubectl 설치
 
     $ cat > install-kubenetes.sh                --> 아래 내용 복사
-    $ chmod u+x install-kubenetes.sh
-    $ ./install-kubenetes.sh
 
 --> 내용
 
@@ -179,6 +177,8 @@ kubelet, kubeadm, kubectl 설치
 
 확인
 
+    $ chmod u+x install-kubenetes.sh
+    $ ./install-kubenetes.sh
     $ kubectl info
 
 ***
