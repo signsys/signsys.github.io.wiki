@@ -6,12 +6,11 @@
 
 참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-docker.sh
 
-설치
+설치: install-docker.sh
 
     $ cat > install-docker.sh        --> 아래 내용 복사
     $ chmod u+x install-docker.sh
     $ ./install-docker.sh
-    $ shutdown -r now                --> usermod 적용
 
 --> 내용
 
@@ -46,7 +45,8 @@
 
 확인
 
-    $ docker --version
+    $ shutdown -r now                --> usermod 적용
+    $ docker version
 
 
 ## Docker Compose 설치
@@ -55,7 +55,7 @@
 
 참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-docker-compose.sh
 
-설치
+설치: install-docker-compose.sh
 
     $ cat > install-docker-compose.sh        --> 아래 내용 복사
     $ chmod u+x install-docker-compose.sh
@@ -79,22 +79,79 @@
     $ docker-compose --version
 
 
-## kubectl 설치
+## Kubernetes 설치
+
+참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
 참고: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-using-native-package-management
 
 참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-kubectl.sh
 
-설치
+Docker의 cgroup 변경: https://morian-kim.tistory.com/17
 
-    $ cat > install-kubectl.sh                --> 아래 내용 복사
-    $ chmod u+x install-kubectl.sh
-    $ ./install-kubectl.sh
+    $ sudo docker info | grep -i cgroup
+    $ cat <<EOF | sudo tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "100m"
+      },
+      "storage-driver": "overlay2",
+      "storage-opts": [
+        "overlay2.override_kernel_check=true"
+      ]
+    }
+    EOF
+    $ sudo systemctl restart docker
+    $ sudo docker info | grep -i cgroup
 
+Swap 해제
+
+    $ sudo swapoff -a
+    $ sudo sed -i '/swap/s/^/#/' /etc/fstab
+    $ sudo shutdown -r now
+
+iptables가 bridged traffic을 보게 설정
+
+    $ cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
+    br_netfilter
+    EOF
+    $ cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
+    net.bridge.bridge-nf-call-ip6tables = 1
+    net.bridge.bridge-nf-call-iptables = 1
+    EOF
+    $ sudo sysctl --system
+
+방화벽 해제 - weave-firewall.sh
+
+    $ cat > weave-firewall.sh        --> 아래 내용 복사
+    $ chmod u+x weave-firewall.sh
+    $ ./weave-firewall.sh
 
 --> 내용
 
     #!/usr/bin/env bash
+
+    sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    sudo firewall-cmd --reload
+    sudo firewall-cmd --list-all
+
+kubelet, kubeadm, kubectl 설치
+
+    $ cat > install-kubenetes.sh                --> 아래 내용 복사
+    $ chmod u+x install-kubenetes.sh
+    $ ./install-kubenetes.sh
+
+--> 내용
+
+    #!/usr/bin/env bash
+    ## INFO: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
     ## INFO: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/#install-using-native-package-management
 
     set -euf -o pipefail
@@ -107,60 +164,26 @@
       gnupg \
       lsb-release
 
-    # Add kubectl's official GPG key
-    curl -fsSL https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/kubernetes-archive-keyring.gpg
+    # 구글 클라우드의 공개 사이닝 키를 다운로드
+    sudo curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
 
-    # Set up the repository
+    # 쿠버네티스 apt 리포지터리를 추가
     echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
 
-    # Install kubectl
-    sudo apt-get update && sudo apt-get install -y kubectl
+    # kubelet, kubeadm, kubectl 설치
+    sudo apt-get update && sudo apt-get install -y kubelet kubeadm kubectl
+    sudo apt-mark hold kubelet kubeadm kubectl
+    
+    # Enable kubectl autocompletion
+    echo "source <(kubectl completion bash)" >> ~/.bashrc
 
 확인
 
     $ kubectl info
 
-
-## kustomize 설치
-
-참고: https://kubectl.docs.kubernetes.io/installation/kustomize/binaries/
-
-참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-kustomize.sh
-
-설치
-
-    $ cat > install-kustomize.sh                --> 아래 내용 복사
-    $ chmod u+x install-kustomize.sh
-    $ ./install-kustomize.sh
-
-
---> 내용
-
-    #!/usr/bin/env bash
-    ## INFO: https://kubectl.docs.kubernetes.io/installation/kustomize/binaries/
-
-    set -euf -o pipefail
-
-    KUSTOMIZE_VERSION=v4.4.1
-
-    # Download kustomize binary
-    curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/kustomize/${KUSTOMIZE_VERSION}/hack/install_kustomize.sh"  | bash
-
-    # Install to /usr/local/bin
-    sudo install -o root -g root -m 0755 kustomize /usr/local/bin/kustomize
-
-확인
-
-    $ kustomize version
-
-
-
-
-
-
 ***
 
-# Docker & Kubernetes 설치 on CentOS 7
+# Docker & Kubernetes 설치(CentOS 7)
 
 ## Docker 설치
 
@@ -245,115 +268,11 @@ kubeadm, kubelet, kubectl 설치
     $ sudo systemctl start kubelet
     $ sudo systemctl enable kubelet
 
-
-    
-
-
 ***
 
-# Docker & Kubernetes 설치  on Ubuntu 20.04
+# Creating a cluster with kubeadm
 
-## Docker 설치
-
-참고: https://docs.docker.com/engine/install/ubuntu/  
-
-업데이트 및 패키지 설치
-
-    $ sudo apt-get update
-    $ sudo apt-get -y install ca-certificates curl gnupg lsb-release net-tools
-
-GPG key 추가 & Repository 설정(**stable** repository)
-
-    $ curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /usr/share/keyrings/docker-archive-keyring.gpg
-    $ echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/docker-archive-keyring.gpg] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
-
-Docker Engine 설치
-
-    $ sudo apt-get update
-    $ sudo apt-get install -y docker-ce docker-ce-cli containerd.io
-    $ sudo systemctl start docker
-    $ sudo systemctl enable docker
-    $ sudo docker version
-
-## Kubernetes 설치
-
-참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
-
-Swap 해제
-
-    $ sudo swapoff -a
-    $ sudo sed -i '/swap/s/^/#/' /etc/fstab
-    $ sudo shutdown -r now
-
-iptables가 bridged traffic을 보게 설정
-
-    $ cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
-    br_netfilter
-    EOF
-    $ cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
-    net.bridge.bridge-nf-call-ip6tables = 1
-    net.bridge.bridge-nf-call-iptables = 1
-    EOF
-    $ sudo sysctl --system
-
-방화벽 설정 또는 방화벽 해제
-
-    $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
-    $ sudo firewall-cmd --reload
-    $ sudo firewall-cmd --list-all
-
-Docker의 cgroup 변경: https://morian-kim.tistory.com/17
-
-    $ sudo docker info | grep -i cgroup
-    $ cat <<EOF | sudo tee /etc/docker/daemon.json
-    {
-      "exec-opts": ["native.cgroupdriver=systemd"],
-      "log-driver": "json-file",
-      "log-opts": {
-        "max-size": "100m"
-      },
-      "storage-driver": "overlay2",
-      "storage-opts": [
-        "overlay2.override_kernel_check=true"
-      ]
-    }
-    EOF
-    $ sudo systemctl restart docker
-    $ sudo docker info | grep -i cgroup
-
-업데이트 및 패키지 설치
-
-    $ sudo apt-get update
-    $ sudo apt-get install -y apt-transport-https ca-certificates curl
-
-GPG key 추가 & Repository 설정
-
-    $ sudo curl -fsSLo /usr/share/keyrings/kubernetes-archive-keyring.gpg https://packages.cloud.google.com/apt/doc/apt-key.gpg
-    $ echo "deb [signed-by=/usr/share/keyrings/kubernetes-archive-keyring.gpg] https://apt.kubernetes.io/ kubernetes-xenial main" | sudo tee /etc/apt/sources.list.d/kubernetes.list
-
-kubeadm, kubelet, kubectl 설치
-
-    $ sudo apt-get update
-    $ sudo apt-get install -y kubelet kubeadm kubectl
-    $ sudo apt-mark hold kubelet kubeadm kubectl
-
-명령 자동 완성(일반 user)
-
-    $ source <(kubectl completion bash)
-    $ echo "source <(kubectl completion bash)" >> ~/.bashrc
-
-명령 자동 완성(root)
-
-    # source <(kubectl completion bash)
-    # echo "source <(kubectl completion bash)" >> ~/.bashrc
-
-
-## Master 작업: kubeadm으로 cluster 생성
+## Control-plane node 초기화: kubeadm으로 cluster 생성
 
 참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
 
@@ -373,7 +292,7 @@ root의 kubectl 사용을 위한 명령
 
 kubeadmin jon 명령 저장
 
-    $ cat > toket.txt
+    $ cat > token.txt
 
 Pod Network add-on 설치(Weave Net add-on 설치)
 
@@ -381,7 +300,7 @@ Pod Network add-on 설치(Weave Net add-on 설치)
     $ kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
     $ kubectl get nodes
 
-## Work Node 추가
+## Node 추가
 
 Node 추가(root로 실행)
 
@@ -393,15 +312,41 @@ Master에서 확인
 
     $ kubectl get nodes -o wide
 
-
 ***
 
-# Docker Compose 설치
-참고: https://docs.docker.com/compose/install/  
+# Manage Kubernetes Objects
 
-    $ sudo curl -L "https://github.com/docker/compose/releases/download/1.25.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-    $ sudo chmod +x /usr/local/bin/docker-compose
-    $ docker-compose --version
+## kustomize 설치
+
+참고: https://kubectl.docs.kubernetes.io/installation/kustomize/binaries/
+
+참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-kustomize.sh
+
+설치
+
+    $ cat > install-kustomize.sh                --> 아래 내용 복사
+    $ chmod u+x install-kustomize.sh
+    $ ./install-kustomize.sh
+
+
+--> 내용
+
+    #!/usr/bin/env bash
+    ## INFO: https://kubectl.docs.kubernetes.io/installation/kustomize/binaries/
+
+    set -euf -o pipefail
+
+    KUSTOMIZE_VERSION=v4.4.1
+
+    # Download kustomize binary
+    curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/kustomize/${KUSTOMIZE_VERSION}/hack/install_kustomize.sh"  | bash
+
+    # Install to /usr/local/bin
+    sudo install -o root -g root -m 0755 kustomize /usr/local/bin/kustomize
+
+확인
+
+    $ kustomize version
 
 
 
