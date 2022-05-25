@@ -24,7 +24,19 @@ git 갱신
 
 ***
 
-# gitlab-runner 설정
+# gitlab-runner 설치
+
+참조: https://docs.gitlab.com/runner/install/linux-manually.html
+
+git과 gitlab-runner 설치
+
+    $ sudo yum install http://opensource.wandisco.com/centos/7/git/x86_64/wandisco-git-release-7-1.noarch.rpm
+    $ sudo yum install -y git
+    $ sudo curl -L --output /usr/local/bin/gitlab-runner "https://gitlab-runner-downloads.s3.amazonaws.com/latest/binaries/gitlab-runner-linux-amd64"
+    $ sudo chmod +x /usr/local/bin/gitlab-runner
+    $ sudo gitlab-runner install --user=name --working-directory=/home/name
+
+# gitlab-runner 설정(old)
 
 참조: https://allroundplaying.tistory.com/21  
 
