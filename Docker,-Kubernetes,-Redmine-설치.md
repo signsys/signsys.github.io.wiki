@@ -4,7 +4,7 @@
 
 설치 스크립트: Install_Kubernetes.sh (Docker와 Kubernetes 동시 설치)
 
-    # cat > Install_Kubernetes.sh        --> 아래 내용 복사
+    # cat > kubenetes-install.sh          --> 아래 내용 복사
 
 --> 내용
 
