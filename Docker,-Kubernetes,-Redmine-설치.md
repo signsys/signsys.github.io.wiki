@@ -2,7 +2,7 @@
 
 참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
-설치 스크립트: Install_Kubernetes.sh (Docker와 Kubernetes 동시 설치)
+설치 스크립트: kubenetes-install.sh (Docker와 Kubernetes 동시 설치)
 
     # cat > kubenetes-install.sh          --> 아래 내용 복사
 
@@ -90,8 +90,8 @@
 
 설치 및 확인
 
-    # chmod u+x Install_Kubernetes.sh
-    # ./Install_Kubernetes.sh
+    # chmod u+x kubenetes-install.sh
+    # ./kubenetes-install.sh
     # docker version
     # docker compose version
     # kubectl version
