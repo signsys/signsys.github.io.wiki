@@ -231,15 +231,12 @@ kubelet, kubeadm, kubectl 설치
     # kubelet, kubeadm, kubectl 설치
     sudo apt-get update && sudo apt-get install -y kubelet kubeadm kubectl
     sudo apt-mark hold kubelet kubeadm kubectl
-    
-    # Enable kubectl autocompletion
-    echo "source <(kubectl completion bash)" >> ~/.bashrc
 
 확인
 
     $ chmod u+x kubenetes-install.sh
     $ ./kubenetes-install.sh
-    $ kubectl info
+    $ kubectl version
 
 ***
 
