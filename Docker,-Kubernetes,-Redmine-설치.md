@@ -1,14 +1,145 @@
+# Kubenetes 설치(CentOS 7)
+
+참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+
+설치 스크립트: config.sh (Docker와 Kubernetes 동시 설치)
+
+    # cat > config.sh        --> 아래 내용 복사
+
+--> 내용
+
+    #!/usr/bin/env bash
+
+    # install packages
+    yum install -y epel-release
+    yum install -y vim-enhanced
+
+    # vim configuration
+    echo 'alias vi=vim' >> /etc/profile
+
+    # install git
+    yum install -y http://opensource.wandisco.com/centos/7/git/x86_64/wandisco-git-release-7-1.noarch.rpm
+    yum install -y git
+
+    ## INFO: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+
+    # Befor you begin
+    # Unique hostname, MAC address, and product_uuid for every node.
+    # You can get the MAC address of the network interfaces using the command "ip link" or "ifconfig -a"
+    # The product_uuid can be checked by using the command "sudo cat /sys/class/dmi/id/product_uuid"
+
+    # Certain ports are open on your machines.
+    if [ $2 = 'Main' ]
+    then
+        firewall-cmd --permanent --zone=public --add-port=6443/tcp
+        firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+        firewall-cmd --permanent --zone=public --add-port=10250/tcp
+        firewall-cmd --permanent --zone=public --add-port=10259/tcp
+        firewall-cmd --permanent --zone=public --add-port=10257/tcp
+        firewall-cmd --reload
+    else
+        firewall-cmd --permanent --zone=public --add-port=10250/tcp
+        firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    fi
+
+    # You MUST disable swap in order for the kubelet to work properly.
+    swapoff -a && sudo sed -i.bak -r 's/(.+ swap .+)/#\1/' /etc/fstab
+
+    # Installing a container runtime
+    # Install and configure prerequisites
+    # Forwarding IPv4 and letting iptables see bridged traffic
+    cat <<EOF | tee /etc/modules-load.d/k8s.conf
+    overlay
+    br_netfilter
+    EOF
+
+    modprobe overlay
+    modprobe br_netfilter
+
+    # sysctl params required by setup, params persist across reboots
+    cat <<EOF | tee /etc/sysctl.d/k8s.conf
+    net.bridge.bridge-nf-call-iptables  = 1
+    net.bridge.bridge-nf-call-ip6tables = 1
+    net.ipv4.ip_forward                 = 1
+    EOF
+
+    # Apply sysctl params without reboot
+    sysctl --system
+
+    # Install Docker Engine
+    yum update -y
+    yum install -y yum-utils net-tools
+    yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    yum install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+    systemctl enable docker
+
+    # container runtime use systemd as the cgroup driver
+    cat <<EOF | tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "100m"
+      },
+      "storage-driver": "overlay2",
+      "storage-opts": [
+        "overlay2.override_kernel_check=true"
+      ]
+    }
+    EOF
+    systemctl restart docker
+
+    # Installing kubeadm, kubelet and kubectl
+    # kubernetes repository
+    cat <<EOF | tee /etc/yum.repos.d/kubernetes.repo
+    [kubernetes]
+    name=Kubernetes
+    baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-\$basearch
+    enabled=1
+    gpgcheck=1
+    repo_gpgcheck=0
+    gpgkey=https://packages.cloud.google.com/yum/doc/yum-key.gpg https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg
+    exclude=kubelet kubeadm kubectl
+    EOF
+
+    # Set SELinux in permissive mode (effectively disabling it)
+    setenforce 0
+    sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
+
+    # install kubernetes
+    yum update -y
+    yum install -y kubelet-$2 kubeadm-$2 kubectl-$2 --disableexcludes=kubernetes
+    systemctl enable --now kubelet
+    
+    # install bash-completion
+    yum install -y bash-completion
+
+설치
+
+    # chmod u+x config.sh
+    # ./config.sh
+    # shutdown -r now                --> usermod 적용을 위해
+
+확인
+
+    # docker version
+    # docker compose version
+    # kubectl info
+
+
+***
+
 # Docker & Kubernetes 설치(Ubuntu 20.04)
 
 ## Docker 설치
 
 참고: https://docs.docker.com/engine/install/ubuntu/
 
-참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-docker.sh
+참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/docker-install.sh
 
-설치: install-docker.sh
+설치: docker-install.sh
 
-    $ cat > install-docker.sh        --> 아래 내용 복사
+    $ cat > docker-install.sh        --> 아래 내용 복사
 
 --> 내용
 
@@ -36,47 +167,21 @@
       $(lsb_release -cs) stable" | sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
 
     # Install Docker CE
-    sudo apt-get update && sudo apt-get install -y docker-ce docker-ce-cli containerd.io
+    sudo apt-get update && sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 
     # Use Docker without root
     sudo usermod -aG docker $DOCKER_USER
 
-확인
+설치
 
-    $ chmod u+x install-docker.sh
-    $ ./install-docker.sh
+    $ chmod u+x docker-install.sh
+    $ ./docker-install.sh
     $ sudo shutdown -r now                --> usermod 적용
-    $ docker version
-
-
-## Docker Compose 설치
-
-참고: https://docs.docker.com/compose/install/
-
-참고: https://github.com/tedilabs/fastcampus-devops/blob/main/3-docker-kubernetes/env/ubuntu/install-docker-compose.sh
-
-설치: install-docker-compose.sh
-
-    $ cat > install-docker-compose.sh        --> 아래 내용 복사
-
---> 내용
-
-    #!/usr/bin/env bash
-    ## INFO: https://docs.docker.com/compose/install/
-
-    set -euf -o pipefail
-
-    DOCKER_COMPOSE_VERSION=v2.5.1
-
-    # Download and install
-    sudo curl -L "https://github.com/docker/compose/releases/download/${DOCKER_COMPOSE_VERSION}/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
-    sudo chmod +x /usr/local/bin/docker-compose
 
 확인
 
-    $ chmod u+x install-docker-compose.sh
-    $ ./install-docker-compose.sh
-    $ docker-compose --version
+    $ docker version
+    $ docker compose version
 
 
 ## Kubernetes 설치
@@ -123,28 +228,9 @@ iptables가 bridged traffic을 보게 설정
     EOF
     $ sudo sysctl --system
 
-방화벽 해제 - weave-firewall.sh
-
-    $ cat > weave-firewall.sh        --> 아래 내용 복사
-    $ chmod u+x weave-firewall.sh
-    $ ./weave-firewall.sh
-
---> 내용
-
-    #!/usr/bin/env bash
-
-    sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
-    sudo firewall-cmd --reload
-    sudo firewall-cmd --list-all
-
 kubelet, kubeadm, kubectl 설치
 
-    $ cat > install-kubenetes.sh                --> 아래 내용 복사
+    $ cat > kubenetes-install.sh                --> 아래 내용 복사
 
 --> 내용
 
@@ -177,104 +263,29 @@ kubelet, kubeadm, kubectl 설치
 
 확인
 
-    $ chmod u+x install-kubenetes.sh
-    $ ./install-kubenetes.sh
+    $ chmod u+x kubenetes-install.sh
+    $ ./kubenetes-install.sh
     $ kubectl info
 
 ***
 
-# Docker & Kubernetes 설치(CentOS 7)
+# Creating a cluster with kubeadm
 
-## Docker 설치
+참고: https://kubernetes.io/docs/reference/ports-and-protocols/
 
-참고: https://docs.docker.com/engine/install/centos/
+참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
 
-Docker 설치  
+## Control plane 초기화: kubeadm으로 cluster 생성
 
-    $ sudo yum update -y
-    $ sudo yum install -y yum-utils net-tools
-    $ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-    $ sudo yum install -y docker-ce docker-ce-cli containerd.io
-    $ sudo systemctl start docker
-    $ sudo systemctl enable docker
-    $ sudo docker version
-
-## Kubernetes 설치
-
-참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
-
-Swap 해제
-
-    $ sudo swapoff -a
-    $ sudo sed -i '/swap/s/^/#/' /etc/fstab
-    $ sudo shutdown -r now
-
-iptables가 bridged traffic을 보게 설정
-
-    $ cat <<EOF | sudo tee /etc/modules-load.d/k8s.conf
-    br_netfilter
-    EOF
-    $ cat <<EOF | sudo tee /etc/sysctl.d/k8s.conf
-    net.bridge.bridge-nf-call-ip6tables = 1
-    net.bridge.bridge-nf-call-iptables = 1
-    EOF
-    $ sudo sysctl --system
-
-방화벽 설정
+방화벽 설정(Control plane)
 
     $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
     $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
     $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
     $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
     $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
     $ sudo firewall-cmd --reload
     $ sudo firewall-cmd --list-all
-
-Docker의 cgroup 변경: https://morian-kim.tistory.com/17
-
-    $ sudo docker info | grep -i cgroup
-    $ cat <<EOF | sudo tee /etc/docker/daemon.json
-    {
-      "exec-opts": ["native.cgroupdriver=systemd"],
-      "log-driver": "json-file",
-      "log-opts": {
-        "max-size": "100m"
-      },
-      "storage-driver": "overlay2",
-      "storage-opts": [
-        "overlay2.override_kernel_check=true"
-      ]
-    }
-    EOF
-    $ sudo systemctl restart docker
-    $ sudo docker info | grep -i cgroup
-
-permissive 모드로 SELinux 설정(효과적으로 비활성화)
-
-    $ sudo setenforce 0
-    $ sudo sed -i 's/^SELINUX=enforcing$/SELINUX=permissive/' /etc/selinux/config
-
-kubeadm, kubelet, kubectl 설치
-
-    $ cat <<EOF | sudo tee /etc/yum.repos.d/kubernetes.repo
-    [kubernetes]
-    name=Kubernetes
-    baseurl=https://packages.cloud.google.com/yum/repos/kubernetes-el7-\$basearch
-    enabled=1
-    gpgcheck=0
-    EOF
-    $ sudo yum install -y kubelet kubeadm kubectl --disableexcludes=kubernetes
-    $ sudo systemctl start kubelet
-    $ sudo systemctl enable kubelet
-
-***
-
-# Creating a cluster with kubeadm
-
-## Control-plane node 초기화: kubeadm으로 cluster 생성
-
-참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
 
 Control-plane node 초기화
 
@@ -300,9 +311,16 @@ Pod Network add-on 설치(Weave Net add-on 설치)
     $ kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
     $ kubectl get nodes
 
-## Node 추가
+## Worker node 추가
 
-Node 추가(root로 실행)
+방화벽 설정(Worker node)
+
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
+
+Node 추가(root로 실행할 것)
 
     $ su -
     # kubeadm join 172.16.9.10:6443 --token pejjft.2jakn85tcm2m3776 \
@@ -349,6 +367,45 @@ Master에서 확인
     $ kustomize version
 
 
+***
+
+# Docker 설치(CentOS 7)
+
+참고: https://docs.docker.com/engine/install/centos/
+
+설치 스크립트: docker-install.sh
+
+    $ cat > docker-install.sh        --> 아래 내용 복사
+
+--> 내용
+
+    #!/usr/bin/env bash
+    ## INFO: https://docs.docker.com/engine/install/centos/
+
+    set -euf -o pipefail
+
+    DOCKER_USER=name
+    
+    sudo yum update -y
+    sudo yum install -y yum-utils net-tools
+    sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    sudo yum install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+    sudo systemctl start docker
+    sudo systemctl enable docker
+    
+    # Use Docker without root
+    sudo usermod -aG docker $DOCKER_USER
+
+설치
+
+    chmod u+x docker-install.sh
+    ./docker-install.sh
+    sudo shutdown -r now                --> usermod 적용을 위해
+
+확인
+
+    docker version
+    docker compose version
 
 ***
 
