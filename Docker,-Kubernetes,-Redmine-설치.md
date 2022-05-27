@@ -88,17 +88,13 @@
     yum install -y kubelet-$K8S_VER kubeadm-$K8S_VER kubectl-$K8S_VER --disableexcludes=kubernetes
     systemctl enable --now kubelet
 
-설치
+설치 및 확인
 
     # chmod u+x Install_Kubernetes.sh
     # ./Install_Kubernetes.sh
-    # shutdown -r now                --> usermod 적용을 위해
-
-확인
-
     # docker version
     # docker compose version
-    # kubectl info
+    # kubectl version
 
 
 ***
