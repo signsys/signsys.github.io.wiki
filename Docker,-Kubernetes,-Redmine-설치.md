@@ -11,26 +11,13 @@
     #!/usr/bin/env bash
     ## INFO: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
-    K8S_VER = '1.21.12'  # Kubernetes version
+    K8S_VER='1.21.12'  # Kubernetes version
 
     # Befor you begin
     # Unique hostname, MAC address, and product_uuid for every node.
     # You can get the MAC address of the network interfaces using the command "ip link" or "ifconfig -a"
     # The product_uuid can be checked by using the command "sudo cat /sys/class/dmi/id/product_uuid"
-
     # Certain ports are open on your machines.
-    if [ $2 = 'Main' ]
-    then
-        firewall-cmd --permanent --zone=public --add-port=6443/tcp
-        firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
-        firewall-cmd --permanent --zone=public --add-port=10250/tcp
-        firewall-cmd --permanent --zone=public --add-port=10259/tcp
-        firewall-cmd --permanent --zone=public --add-port=10257/tcp
-        firewall-cmd --reload
-    else
-        firewall-cmd --permanent --zone=public --add-port=10250/tcp
-        firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
-    fi
 
     # You MUST disable swap in order for the kubelet to work properly.
     swapoff -a && sudo sed -i.bak -r 's/(.+ swap .+)/#\1/' /etc/fstab
