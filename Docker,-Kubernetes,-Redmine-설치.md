@@ -2,26 +2,16 @@
 
 참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
-설치 스크립트: config.sh (Docker와 Kubernetes 동시 설치)
+설치 스크립트: Install_Kubernetes.sh (Docker와 Kubernetes 동시 설치)
 
-    # cat > config.sh        --> 아래 내용 복사
+    # cat > Install_Kubernetes.sh        --> 아래 내용 복사
 
 --> 내용
 
     #!/usr/bin/env bash
-
-    # install packages
-    yum install -y epel-release
-    yum install -y vim-enhanced
-
-    # vim configuration
-    echo 'alias vi=vim' >> /etc/profile
-
-    # install git
-    yum install -y http://opensource.wandisco.com/centos/7/git/x86_64/wandisco-git-release-7-1.noarch.rpm
-    yum install -y git
-
     ## INFO: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
+
+    K8S_VER = '1.21.12'  # Kubernetes version
 
     # Befor you begin
     # Unique hostname, MAC address, and product_uuid for every node.
@@ -108,16 +98,13 @@
 
     # install kubernetes
     yum update -y
-    yum install -y kubelet-$2 kubeadm-$2 kubectl-$2 --disableexcludes=kubernetes
+    yum install -y kubelet-$K8S_VER kubeadm-$K8S_VER kubectl-$K8S_VER --disableexcludes=kubernetes
     systemctl enable --now kubelet
-    
-    # install bash-completion
-    yum install -y bash-completion
 
 설치
 
-    # chmod u+x config.sh
-    # ./config.sh
+    # chmod u+x Install_Kubernetes.sh
+    # ./Install_Kubernetes.sh
     # shutdown -r now                --> usermod 적용을 위해
 
 확인
