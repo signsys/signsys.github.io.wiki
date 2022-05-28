@@ -1,10 +1,13 @@
 # Kubenetes 설치(CentOS 7)
 
+## Docker와 Kubernetes 설치
+
 참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
 설치 스크립트: kubenetes-install.sh (Docker와 Kubernetes 동시 설치)
 
-    # cat > kubenetes-install.sh          --> 아래 내용 복사
+    $ su -                                --> root로 실행
+    # cat > install-kubenetes.sh          --> 아래 내용 복사
 
 --> 내용
 
@@ -90,11 +93,94 @@
 
 설치 및 확인
 
-    # chmod u+x kubenetes-install.sh
-    # ./kubenetes-install.sh
+    # chmod u+x install-kubernetes.sh
+    # ./install-kubernetes.sh
     # docker version
     # docker compose version
     # kubectl version
+
+## Control plane 초기화: kubeadm으로 cluster 생성
+
+참고: https://kubernetes.io/docs/reference/ports-and-protocols/
+
+참고: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/create-cluster-kubeadm/
+
+참고: https://projectcalico.docs.tigera.io/getting-started/kubernetes/quickstart
+
+방화벽 설정 스크립트(Control plane)
+
+    $ cat > open-port-cp.sh          --> 아래 내용 복사
+
+--> 내용
+
+    #!/usr/bin/env bash
+    ## INFO: https://kubernetes.io/docs/reference/ports-and-protocols/
+    
+    # Kubernetes Control Plane
+    sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
+    
+    # Calico
+    sudo firewall-cmd --permanent --zone=public --add-port=179/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=4789/udp
+
+    sudo firewall-cmd --reload
+
+포트 열기 스크립트 실행
+
+    $ chmod u+x open-port-cp.sh
+    $ ./open-port-cp.sh
+    $ sudo firewall-cmd --list-all
+
+Control-plane node 초기화
+
+    $ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=172.16.5.1
+
+root 아닌 user의 kubectl 사용을 위한 명령
+
+    $ mkdir -p $HOME/.kube
+    $ sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
+    $ sudo chown $(id -u):$(id -g) $HOME/.kube/config
+
+root의 kubectl 사용을 위한 명령
+
+    # export KUBECONFIG=/etc/kubernetes/admin.conf
+
+kubeadmin jon 명령 저장
+
+    $ cat > token.txt
+
+Pod Network add-on 설치(Calico add-on 설치)
+
+    $ kubectl create -f https://projectcalico.docs.tigera.io/manifests/tigera-operator.yaml
+
+Pod Network add-on 설치(Weave Net add-on 설치)
+
+    $ kubectl get nodes
+    $ kubectl apply -f "https://cloud.weave.works/k8s/net?k8s-version=$(kubectl version | base64 | tr -d '\n')"
+    $ kubectl get nodes
+
+## Worker node 추가
+
+방화벽 설정(Worker node)
+
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
+
+Node 추가(root로 실행할 것)
+
+    $ su -
+    # kubeadm join 172.16.9.10:6443 --token pejjft.2jakn85tcm2m3776 \
+	--discovery-token-ca-cert-hash sha256:04ee29295e1582a90013e73129766623c506c93319ef5291acc979db6b58eabb
+
+Master에서 확인
+
+    $ kubectl get nodes -o wide
 
 
 ***
