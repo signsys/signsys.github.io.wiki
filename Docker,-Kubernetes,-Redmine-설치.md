@@ -109,6 +109,7 @@
 
 방화벽 설정 스크립트(Control plane)
 
+    $ sudo usermod -aG docker name
     $ cat > open-port-cp.sh          --> 아래 내용 복사
 
 --> 내용
