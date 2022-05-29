@@ -4,7 +4,7 @@
 
 참고: https://kubernetes.io/ko/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
 
-설치 스크립트: kubenetes-install.sh (Docker와 Kubernetes 동시 설치)
+설치 스크립트: kubernetes-install.sh (Docker와 Kubernetes 동시 설치)
 
     $ su -                                --> root로 실행
     # cat > install-kubenetes.sh          --> 아래 내용 복사
