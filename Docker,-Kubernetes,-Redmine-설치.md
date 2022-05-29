@@ -98,6 +98,7 @@
     # docker version
     # docker compose version
     # kubectl version
+    # exit
 
 ## Control plane 초기화: kubeadm으로 cluster 생성
 
@@ -110,33 +111,20 @@
 방화벽 설정 스크립트(Control plane)
 
     $ sudo usermod -aG docker name
-    $ cat > open-port-cp.sh          --> 아래 내용 복사
 
---> 내용
+방화벽 설정 스크립트(Control plane)
 
-    #!/usr/bin/env bash
-    ## INFO: https://kubernetes.io/docs/reference/ports-and-protocols/
-    
-    # Kubernetes Control Plane
-    sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
-    
-    # Calico
-    sudo firewall-cmd --permanent --zone=public --add-port=179/tcp
-    sudo firewall-cmd --permanent --zone=public --add-port=4789/udp
-
-    sudo firewall-cmd --reload
-
-포트 열기 스크립트 실행
-
-    $ chmod u+x open-port-cp.sh
-    $ ./open-port-cp.sh
+    $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp           --> control plane
+    $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=179/tcp            --> calico
+    $ sudo firewall-cmd --permanent --zone=public --add-port=4789/udp
+    $ sudo firewall-cmd --reload
     $ sudo firewall-cmd --list-all
 
-Control-plane node 초기화
+Control-plane node 초기화(hostname 소문자, 숫자, -.)
 
     $ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=172.16.5.1
 
