@@ -114,15 +114,15 @@
 
 방화벽 설정 스크립트(Control plane)
 
-    $ sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp           --> control plane
-    $ sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=179/tcp            --> calico
-    $ sudo firewall-cmd --permanent --zone=public --add-port=4789/udp
-    $ sudo firewall-cmd --reload
-    $ sudo firewall-cmd --list-all
+    sudo firewall-cmd --permanent --zone=public --add-port=6443/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=2379-2380/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10259/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=10257/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=179/tcp
+    sudo firewall-cmd --permanent --zone=public --add-port=4789/udp
+    sudo firewall-cmd --reload
+    sudo firewall-cmd --list-all
 
 Control-plane node 초기화(hostname 소문자, 숫자, -.)
 
@@ -156,10 +156,12 @@ Pod Network add-on 설치(Weave Net add-on 설치)
 
 방화벽 설정(Worker node)
 
-    $ sudo firewall-cmd --permanent --zone=public --add-port=10250/tcp
-    $ sudo firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
-    $ sudo firewall-cmd --reload
-    $ sudo firewall-cmd --list-all
+    firewall-cmd --permanent --zone=public --add-port=10250/tcp
+    firewall-cmd --permanent --zone=public --add-port=30000-32767/tcp
+    firewall-cmd --permanent --zone=public --add-port=179/tcp
+    firewall-cmd --permanent --zone=public --add-port=4789/udp
+    firewall-cmd --reload
+    firewall-cmd --list-all
 
 Node 추가(root로 실행할 것)
 
