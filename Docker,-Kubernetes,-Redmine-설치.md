@@ -1,3 +1,4 @@
+
 # Kubenetes 설치(CentOS 7)
 
 ## Docker와 Kubernetes 설치
@@ -10,6 +11,30 @@
     # cat > install-kubernetes.sh          --> 아래 내용 복사
 
 --> 내용
+
+    # local small dns
+    echo "172.16.5.10 k8s-010-cp.innodis.co.kr" >> /etc/hosts
+    for (( i=1; i<=2; i++))
+    do
+        echo "172.16.5.10$i k8s-10$i-wn$i.innodis.co.kr" >> /etc/hosts
+    done
+
+    # config DNS
+    cat <<EOF | tee /etc/resolv.conf
+    nameserver 8.8.8.8    # google DNS
+    nameserver 1.1.1.1    # cloudflare DNS
+    EOF
+
+    # install packages
+    yum install -y epel-release
+    yum install -y vim-enhanced
+
+    # vim configuration
+    echo 'alias vi=vim' >> /etc/profile
+
+    # install git
+    yum install -y http://opensource.wandisco.com/centos/7/git/x86_64/wandisco-git-release-7-1.noarch.rpm
+    yum install -y git
 
     #!/usr/bin/env bash
     ## INFO: https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/install-kubeadm/
