@@ -160,7 +160,7 @@ root의 kubectl 사용을 위한 명령
 
 kubeadmin jon 명령 저장
 
-    $ cat > token.txt
+    $ cat > join.txt
 
 Pod Network add-on 설치(Calico add-on 설치)
 
