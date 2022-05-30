@@ -128,6 +128,8 @@
 
 참고: https://projectcalico.docs.tigera.io/getting-started/kubernetes/quickstart
 
+참고: https://seungjuitmemo.tistory.com/144
+
 방화벽 설정 스크립트(Control plane)
 
     $ sudo usermod -aG docker name
@@ -146,7 +148,7 @@
 
 Control-plane node 초기화(hostname 소문자, 숫자, -.)
 
-    $ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=172.16.5.10
+    $ sudo kubeadm init --apiserver-advertise-address=172.16.5.10 --pod-network-cidr=10.244.0.0/16
 
 root 아닌 user의 kubectl 사용을 위한 명령
 
