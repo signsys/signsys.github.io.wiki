@@ -22,6 +22,7 @@
     # install packages
     yum install -y epel-release
     yum install -y vim-enhanced
+    yum install -y wget
 
     # vim configuration
     echo 'alias vi=vim' >> /etc/profile
@@ -163,7 +164,9 @@ kubeadmin jon 명령 저장
 
 Pod Network add-on 설치(Calico add-on 설치)
 
-    $ kubectl create -f https://projectcalico.docs.tigera.io/manifests/tigera-operator.yaml
+    $ wget https://docs.projectcalico.org/v3.8/manifests/calico.yaml
+    $ sed -i -e 's?192.168.0.0/16?10.244.0.0/16?g' calico.yaml         --> 기본 IP대역 192.168.0./16 아닌 경우
+    $ kubectl apply -f calico.yaml
 
 Pod Network add-on 설치(Weave Net add-on 설치)
 
