@@ -19,12 +19,6 @@
         echo "172.16.5.10$i k8s-10$i-wn$i" >> /etc/hosts
     done
 
-    # config DNS
-    cat <<EOF | tee /etc/resolv.conf
-    nameserver 8.8.8.8    # google DNS
-    nameserver 1.1.1.1    # cloudflare DNS
-    EOF
-
     # install packages
     yum install -y epel-release
     yum install -y vim-enhanced
