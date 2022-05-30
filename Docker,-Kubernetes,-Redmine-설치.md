@@ -145,7 +145,7 @@
 
 Control-plane node 초기화(hostname 소문자, 숫자, -.)
 
-    $ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=172.16.5.1
+    $ sudo kubeadm init --pod-network-cidr=192.168.0.0/16 --apiserver-advertise-address=172.16.5.10
 
 root 아닌 user의 kubectl 사용을 위한 명령
 
