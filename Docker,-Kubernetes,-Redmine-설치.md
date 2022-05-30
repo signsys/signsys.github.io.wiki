@@ -14,7 +14,7 @@
 
     # local small dns
     echo "172.16.5.10 k8s-010-cp" >> /etc/hosts
-    for (( i=1; i<=2; i++))
+    for (( i=1; i<=3; i++))
     do
         echo "172.16.5.10$i k8s-10$i-wn$i" >> /etc/hosts
     done
