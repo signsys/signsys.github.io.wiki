@@ -448,8 +448,6 @@ $ vi ~/tomcat_site_bo/conf/server.xml
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
                prefix="localhost_access_log" suffix=".txt"
                pattern="%h %l %u %t &quot;%r&quot; %s %b" />
-               
-        <Context docBase="cms" path="/cms" reloadable="true" />
 
       </Host>
     </Engine>
