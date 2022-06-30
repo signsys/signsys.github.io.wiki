@@ -168,10 +168,10 @@ Tomcat 다운로드
 
 Tomcat 압축해제/이동/링크
 
-    $ tar zxvf apache-tomcat-9.0.54.tar.gz
-    $ mv apache-tomcat-9.0.54 tomcat_site_fo
-    $ tar zxvf apache-tomcat-9.0.54.tar.gz
-    $ mv apache-tomcat-9.0.54 tomcat_site_bo
+    $ tar zxvf apache-tomcat-9.0.62.tar.gz
+    $ mv apache-tomcat-9.0.62 tomcat_site_fo
+    $ tar zxvf apache-tomcat-9.0.62.tar.gz
+    $ mv apache-tomcat-9.0.62 tomcat_site_bo
 
 server.xml 수정 - fo
 
@@ -327,10 +327,10 @@ $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.62/bin/apache-tomcat
 ~~~
 Tomcat 압축해제/이동/링크
 ~~~
-$ tar zxvf apache-tomcat-9.0.54.tar.gz
+$ tar zxvf apache-tomcat-9.0.62.tar.gz
 $ sudo mkdir /usr/local/tomcat
-$ sudo mv ./apache-tomcat-9.0.54 /usr/local/tomcat/
-$ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.54 /usr/local/tomcat/latest
+$ sudo mv ./apache-tomcat-9.0.62 /usr/local/tomcat/
+$ sudo ln -s /usr/local/tomcat/apache-tomcat-9.0.62 /usr/local/tomcat/latest
 ~~~
 CATALINA_BASE 복사
 ~~~
