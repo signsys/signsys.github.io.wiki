@@ -4,6 +4,22 @@
 
 참고: https://linuxize.com/post/install-mariadb-on-centos-7/#install-mariadb-103-on-centos-7
 
+MariaDB repository 작성
+
+    $ su -
+    # cat > /etc/yum.repos.d/MariaDB.repo
+
+--> 내용
+
+    # MariaDB 10.5 CentOS repository list - created 2022-06-30 00:42 UTC
+    # https://mariadb.org/download/
+    [mariadb]
+    name = MariaDB
+    baseurl = https://mirror.yongbok.net/mariadb/yum/10.5/centos7-amd64
+    gpgkey=https://mirror.yongbok.net/mariadb/yum/RPM-GPG-KEY-MariaDB
+    gpgcheck=1
+
+
 
 ***
 
