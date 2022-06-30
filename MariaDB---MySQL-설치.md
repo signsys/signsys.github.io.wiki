@@ -1,5 +1,9 @@
 # MariaDB 설치
+
+다운로드: https://mariadb.org/download/?t=repo-config
+
 참고: https://linuxize.com/post/install-mariadb-on-centos-7/#install-mariadb-103-on-centos-7
+
 
 ***
 
