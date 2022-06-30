@@ -11,7 +11,7 @@
 
     # cd /usr/local/src/
     # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
-    # wget https://downloads.apache.org/httpd/httpd-2.4.53.tar.gz
+    # wget https://downloads.apache.org/httpd/httpd-2.4.54.tar.gz
     # wget https://downloads.apache.org/apr/apr-1.7.0.tar.gz
     # wget https://downloads.apache.org/apr/apr-util-1.6.1.tar.gz
 
@@ -27,12 +27,12 @@ pcre 설치
 httpd 설치
 
     # cd /usr/local/src/
-    # tar zxvf httpd-2.4.53.tar.gz
+    # tar zxvf httpd-2.4.54.tar.gz
     # tar zxvf apr-1.7.0.tar.gz
     # tar zxvf apr-util-1.6.1.tar.gz
-    # mv apr-1.7.0 ./httpd-2.4.53/srclib/apr
-    # mv apr-util-1.6.1 ./httpd-2.4.53/srclib/apr-util
-    # cd /usr/local/src/httpd-2.4.53/
+    # mv apr-1.7.0 ./httpd-2.4.54/srclib/apr
+    # mv apr-util-1.6.1 ./httpd-2.4.54/srclib/apr-util
+    # cd /usr/local/src/httpd-2.4.54/
     # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
     # make
     # make install
