@@ -108,39 +108,43 @@ httpd 재기동
 
 ***
 # NGINX 1.20 설치 on CentOS 7
+
 참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
+
+참고: https://nginx.org/en/linux_packages.html#RHEL-CentOS
+
 nginx.repo 파일 생성
-~~~
-$ sudo touch /etc/yum.repos.d/nginx.repo
-$ sudo vi /etc/yum.repos.d/nginx.repo
-~~~
+
+    $ sudo touch /etc/yum.repos.d/nginx.repo
+    $ sudo vi /etc/yum.repos.d/nginx.repo
+
 --> 내용추가
-~~~
-[nginx]
-name=nginx repo
-baseurl=https://nginx.org/packages/rhel/7/$basearch/
-gpgcheck=0
-enabled=1
-~~~
+
+    [nginx]
+    name=nginx repo
+    baseurl=https://nginx.org/packages/rhel/7/$basearch/
+    gpgcheck=0
+    enabled=1
+
 설치
-~~~
-$ sudo yum install -y nginx.x86_64
-$ sudo systemctl start nginx
-$ sudo systemctl enable nginx
-$ curl http://localhost
-~~~
+
+    $ sudo yum install -y nginx.x86_64
+    $ sudo systemctl start nginx
+    $ sudo systemctl enable nginx
+    $ curl http://localhost
+
 에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
-~~~
-$ sudo chown -R nginx:nginx /var/cache/nginx
-~~~
+
+    $ sudo chown -R nginx:nginx /var/cache/nginx
+
 에러: nginx에서 특정포트 (예를 들어 8989) 포트를 신규로 추가할때 13: Permission denied
-~~~
-$ sudo semanage port -a -t http_port_t -p tcp 8989
-~~~
+
+    $ sudo semanage port -a -t http_port_t -p tcp 8989
+
 에러: 502 Bad Gateway
-~~~
-$ sudo setsebool -P httpd_can_network_connect true
-~~~
+
+    $ sudo setsebool -P httpd_can_network_connect true
+
 
 ***
 # Tomcat 9.0 설치 on CentOS 7
