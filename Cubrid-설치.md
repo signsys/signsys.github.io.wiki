@@ -1,8 +1,8 @@
 # Cubrid 10.2.8 rpm 설치 on CentOS 7
 
-참조: https://www.cubrid.org/manual/en/10.0/install.html#installing-and-running-cubrid-on-linux  
+참조: https://www.cubrid.org/manual/ko/10.2/install_upgrade.html  
 
-RPM 파일: https://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.8.8904-7c40d08-Linux.x86_64.rpm  
+RPM 파일: https://ftp.cubrid.org/CUBRID_Engine/10.2.8/CUBRID-10.2.8.8904-7c40d08-Linux.x86_64.rpm  
 
 설치경로: /opt/cubrid  
 
@@ -24,8 +24,10 @@ RPM 파일: https://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.8.8904-7c40d08
 
 RPM 다운로드 및 설치 -> Cubrid 10.2.8(64bit)   
 
+    $ mkdir ~/Downloads
+    $ cd ~/Downloads
     $ sudo yum install wget -y
-    $ wget https://ftp.cubrid.org/CUBRID_Engine/10.2/CUBRID-10.2.8.8904-7c40d08-Linux.x86_64.rpm
+    $ wget --no-check-certificate https://ftp.cubrid.org/CUBRID_Engine/10.2.8/CUBRID-10.2.8.8904-7c40d08-Linux.x86_64.rpm
     $ sudo yum localinstall -y CUBRID-10.2.8.8904-7c40d08-Linux.x86_64.rpm
 
 cubrid 계정 비번 변경
