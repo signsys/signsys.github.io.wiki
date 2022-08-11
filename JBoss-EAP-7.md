@@ -31,6 +31,6 @@ jboss로 로그인
 standalone 복사
 
     $ mkdir domains
-    $ sudo cp -r ~/jboss-eap-7.3/standalone ~/domains/www
-    $ sudo chown -R jboss: ~/domains/www
+    $ cp -r ~/jboss-eap-7.3/standalone ~/domains/www
+    $ chown -R jboss: ~/domains/www   --> 필요한가?
     $ mkdir ~/domains/www/bin
