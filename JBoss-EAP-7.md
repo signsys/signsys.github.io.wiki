@@ -495,10 +495,27 @@ standalone 복사
     $ mkdir -p ~/LOG/cms/gclog
     $ mkdir -p ~/LOG/cms/nohup
 
-보안: JSP 파일 자동 로딩 금지 및 powered-by 출력 금지
-    
-    <servlet-container name="default">
-        <jsp-config x-powered-by="false" development="false" check-interval="60"/>
-        <websockets/>
-    </servlet-container>
+어플리게니션 생성 - www
+
+    $ mkdir -p ~/domains/www/deployments/www.war/WEB-INF
+    $ cd ~/domains/www/deployments/www.war
+    $ cat << EOF | tee index.jsp
+    JBoss - www
+    EOF
+    $ cd WEB-INF/
+    $ cat << EOF | tee web.xml
+    <web-app/>
+    EOF
+
+어플리게니션 생성 - cms
+
+    $ mkdir -p ~/domains/cms/deployments/cms.war/WEB-INF
+    $ cd ~/domains/cms/deployments/cms.war
+    $ cat << EOF | tee index.jsp
+    JBoss - cms
+    EOF
+    $ cd WEB-INF/
+    $ cat << EOF | tee web.xml
+    <web-app/>
+    EOF
 
