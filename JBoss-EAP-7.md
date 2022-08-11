@@ -6,16 +6,14 @@
 
 유저 jboss 추가 / sudo group에 추가
 
-    $ su -
     # grep /bin/bash /etc/passwd | cut -f1 -d:
     # adduser jboss
     # passwd jboss
     # usermod -aG wheel jboss
-    # exit
 
 jboss로 로그인
 
-    $ su - jboss
+    # su - jboss
     $ cd ~
 
 다운로드
