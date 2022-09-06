@@ -4,6 +4,8 @@
 
 참고: https://linuxize.com/post/install-mariadb-on-centos-7/#install-mariadb-103-on-centos-7
 
+참고: https://foxydog.tistory.com/93
+
 MariaDB repository 작성
 
     $ sudo vi /etc/yum.repos.d/MariaDB.repo
