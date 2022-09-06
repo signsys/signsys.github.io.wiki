@@ -58,11 +58,15 @@ MariaDB repository 작성
     
     MariaDB> show variables like 'c%';
     MariaDB> show variables like 'lower_case_table_names';
+
+사용자 추가 / 권한부여 / DB 생성
+
     MariaDB> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
     MariaDB> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
     MariaDB> create database mydb;
-    MariaDB> select user, host from user;    --> 사용자 확인
-    MariaDB> show databases;                 --> Database 확인
+    MariaDB> show databases;
+    MariaDB> select host, user, password from mysql.user;
+
 
 
 ***
