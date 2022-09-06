@@ -6,7 +6,7 @@
 
 MariaDB repository 작성
 
-    $ sudo cat > /etc/yum.repos.d/MariaDB.repo
+    $ sudo vi /etc/yum.repos.d/MariaDB.repo
 
 --> 내용
 
