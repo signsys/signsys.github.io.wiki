@@ -173,9 +173,9 @@ Tomcat 다운로드
 Tomcat 압축해제/이동/링크
 
     $ tar zxvf apache-tomcat-9.0.65.tar.gz
-    $ mv apache-tomcat-9.0.62 tomcat_site_fo
+    $ mv apache-tomcat-9.0.65 tomcat_site_fo
     $ tar zxvf apache-tomcat-9.0.65.tar.gz
-    $ mv apache-tomcat-9.0.62 tomcat_site_bo
+    $ mv apache-tomcat-9.0.65 tomcat_site_bo
 
 server.xml 수정 - fo
 
