@@ -168,13 +168,13 @@ Tomcat 다운로드
 
     $ sudo yum install -y net-tools
     $ sudo yum install -y wget
-    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.62/bin/apache-tomcat-9.0.62.tar.gz
+    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.65/bin/apache-tomcat-9.0.65.tar.gz
 
 Tomcat 압축해제/이동/링크
 
-    $ tar zxvf apache-tomcat-9.0.62.tar.gz
+    $ tar zxvf apache-tomcat-9.0.65.tar.gz
     $ mv apache-tomcat-9.0.62 tomcat_site_fo
-    $ tar zxvf apache-tomcat-9.0.62.tar.gz
+    $ tar zxvf apache-tomcat-9.0.65.tar.gz
     $ mv apache-tomcat-9.0.62 tomcat_site_bo
 
 server.xml 수정 - fo
