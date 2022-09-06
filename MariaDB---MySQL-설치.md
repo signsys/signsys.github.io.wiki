@@ -65,7 +65,7 @@ MariaDB repository 작성
     MariaDB> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
     MariaDB> create database mydb;
     MariaDB> show databases;
-    MariaDB> select host, user, password from mysql.user;
+    MariaDB> select user, password, host from mysql.user;
 
 
 
