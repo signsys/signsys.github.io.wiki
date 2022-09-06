@@ -20,7 +20,7 @@ MariaDB repository 작성
 
 설치
 
-    $ sudo yum install -y 
+    $ sudo yum install -y MariaDB-server MariaDB-client 
 
 설정
 
@@ -48,8 +48,7 @@ MariaDB repository 작성
 
 초기 패스워드 설정
 
-    $ mysql
-    > 
+    $ mariadb-secure-installation
 
 
 ***
