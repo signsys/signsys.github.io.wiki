@@ -11,12 +11,12 @@ MariaDB repository 작성
 
 --> 내용
 
-    # MariaDB 10.5 CentOS repository list - created 2022-06-30 00:42 UTC
+    # MariaDB 10.6 CentOS repository list - created 2022-09-06 07:02 UTC
     # https://mariadb.org/download/
     [mariadb]
     name = MariaDB
-    baseurl = https://mirror.yongbok.net/mariadb/yum/10.5/centos7-amd64
-    gpgkey=https://mirror.yongbok.net/mariadb/yum/RPM-GPG-KEY-MariaDB
+    baseurl = https://tw1.mirror.blendbyte.net/mariadb/yum/10.6/centos7-amd64
+    gpgkey=https://tw1.mirror.blendbyte.net/mariadb/yum/RPM-GPG-KEY-MariaDB
     gpgcheck=1
 
 
