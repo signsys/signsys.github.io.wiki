@@ -52,6 +52,18 @@ MariaDB repository 작성
 
     $ sudo mariadb-secure-installation
 
+설정 확인 / 사용자 추가 / 권한부여 / DB 생성
+
+    $ mysql -u root -p
+    
+    mysql> show variables like 'c%';
+    mysql> show variables like 'lower_case_table_names';
+    mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    mysql> create database mydb;
+    mysql> select user, host from user;    --> 사용자 확인
+    mysql> show databases;                 --> Database 확인
+
 
 ***
 
