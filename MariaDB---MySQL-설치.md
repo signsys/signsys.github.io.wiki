@@ -48,7 +48,7 @@ MariaDB repository 작성
 
 초기 패스워드 설정
 
-    $ mariadb-secure-installation
+    $ sudo mariadb-secure-installation
 
 
 ***
