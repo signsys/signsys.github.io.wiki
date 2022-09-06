@@ -6,8 +6,7 @@
 
 MariaDB repository 작성
 
-    $ su -
-    # cat > /etc/yum.repos.d/MariaDB.repo
+    $ sudo cat > /etc/yum.repos.d/MariaDB.repo
 
 --> 내용
 
@@ -19,6 +18,38 @@ MariaDB repository 작성
     gpgkey=https://tw1.mirror.blendbyte.net/mariadb/yum/RPM-GPG-KEY-MariaDB
     gpgcheck=1
 
+설치
+
+    $ sudo yum install -y 
+
+설정
+
+    $ sudo vi /etc/my.cnf
+
+-> 내용 추가
+
+    [client]
+    default-character-set = utf8mb4
+    
+    [mysql]
+    default-character-set = utf8mb4
+    
+    [mysqld]
+    character-set-client-handshake = FALSE
+    character-set-server = utf8mb4
+    collation-server = utf8mb4_unicode_ci
+    lower_case_table_names = 1              --> 대소문자 구분하지 않음
+
+실행
+
+    $ sudo systemctl enable mysqld
+    $ sudo systemctl start mysqld
+    $ sudo systemctl status mysqld
+
+초기 패스워드 설정
+
+    $ mysql
+    > 
 
 
 ***
