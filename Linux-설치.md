@@ -230,4 +230,10 @@ user 추가
 $ sudo adduser --ingroup sudo sigadmin
 ~~~
 
+# 리눅스 메모리 관리
 
+참고: https://appbutton.net/ko/linux%EC%97%90%EC%84%9C-%EC%BA%90%EC%8B%9C-%EC%A7%80%EC%9A%B0%EA%B8%B0
+
+참고: https://krujy.tistory.com/25
+
+참고: https://blog.daum.net/techtip/12415077
