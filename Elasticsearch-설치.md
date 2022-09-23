@@ -82,7 +82,12 @@ $ pkill -F pid  --> 프로세스 종료
 ~~~
 $ curl -XGET 'localhost:9200'
 ~~~
-..
+jvm.options 수정
+
+    $ sudo vi /etc/elasticsearch/jvm.options
+
+See https://www.elastic.co/guide/en/elasticsearch/reference/current/heap-size.html
+
 
 ***
 
