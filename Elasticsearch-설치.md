@@ -147,6 +147,13 @@ $ sudo systemctl status elasticsearch.service
 $ curl -XGET 'localhost:9200'
 ~~~
 
+jvm.options 수정
+
+참고: https://www.elastic.co/guide/en/elasticsearch/reference/current/heap-size.html
+
+    $ sudo vi /etc/elasticsearch/jvm.options
+
+
 # Elasticsearch 5.6 rpm 설치 on CentOS 7
 Java 8 설치  
 https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98-on-CentOS-7  
@@ -190,9 +197,9 @@ $ sudo systemctl enable elasticsearch.service
 
 jvm.options 수정
 
-    $ sudo vi /etc/elasticsearch/jvm.options
+참고: https://www.elastic.co/guide/en/elasticsearch/reference/current/heap-size.html
 
-See https://www.elastic.co/guide/en/elasticsearch/reference/current/heap-size.html
+    $ sudo vi /etc/elasticsearch/jvm.options
 
 
 ***
