@@ -44,9 +44,9 @@ MariaDB repository 작성
 
 실행
 
-    $ sudo systemctl enable mysqld
-    $ sudo systemctl start mysqld
-    $ sudo systemctl status mysqld
+    $ sudo systemctl enable mariadb
+    $ sudo systemctl start mariadb
+    $ sudo systemctl status mariadb
 
 초기 패스워드 설정
 
