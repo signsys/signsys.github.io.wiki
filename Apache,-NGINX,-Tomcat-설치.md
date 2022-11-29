@@ -107,28 +107,39 @@ httpd 재기동
 ~~~
 
 ***
-# NGINX 1.20 설치 on CentOS 7
-
-참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
+# NGINX 1.22 설치 on CentOS 7 (최신버전)
 
 참고: https://nginx.org/en/linux_packages.html#RHEL-CentOS
 
+참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
+
 nginx.repo 파일 생성
 
+    $ sudo yum install -y yum-utils
     $ sudo touch /etc/yum.repos.d/nginx.repo
     $ sudo vi /etc/yum.repos.d/nginx.repo
 
 --> 내용추가
 
-    [nginx]
-    name=nginx repo
-    baseurl=https://nginx.org/packages/rhel/7/$basearch/
-    gpgcheck=0
+    [nginx-stable]
+    name=nginx stable repo
+    baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
+    gpgcheck=1
     enabled=1
+    gpgkey=https://nginx.org/keys/nginx_signing.key
+    module_hotfixes=true
+
+    [nginx-mainline]
+    name=nginx mainline repo
+    baseurl=http://nginx.org/packages/mainline/centos/$releasever/$basearch/
+    gpgcheck=1
+    enabled=0
+    gpgkey=https://nginx.org/keys/nginx_signing.key
+    module_hotfixes=true
 
 설치
 
-    $ sudo yum install -y nginx.x86_64
+    $ sudo yum install -y nginx
     $ sudo systemctl start nginx
     $ sudo systemctl enable nginx
     $ curl http://localhost
