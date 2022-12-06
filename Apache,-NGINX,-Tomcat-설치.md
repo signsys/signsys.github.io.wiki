@@ -706,3 +706,7 @@ mod_jk 로딩
 ~~~
 LoadModule jk_module modules/mod_jk.so
 ~~~
+
+# JBossEAP 설정
+
+env.sh의 JAVA_HOME 확인
