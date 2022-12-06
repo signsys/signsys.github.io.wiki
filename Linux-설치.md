@@ -47,7 +47,7 @@ hostname 설정
 NAS 마운트
 
     $ id -> uid 및 gid 확인
-    $ yum install -y cifs-utils
+    $ sudo yum install -y cifs-utils
     $ sudo mkdir /mnt/nas0001
     $ sudo mount -t cifs //172.16.0.212/nas0001 /mnt/nas0001 -o user=nasid,pass=naspwd,rw,uid=name,gid=name,file_mode=0777,dir_mode=0777
 
