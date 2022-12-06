@@ -49,7 +49,7 @@ NAS 마운트
     $ id -> uid 및 gid 확인
     $ sudo yum install -y cifs-utils
     $ sudo mkdir /mnt/nas0001
-    $ sudo mount -t cifs //172.16.0.212/nas0001 /mnt/nas0001 -o user=nasid,pass=naspwd,rw,uid=name,gid=name,file_mode=0777,dir_mode=0777
+    $ sudo mount -t cifs //172.16.0.212/nas0001 /mnt/nas0001 -o user=nasid,pass=naspwd,rw,file_mode=0777,dir_mode=0777
 
 NAS 자동 마운트
 
@@ -57,7 +57,7 @@ NAS 자동 마운트
 
 --> 내용추가
 
-    //172.16.0.212/nas0001 /mnt/nas0001 cifs defaults,user=backup_dev,pass=dlsheltm,rw,uid=name,gid=name,file_mode=0777,dir_mode=0777 0 0
+    //172.16.0.212/nas0001 /mnt/nas0001 cifs defaults,user=nasid,pass=naspwd,rw,file_mode=0777,dir_mode=0777 0 0
 
 NAS 마운트(KT cloud NAS)
 
