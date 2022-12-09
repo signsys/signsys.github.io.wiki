@@ -484,8 +484,8 @@ Master에서 확인
 https://hub.docker.com/_/redmine  
 Docker 이미지(Redmine, MySQL) 다운로드
 
-    $ sudo docker pull redmine
-    $ sudo docker pull mysql
+    $ sudo docker pull redmine:5.0
+    $ sudo docker pull mysql:5.7
 
 Docker 및 Redmine 디렉토리 생성
 
