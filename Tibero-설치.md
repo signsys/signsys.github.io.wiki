@@ -4,6 +4,10 @@
 
 다운로드: https://technet.tmaxsoft.com/ko/front/download/findDownloadList.do?cmProductCode=0301
 
+참조: https://technet.tmaxsoft.com/upload/download/online/tibero/pver-20150504-000001/tibero_install/chapter_preinstall.html
+
+참조: https://technet.tmaxsoft.com/upload/download/online/tibero/pver-20150504-000001/tibero_install/chapter_database_install.html#sect_install_manual_unix
+
 참조: https://goldsony.tistory.com/4
 
 참조: https://blog.opendocs.co.kr/?cat=2&paged=2
