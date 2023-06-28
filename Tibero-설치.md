@@ -14,4 +14,12 @@
 
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)
 
+user 추가 / sudo group에 추가
+
+    # adduser tibero
+    # passwd tibero
+    # usermod -aG wheel tibero
+
+
+
 
