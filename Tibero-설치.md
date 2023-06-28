@@ -19,7 +19,10 @@ user 추가 / sudo group에 추가
     # adduser tibero
     # passwd tibero
     # usermod -aG wheel tibero
+    # su - tibero
 
+파일 다운로드
 
+경로: /home/tibero/
 
 
