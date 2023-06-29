@@ -62,8 +62,19 @@ user 추가 / sudo group에 추가
     # usermod -aG wheel tibero
     # su - tibero
 
-파일 다운로드 -> 경로: /home/tibero/
+환경설정 파일(~/.bashrc) 수정
 
-    $ sudo yum install -y wget
-    $ wget 
+    $ vi ~/.bashrc
+
+--> 내용 추가
+
+    export TB_HOME=/home/tibero/Tibero/tibero6
+    export TB_SID=tibero
+    export LD_LIBRARY_PATH=$TB_HOME/lib:$TB_HOME/client/lib
+    export PATH=$PATH:$TB_HOME/bin:$TB_HOME/client/bin
+
+바이너리 실행 파일(tar.gz) 전송 경로: /home/tibero/Tibero/
+
+    $ mkdir /home/tibero/Tibero
+    $ cd ~/Tibero
 
