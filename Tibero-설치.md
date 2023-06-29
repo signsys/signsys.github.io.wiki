@@ -47,6 +47,14 @@ Shell Limits 파라미터 수정
     tibero           soft    nofile          1024
     tibero           hard    nofile          65536
 
+RHEL 7.2 이상 커널파라미터 설정
+
+    # vi /etc/systemd/logind.conf
+
+--> 아래값 주석해제하고 설정
+
+    RemoveIPC=no
+
 user 추가 / sudo group에 추가
 
     # adduser tibero
