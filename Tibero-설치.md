@@ -14,6 +14,28 @@
 
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)
 
+패키지 설치
+
+    # yum install -y gcc gcc-c++ libgcc libstdc++ libstdc++-devel compat-libstdc++ libaio libaio-devel
+
+파라미터 확인
+
+    # cat /proc/sys/kernel/shmmax
+    # getconf PAGESIZE
+
+커널 파라미터 설정 -> 메모리 4GB인 경우
+
+    # vi /etc/sysctl.conf
+
+--> 내용 추가
+
+    kernel.sem = 10000 32000 10000 10000
+    kernel.shmall = 524288
+    kernel.shmmax = 2147483648
+    kernel.shmmni = 4096
+    fs.file-max = 6815744
+    net.ipv4.ip_local_port_range = 1024 65500
+
 user 추가 / sudo group에 추가
 
     # adduser tibero
@@ -21,8 +43,8 @@ user 추가 / sudo group에 추가
     # usermod -aG wheel tibero
     # su - tibero
 
-파일 다운로드
+파일 다운로드 -> 경로: /home/tibero/
 
-경로: /home/tibero/
-
+    $ sudo yum install -y wget
+    $ wget 
 
