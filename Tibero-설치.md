@@ -101,7 +101,7 @@ Tibero 접속
 
 데이터베이스 생성 명령어
 
-    create database "tibero" 
+    SQL> create database "tibero" 
       user sys identified by tibero 
       maxinstances 8 
       maxdatafiles 100 
@@ -122,3 +122,4 @@ Tibero 접속
           datafile 'undo001.dtf' size 100M autoextend on next 100M maxsize unlimited 
           extent management local autoallocate;
     
+    SQL> quit
