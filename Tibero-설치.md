@@ -20,10 +20,10 @@
 
 파라미터 확인
 
-    # cat /proc/sys/kernel/shmmax
+    # cat /proc/meminfo
     # getconf PAGESIZE
 
-커널 파라미터 설정 -> 메모리 4GB인 경우
+커널 파라미터 수정 -> 메모리 4GB인 경우
 
     # vi /etc/sysctl.conf
 
@@ -35,6 +35,17 @@
     kernel.shmmni = 4096
     fs.file-max = 6815744
     net.ipv4.ip_local_port_range = 1024 65500
+
+Shell Limits 파라미터 수정
+
+    # vi /etc/security/limits.conf
+
+--> 내용 추가
+
+    tibero           soft    nproc           2047
+    tibero           hard    nproc           16384
+    tibero           soft    nofile          1024
+    tibero           hard    nofile          65536
 
 user 추가 / sudo group에 추가
 
