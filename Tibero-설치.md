@@ -73,8 +73,24 @@ user 추가 / sudo group에 추가
     export LD_LIBRARY_PATH=$TB_HOME/lib:$TB_HOME/client/lib
     export PATH=$PATH:$TB_HOME/bin:$TB_HOME/client/bin
 
-바이너리 실행 파일(tar.gz) 전송 경로: /home/tibero/Tibero/
+환경변수 적용
+
+    $ source ~/.bashrc
+
+바이너리 실행 파일(tar.gz) 전송 및 압축 풀기
 
     $ mkdir /home/tibero/Tibero
     $ cd ~/Tibero
+    $ tar zxvf tibero6-bin-FS07_CS_2005-linux64-186930-opt-tested.tar.gz
+    $ rm tibero6-bin-FS07_CS_2005-linux64-186930-opt-tested.tar.gz
 
+라이선스 파일(license.xml)을 $TB_HOME/license 디렉터리에 복사
+
+Tibero 환경파일 생성
+
+    $ cd $TB_HOME/config
+    $ ./gen_tip.sh
+
+Tibero 서버를 'NOMOUNT 모드'로 기동
+
+    $ tbboot nomount
