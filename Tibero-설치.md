@@ -62,6 +62,8 @@ RHEL 7.2 이상 커널파라미터 설정
 
     RemoveIPC=no
 
+재기동 -> tibero 접속
+
 환경설정 파일(~/.bashrc) 수정
 
     $ vi ~/.bashrc
