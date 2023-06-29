@@ -12,20 +12,27 @@
 
 참조: https://blog.opendocs.co.kr/?cat=2&paged=2
 
+user 추가 / sudo group에 추가
+
+    # adduser tibero
+    # passwd tibero
+    # usermod -aG wheel tibero
+    # su - tibero
+
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)
 
 패키지 설치
 
-    # yum install -y gcc gcc-c++ libgcc libstdc++ libstdc++-devel compat-libstdc++ libaio libaio-devel
+    $ sudo yum install -y gcc gcc-c++ libgcc libstdc++ libstdc++-devel compat-libstdc++ libaio libaio-devel
 
 파라미터 확인
 
-    # cat /proc/meminfo
-    # getconf PAGESIZE
+    $ cat /proc/meminfo
+    $ getconf PAGESIZE
 
 커널 파라미터 수정 -> 메모리 4GB인 경우
 
-    # vi /etc/sysctl.conf
+    $ sudo vi /etc/sysctl.conf
 
 --> 내용 추가
 
@@ -38,7 +45,7 @@
 
 Shell Limits 파라미터 수정
 
-    # vi /etc/security/limits.conf
+    $ sudo vi /etc/security/limits.conf
 
 --> 내용 추가
 
@@ -49,18 +56,11 @@ Shell Limits 파라미터 수정
 
 RHEL 7.2 이상 커널파라미터 설정
 
-    # vi /etc/systemd/logind.conf
+    $ sudo vi /etc/systemd/logind.conf
 
 --> 아래값 주석해제하고 설정
 
     RemoveIPC=no
-
-user 추가 / sudo group에 추가
-
-    # adduser tibero
-    # passwd tibero
-    # usermod -aG wheel tibero
-    # su - tibero
 
 환경설정 파일(~/.bashrc) 수정
 
