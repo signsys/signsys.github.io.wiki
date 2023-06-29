@@ -105,7 +105,7 @@ Tibero 접속
       user sys identified by tibero 
       maxinstances 8 
       maxdatafiles 100 
-      character set MSWIN949 
+      character set UTF8
       national character set UTF16 
       logfile 
         group 1 'log001.log' size 100M, 
