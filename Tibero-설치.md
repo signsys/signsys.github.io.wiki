@@ -125,3 +125,10 @@ Tibero 접속
           extent management local autoallocate;
     
     SQL> quit
+
+Tibero 재기동
+
+    $ tbdown
+    $ tbboot
+
+<END>
