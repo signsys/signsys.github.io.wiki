@@ -70,7 +70,12 @@ MariaDB repository 작성
 
 
 ***
+# MySQL 설치
 
+## MySQL 8 Yum Repository 설치 on CentOS 7
+
+***
+***
 MySQL Community Downloads(메인): https://dev.mysql.com/downloads/  
 MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/mysql/  
 
