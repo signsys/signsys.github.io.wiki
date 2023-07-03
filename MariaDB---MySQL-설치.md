@@ -72,7 +72,43 @@ MariaDB repository 작성
 ***
 # MySQL 설치
 
-## MySQL 8 Yum Repository 설치 on CentOS 7
+## MySQL 8 on CentOS 7 (Yum Repository 방식)
+
+참고: https://dev.mysql.com/doc/refman/8.0/en/linux-installation-yum-repo.html
+
+Yum Repository 다운로드: https://dev.mysql.com/downloads/repo/yum/
+
+MySQL Yum Repository 추가
+
+    $ sudo yum install -y wget
+    $ sudo yum install -y yum-utils
+    $ mkdir ~/Downloads
+    $ cd ~/Downloads
+    $ wget https://repo.mysql.com//mysql80-community-release-el7-7.noarch.rpm
+    $ sudo yum install -y mysql80-community-release-el7-7.noarch.rpm
+    $ sudo yum repolist enabled | grep "mysql.*-community.*"
+    $ sudo yum update -y
+
+Release Series 선택 --> mysql80-community/x86_64
+
+    $ sudo yum repolist all | grep mysql
+
+MySQL 설치
+
+    $ sudo yum install -y mysql-community-server
+
+MySQL 실행
+
+    $ sudo systemctl start mysqld
+    $ sudo systemctl status mysqld
+
+root 패스워드 변경
+
+    $ sudo grep 'temporary password' /var/log/mysqld.log
+    $ mysql -u root -p
+    mysql> ALTER USER 'root'@'localhost' IDENTIFIED BY 'MyNewPass4!';
+
+
 
 ***
 ***
