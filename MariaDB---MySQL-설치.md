@@ -97,11 +97,6 @@ MySQL 설치
 
     $ sudo yum install -y mysql-community-server
 
-MySQL 실행
-
-    $ sudo systemctl start mysqld
-    $ sudo systemctl status mysqld
-
 MySQL 데이터 디렉토리 삭제/생성
 
     $ sudo ls -alh /var/lib/mysql/    --> 디렉토리에 파일이 있으면 아래 명령 실행
@@ -128,6 +123,10 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
     collation-server = utf8mb4_unicode_ci
     lower_case_table_names = 1              --> 대소문자 구분하지 않음
 
+MySQL 실행
+
+    $ sudo systemctl start mysqld
+    $ sudo systemctl status mysqld
 
 root 패스워드 변경
 
