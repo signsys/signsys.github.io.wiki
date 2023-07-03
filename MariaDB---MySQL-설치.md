@@ -102,6 +102,33 @@ MySQL 실행
     $ sudo systemctl start mysqld
     $ sudo systemctl status mysqld
 
+MySQL 데이터 디렉토리 삭제/생성
+
+    $ sudo ls -alh /var/lib/mysql/    --> 디렉토리에 파일이 있으면 아래 명령 실행
+    $ sudo rm -rf /var/lib/mysql
+    $ sudo mkdir /var/lib/mysql
+    $ sudo chown mysql:mysql /var/lib/mysql
+    $ sudo chmod 700 /var/lib/mysql
+
+UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
+
+    $ sudo vi /etc/my.cnf
+
+-> 내용 추가
+
+    [client]
+    default-character-set = utf8mb4
+
+    [mysql]
+    default-character-set = utf8mb4
+
+    [mysqld]
+    character-set-client-handshake = FALSE
+    character-set-server = utf8mb4
+    collation-server = utf8mb4_unicode_ci
+    lower_case_table_names = 1              --> 대소문자 구분하지 않음
+
+
 root 패스워드 변경
 
     $ sudo grep 'temporary password' /var/log/mysqld.log
