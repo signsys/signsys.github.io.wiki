@@ -133,7 +133,7 @@ Tibero 재기동
 
 system.sh 셸을 실행 -> 사용되는 sys 및 syscat 계정에 대한 기본 암호는 각각 tibero, syscat
 
-    $ $TB_HOME/scripts
+    $ cd $TB_HOME/scripts
     $ ./system.sh
 
 <END>
