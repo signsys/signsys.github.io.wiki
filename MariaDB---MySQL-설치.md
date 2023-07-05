@@ -1,5 +1,7 @@
 # MariaDB 설치
 
+## MariaDB 10.6 설치 on CentOS 7 (Yum Repository 방식)
+
 다운로드: https://mariadb.org/download/?t=repo-config
 
 참고: https://linuxize.com/post/install-mariadb-on-centos-7/#install-mariadb-103-on-centos-7
@@ -67,6 +69,21 @@ MariaDB repository 작성
     MariaDB> show databases;
     MariaDB> select user, password, host from mysql.user;
 
+## MariaDB 10.0 설치 on CentOS 7(다운로드 방식)
+
+설치 파일 다운로드
+
+    # yum install -y wget
+    # mkdir ~/Downloads
+    # cd ~/Downloads/
+    # wget --no-check-certificate https://archive.mariadb.org//mariadb-10.0.38/bintar-linux-systemd-x86_64/mariadb-10.0.38-linux-systemd-x86_64.tar.gz
+    # groupadd mysql
+    # useradd -g mysql mysql
+    # chown -R mysql:mysql mariadb-10.0.38-linux-systemd-x86_64.tar.gz 
+    # mv mariadb-10.0.38-linux-systemd-x86_64.tar.gz /usr/local/
+    # cd /usr/local/
+    # tar zxvf mariadb-10.0.38-linux-systemd-x86_64.tar.gz 
+    # ln -s ./mariadb-10.0.38-linux-systemd-x86_64 /usr/local/mysql
 
 
 ***
