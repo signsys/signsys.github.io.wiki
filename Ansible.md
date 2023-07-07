@@ -8,6 +8,29 @@
     sudo yum update -y
     sudo yum install -y ansible
 
-# Ansible Inventory 설정
+SSH key 생성/전송
+
+    $ ssh-keygen
+    $ ssh-copy-id [원격서버계정ID]@[원격서버IP]
+    $ ssh [원격서버계정ID]@[원격서버IP]
+
+인벤토리파일 작성 
+
+    $ sudo vi /etc/ansible/hosts
+
+-> 내용 추가
+
+    [work]
+    172.16.0.98
+    172.16.0.99
+
+인벤토리 서버 확인
+
+    $ ansible work -m ping
+
+셧다운
+
+    $ ansible work -u root -m command -a "shutdown -h now"
+
 
     
