@@ -15,3 +15,11 @@ Docker 이미지 및 스크립트
 
     $ chmod u+x ora10g_dstart.sh
     $ ./ora10g_dstart.sh
+
+Oracle 세팅 값
+
+    hostname: localhost
+    port: 1521
+    sid: xe
+    username: system
+    password: oracle
