@@ -443,6 +443,14 @@ Master에서 확인
 
 설치 스크립트: docker-install.sh
 
+    $sudo yum remove docker \
+                  docker-client \
+                  docker-client-latest \
+                  docker-common \
+                  docker-latest \
+                  docker-latest-logrotate \
+                  docker-logrotate \
+                  docker-engine
     $ vi docker-install.sh             --> 아래 내용 복사
 
 --> 내용
@@ -467,7 +475,7 @@ Master에서 확인
 
     $ chmod u+x docker-install.sh
     $ ./docker-install.sh
-    $ shutdown -r now                --> usermod 적용을 위해
+    $ sudo shutdown -r now                --> usermod 적용을 위해
 
 확인
 
