@@ -18,7 +18,7 @@ ls 명령 alias 추가
 
     $ sudo vi /etc/profile.d/colorls.sh
 
---> 내용추가
+--> 내용추가(2군데)
 
     alias la='ls -alh' 2>/dev/null
 
