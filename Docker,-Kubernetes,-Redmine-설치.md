@@ -443,7 +443,8 @@ Master에서 확인
 
 설치 스크립트: docker-install.sh
 
-    $ cat > docker-install.sh        --> 아래 내용 복사
+    $ su -                                --> root로 실행
+    # cat > docker-install.sh             --> 아래 내용 복사
 
 --> 내용
 
@@ -454,26 +455,26 @@ Master에서 확인
 
     DOCKER_USER=name
     
-    sudo yum update -y
-    sudo yum install -y yum-utils net-tools
-    sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-    sudo yum install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
-    sudo systemctl start docker
-    sudo systemctl enable docker
+    yum update -y
+    yum install -y yum-utils net-tools
+    yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    yum install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+    systemctl start docker
+    systemctl enable docker
     
     # Use Docker without root
-    sudo usermod -aG docker $DOCKER_USER
+    usermod -aG docker $DOCKER_USER
 
 설치
 
-    chmod u+x docker-install.sh
-    ./docker-install.sh
-    sudo shutdown -r now                --> usermod 적용을 위해
+    # chmod u+x docker-install.sh
+    # ./docker-install.sh
+    # shutdown -r now                --> usermod 적용을 위해
 
 확인
 
-    docker version
-    docker compose version
+    # docker version
+    # docker compose version
 
 ***
 
