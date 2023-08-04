@@ -14,6 +14,14 @@ sudo PATH 추가(/etc/visudoers 편집)
 
     $ sudo visudo
 
+ls 명령 alias 추가
+
+    $ sudo vi /etc/profile.d/colorls.sh
+
+--> 내용추가
+
+    alias la='ls -alh' 2>/dev/null
+
 user 추가 / sudo group에 추가
 
     $ sudo grep /bin/bash /etc/passwd | cut -f1 -d:
