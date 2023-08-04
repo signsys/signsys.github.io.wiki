@@ -443,7 +443,7 @@ Master에서 확인
 
 설치 스크립트: docker-install.sh
 
-    $sudo yum remove docker \
+    $ sudo yum remove docker \
                   docker-client \
                   docker-client-latest \
                   docker-common \
