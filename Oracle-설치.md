@@ -26,3 +26,10 @@ Oracle 세팅 값
     sid: xe
     username: system
     password: oracle
+
+SSH 접속
+
+    $ ssh root@localhost -p 10022
+    password: admin
+
+오라클
