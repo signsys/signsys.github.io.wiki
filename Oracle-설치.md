@@ -71,7 +71,6 @@ Dockerfile 작성
 
 시작 스크립트
 
-    $ cd ~
     $ vi ora10g_run.sh
 
 --> 내용
@@ -82,8 +81,8 @@ Dockerfile 작성
 
 실행
 
-    $ chmod u+x ora10g_run.sh
-    $ ./ora10g_run.sh
+    $ chmod u+x ora10g_dstart.sh
+    $ ./ora10g_dstart.sh
 
 Oracle 세팅 값
 
