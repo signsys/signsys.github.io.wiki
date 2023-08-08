@@ -3,7 +3,10 @@
 Docker 이미지 및 스크립트
 
     $ docker pull dragonbest520/oracle-xe-10g
-    $ vi ora10g_dstart.sh
+
+실행 스크립트 작성
+
+    $ vi ora10g_run.sh
 
 --> 내용
     
@@ -13,8 +16,8 @@ Docker 이미지 및 스크립트
 
 실행
 
-    $ chmod u+x ora10g_dstart.sh
-    $ ./ora10g_dstart.sh
+    $ chmod u+x ora10g_run.sh
+    $ ./ora10g_run.sh
 
 Oracle 세팅 값
 
