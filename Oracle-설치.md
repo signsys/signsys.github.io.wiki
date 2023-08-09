@@ -1,6 +1,13 @@
 # Oracle 10g 설치(Docker)
 
-Docker 이미지 및 스크립트
+방화벽 열기
+
+    $ sudo firewall-cmd --permanent --zone=public --add-port=10022/tcp
+    $ sudo firewall-cmd --permanent --zone=public --add-port=18080/tcp
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
+
+Docker 이미지
 
     $ docker pull dragonbest520/oracle-xe-10g
 
