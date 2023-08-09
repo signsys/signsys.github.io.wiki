@@ -39,4 +39,14 @@ SSH 접속
     $ ssh root@localhost -p 10022
     password: admin
 
-오라클
+캐릭터셋
+
+    # sqlplus /nolog;
+    
+    SQL> conn /as sysdba;
+    SQL> update sys.props$ set value$='UTF8' where name='NLS_CHARACTERSET';
+    SQL> update sys.props$ set value$='UTF8' where name='NLS_NCHAR_CHARACTERSET';
+    SQL> update sys.props$ set value$='KOREAN_KOREA.UTF8' where name='NLS_LANGUAGE';
+    SQL> commit;
+    SQL> shutdown immediate;
+    SQL> startup;
