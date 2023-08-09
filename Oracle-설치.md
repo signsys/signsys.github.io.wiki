@@ -39,7 +39,14 @@ SSH 접속
     $ ssh root@localhost -p 10022
     password: admin
 
-캐릭터셋
+timezone 변경
+
+    # rm /etc/localtime && rm /etc/timezone
+    # ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
+    # ls -alh /etc/local*
+    # cat /etc/timezone
+
+캐릭터셋 UTF8 변경
 
     # sqlplus /nolog;
     
