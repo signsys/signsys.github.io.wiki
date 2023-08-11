@@ -21,6 +21,7 @@ ls 명령 alias 추가
 --> 내용추가(2군데)
 
     alias la='ls -alh' 2>/dev/null
+    alias la='ls -alh --color=auto' 2>/dev/null
 
 user 추가 / sudo group에 추가
 
