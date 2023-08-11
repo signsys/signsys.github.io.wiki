@@ -132,7 +132,7 @@
 
 방화벽 설정 스크립트(Control plane)
 
-    $ sudo usermod -aG docker name
+    $ sudo usermod -aG docker $(whoami)
 
 방화벽 설정 스크립트(Control plane)
 
@@ -219,8 +219,6 @@ Master에서 확인
 
     set -euf -o pipefail
 
-    DOCKER_USER=name
-
     # Install dependencies
     sudo apt-get update && sudo apt-get install -y \
       apt-transport-https \
@@ -241,7 +239,8 @@ Master에서 확인
     sudo apt-get update && sudo apt-get install docker-ce docker-ce-cli containerd.io docker-compose-plugin
 
     # Use Docker without root
-    sudo usermod -aG docker $DOCKER_USER
+    sudo usermod -aG docker $(whoami)
+    groups $(whoami)
 
 설치
 
@@ -468,6 +467,7 @@ Master에서 확인
     
     # Use Docker without root
     sudo usermod -aG docker $(whoami)
+    groups $(whoami)
 
 설치
 
