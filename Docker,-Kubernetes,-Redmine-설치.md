@@ -459,8 +459,6 @@ Master에서 확인
     ## INFO: https://docs.docker.com/engine/install/centos/
 
     set -euf -o pipefail
-
-    DOCKER_USER=name
     
     sudo yum install -y yum-utils net-tools
     sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
@@ -469,7 +467,7 @@ Master에서 확인
     sudo systemctl enable docker
     
     # Use Docker without root
-    sudo usermod -aG docker $DOCKER_USER
+    sudo usermod -aG docker $(whoami)
 
 설치
 
