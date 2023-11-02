@@ -1,6 +1,6 @@
 # MariaDB 설치
 
-## MariaDB 10.6 설치 on CentOS 7 (Yum Repository 방식)
+## MariaDB 10.11 설치 on CentOS 7 (Yum Repository 방식)
 
 다운로드: https://mariadb.org/download/?t=repo-config
 
@@ -15,13 +15,17 @@ MariaDB repository 작성
 
 --> 내용
 
-    # MariaDB 10.6 CentOS repository list - created 2022-09-06 07:02 UTC
+    # MariaDB 10.11 CentOS repository list - created 2023-11-02 06:31 UTC
     # https://mariadb.org/download/
     [mariadb]
     name = MariaDB
-    baseurl = https://tw1.mirror.blendbyte.net/mariadb/yum/10.6/centos7-amd64
-    gpgkey=https://tw1.mirror.blendbyte.net/mariadb/yum/RPM-GPG-KEY-MariaDB
-    gpgcheck=1
+    # rpm.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
+    # baseurl = https://rpm.mariadb.org/10.11/centos/$releasever/$basearch
+    baseurl = https://tw1.mirror.blendbyte.net/mariadb/yum/10.11/centos/$releasever/$basearch
+    module_hotfixes = 1
+    # gpgkey = https://rpm.mariadb.org/RPM-GPG-KEY-MariaDB
+    gpgkey = https://tw1.mirror.blendbyte.net/mariadb/yum/RPM-GPG-KEY-MariaDB
+    gpgcheck = 1
 
 설치
 
