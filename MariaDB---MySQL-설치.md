@@ -10,6 +10,7 @@
 
 MariaDB repository 작성
 
+    $ sudo yum install -y epel-release
     $ sudo vi /etc/yum.repos.d/MariaDB.repo
 
 --> 내용
