@@ -10,7 +10,7 @@
 다운로드
 
     # cd /usr/local/src/
-    # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.40/pcre2-10.40.tar.gz
+    # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.gz
     # wget https://downloads.apache.org/httpd/httpd-2.4.58.tar.gz
     # wget https://downloads.apache.org/apr/apr-1.7.4.tar.gz
     # wget https://downloads.apache.org/apr/apr-util-1.6.3.tar.gz
@@ -18,8 +18,8 @@
 pcre 설치
 
     # cd /usr/local/src/
-    # tar zxvf pcre2-10.40.tar.gz
-    # cd /usr/local/src/pcre2-10.40/
+    # tar zxvf pcre2-10.42.tar.gz
+    # cd /usr/local/src/pcre2-10.42/
     # ./configure
     # make
     # make install
