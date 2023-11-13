@@ -5,7 +5,7 @@
 사전설치
 
     # yum install -y wget
-    # yum install -y gcc gcc-c++ expat-devel openssl-devel
+    # yum install -y gcc make gcc-c++ pcre-devel expat-devel openssl-devel
 
 다운로드
 
@@ -14,11 +14,14 @@
     # wget https://downloads.apache.org/httpd/httpd-2.4.58.tar.gz
     # wget https://downloads.apache.org/apr/apr-1.7.4.tar.gz
     # wget https://downloads.apache.org/apr/apr-util-1.6.3.tar.gz
+    # tar zxvf pcre2-10.42.tar.gz
+    # tar zxvf httpd-2.4.58.tar.gz
+    # tar zxvf apr-1.7.4.tar.gz
+    # tar zxvf apr-util-1.6.3.tar.gz
 
 pcre 설치
 
     # cd /usr/local/src/
-    # tar zxvf pcre2-10.42.tar.gz
     # cd /usr/local/src/pcre2-10.42/
     # ./configure
     # make
@@ -27,9 +30,6 @@ pcre 설치
 httpd 설치
 
     # cd /usr/local/src/
-    # tar zxvf httpd-2.4.58.tar.gz
-    # tar zxvf apr-1.7.4.tar.gz
-    # tar zxvf apr-util-1.6.3.tar.gz
     # mv apr-1.7.4 ./httpd-2.4.58/srclib/apr
     # mv apr-util-1.6.3 ./httpd-2.4.58/srclib/apr-util
     # cd /usr/local/src/httpd-2.4.58/
