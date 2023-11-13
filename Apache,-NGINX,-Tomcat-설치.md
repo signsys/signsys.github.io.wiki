@@ -7,7 +7,7 @@
     # yum install -y wget
     # yum install -y gcc make gcc-c++ pcre-devel expat-devel openssl-devel
 
-다운로드
+다운로드 및 압축풀기
 
     # cd /usr/local/src/
     # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.gz
@@ -19,23 +19,29 @@
     # tar zxvf apr-1.7.4.tar.gz
     # tar zxvf apr-util-1.6.3.tar.gz
 
+apr 설치
+
+    # cd /usr/local/src/apr-1.7.4/
+    # ./configure --prefix=/usr/local/src/apr-1.7.4
+    # make && make install
+
+apr-util 설치
+
+    # cd /usr/local/src/apr-util-1.6.3/
+    # ./configure --prefix=/usr/local/src/apr-util-1.6.3 --with-apr=/usr/local/src/apr-1.7.4
+    # make && make install
+
 pcre 설치
 
-    # cd /usr/local/src/
     # cd /usr/local/src/pcre2-10.42/
-    # ./configure
-    # make
-    # make install
+    # ./configure --prefix=/usr/local/src/apr-util-1.6.3 --with-apr=/usr/local/src/apr-1.7.4
+    # make && make install
 
 httpd 설치
 
-    # cd /usr/local/src/
-    # mv apr-1.7.4 ./httpd-2.4.58/srclib/apr
-    # mv apr-util-1.6.3 ./httpd-2.4.58/srclib/apr-util
     # cd /usr/local/src/httpd-2.4.58/
-    # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-included-apr
-    # make
-    # make install
+    # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-apr=/usr/local/src/apr-1.7.4 --with-apr-util=/usr/local/src/apr-util-1.6.3
+    # make && make install
 
 서비스 등록
 
