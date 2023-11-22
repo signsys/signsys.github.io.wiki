@@ -70,7 +70,7 @@ NAS 자동 마운트
 
 NAS 마운트(KT cloud NAS)
 
-    $ sudo mount -t cifs //nas-ip/Share /mnt/nas_backup -o user=nasid,password=naspwd,sec=ntlm,iocharset=utf8
+    $ sudo mount -t cifs //nas-ip/Share /mnt/nas_backup -o user=nasid,password=naspwd,rw,file_mode=0777,dir_mode=0777,sec=ntlm,iocharset=utf8
 
 NAS 자동 마운트(KT cloud NAS)
 
@@ -78,7 +78,7 @@ NAS 자동 마운트(KT cloud NAS)
 
 --> 내용추가
 
-    //nas-ip/Share /mnt/nas_backup    cifs    defaults,username=nasid,pass=naspwd,sec=ntlm,iocharset=utf8  0 0
+    //nas-ip/Share /mnt/nas_backup    cifs    defaults,username=nasid,pass=naspwd,rw,file_mode=0777,dir_mode=0777,sec=ntlm,iocharset=utf8  0 0
 
 
 하드디스크 추가  
