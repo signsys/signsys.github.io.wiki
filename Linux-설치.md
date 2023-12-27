@@ -14,14 +14,14 @@ sudo PATH 추가(/etc/visudoers 편집)
 
     $ sudo visudo
 
-ls 명령 alias 추가
+ls 명령 alias 수정
 
     $ sudo vi /etc/profile.d/colorls.sh
 
 --> 내용추가(2군데)
 
-    alias la='ls -alh' 2>/dev/null
-    alias la='ls -alh --color=auto' 2>/dev/null
+    alias ll='ls -l' 2>/dev/null                 -->  alias ll='ls -alhF' 2>/dev/null
+    alias ll='ls -alh --color=auto' 2>/dev/null  -->  alias ll='ls -alhF --color=auto' 2>/dev/null
 
 user 추가 / sudo group에 추가
 
@@ -169,6 +169,26 @@ IP변경 - CentOS 8
 ***
 
 # Ubuntu 설치
+
+## Ubuntu 22.04 설치
+
+Ubuntu Server 설치  
+
+참고: https://blog.dalso.org/article/ubuntu-22-04-lts-server-install  
+
+ls 명령 alias 수정
+
+    $ vi ~/
+
+--> 내용추가(2군데)
+
+    alias ll='ls -alF' -->  alias ll='ls -alhF'
+
+NAS 마운트
+
+    $ sudo apt-get install -y cifs-utils
+    $ sudo mkdir /mnt/nas0001
+    $ sudo mount -t cifs //172.16.0.212/nas0001 /mnt/nas0001 -o user=nasid,pass=naspwd,rw,file_mode=0777,dir_mode=0777
 
 ## Ubuntu 20.04 설치
 
