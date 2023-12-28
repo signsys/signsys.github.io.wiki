@@ -490,8 +490,8 @@ Master에서 확인
 https://hub.docker.com/_/redmine  
 Docker 이미지(Redmine, MySQL) 다운로드
 
-    $ sudo docker pull redmine:5.0
-    $ sudo docker pull mysql:5.7
+    $ sudo docker pull redmine:5.1
+    $ sudo docker pull mysql:8.0
 
 Docker 및 Redmine 디렉토리 생성
 
@@ -514,7 +514,7 @@ docker-compose.yml 작성
     services:
 
          redmine:
-              image: redmine:4.2
+              image: redmine:5.1
               restart: always
               container_name: redmine
               volumes:
@@ -529,10 +529,11 @@ docker-compose.yml 작성
                    REDMINE_DB_DATABASE: redmine
                    REDMINE_DB_ENCODING: utf8
                    REDMINE_SECRET_KEY_BASE: supersecretkey
-                   
+
          db:
-              image: mysql:5.7
+              image: mysql:8.0
               restart: always
+              container_name: db
               ports:
                    - 3306:3306
               environment:
@@ -550,7 +551,7 @@ docker container 생성 및 기동
 docker container 접근
 
     $ sudo docker exec -it redmine bash
-    $ sudo docker exec -it docker_db_1 bash
+    $ sudo docker exec -it db bash
 
 SMTP 설정파일(configuration.yml) 수정 및 복사  
 (삽질하지 말고 Gmail을 쓰자!! 보안수준 낮은 앱 https://support.google.com/accounts/answer/6010255?hl=ko#)
@@ -573,13 +574,13 @@ SMTP 설정파일(configuration.yml) 수정 및 복사
 첨부파일 백업: /srv/docker/redmine/files  
 DB 백업
 
-    $ sudo docker exec docker_db_1 sh -c 'exec mysqldump --all-databases -uroot -p"$MYSQL_ROOT_PASSWORD"' > /srv/docker/redmine.sql
+    $ sudo docker exec db sh -c 'exec mysqldump --all-databases -uroot -p"$MYSQL_ROOT_PASSWORD"' > /srv/docker/redmine.sql
 
 DB 백업 파일 복사
 
     $ cd /srv/docker
-    $ sudo docker cp ./redmine.sql docker_db_1:/root/
-    $ sudo docker exec -it docker_db_1 bash
+    $ sudo docker cp ./redmine.sql db:/root/
+    $ sudo docker exec -it db bash
 
 DB 복원
 
