@@ -495,16 +495,12 @@ Docker 이미지(Redmine, MySQL) 다운로드
 
 Docker 및 Redmine 디렉토리 생성
 
-    $ cd /srv
-    $ sudo mkdir docker
-    $ sudo chmod 757 docker
-    $ cd docker
-    $ sudo mkdir redmine
-    $ sudo chmod 757 redmine
-
+    $ sudo mkdir -p /srv/docker/redmine
+    $ sudo chmod -R 757 /srv/docker
 
 docker-compose.yml 작성
 
+    $ cd /srv/docker
     $ sudo vi docker-compose.yml
 
 -> 내용
