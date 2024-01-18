@@ -47,7 +47,8 @@ MariaDB repository 작성
     character-set-client-handshake = FALSE
     character-set-server = utf8mb4
     collation-server = utf8mb4_unicode_ci
-    lower_case_table_names = 1              --> 대소문자 구분하지 않음
+    lower_case_table_names = 1
+    innodb_buffer_pool_size = 512M
 
 실행
 
@@ -143,7 +144,8 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
     character-set-client-handshake = FALSE
     character-set-server = utf8mb4
     collation-server = utf8mb4_unicode_ci
-    lower_case_table_names = 1              --> 대소문자 구분하지 않음
+    lower_case_table_names = 1
+    innodb_buffer_pool_size = 512M
 
 MySQL 실행
 
@@ -214,7 +216,8 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
     character-set-client-handshake = FALSE
     character-set-server = utf8mb4
     collation-server = utf8mb4_unicode_ci
-    lower_case_table_names = 1              --> 대소문자 구분하지 않음
+    lower_case_table_names = 1
+    innodb_buffer_pool_size = 512M
 
 보안설정 -> 참조: https://dejavuqa.tistory.com/349
 
@@ -259,75 +262,78 @@ MySQL Community Server(설치파일) Download: https://dev.mysql.com/downloads/m
 
 ***
 # MySQL 5.6 RPM 설치 on CentOS 7 (X86, 64bit)
+
 참고: https://dev.mysql.com/doc/refman/5.6/en/linux-installation-rpm.html  
-.  
+  
 설치 도중 Transaction check error 방지 -> YUM 방식은 자동처리됨.
-~~~
-$ sudo yum list installed | grep -i mariadb  --> mariadb 관련 패키지 확인
-$ sudo yum remove -y mariadb-libs.x86_64     --> mariadb 관련 패키지 삭제
-~~~
+
+
+    $ sudo yum list installed | grep -i mariadb  --> mariadb 관련 패키지 확인
+    $ sudo yum remove -y mariadb-libs.x86_64     --> mariadb 관련 패키지 삭제
+
 RPM Bundle 파일 다운로드 (MySQL 5.6.50)
-~~~
-$ sudo yum install -y wget
-$ mkdir ~/Downloads
-$ cd ~/Downloads
-$ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
---> PC로 파일을 받아 전송해도 됨.
-~~~
+
+    $ sudo yum install -y wget
+    $ mkdir ~/Downloads
+    $ cd ~/Downloads
+    $ wget https://dev.mysql.com/get/Downloads/MySQL-5.6/MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
+
+
 설치
-~~~
-$ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
-$ sudo yum install -y MySQL-{server,client}-*
-~~~
+
+    $ tar xvf MySQL-5.6.50-1.el7.x86_64.rpm-bundle.tar
+    $ sudo yum install -y MySQL-{server,client}-*
+
 UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
-~~~
-$ sudo find / -name 'my*.cnf'
-$ sudo cp /usr/my.cnf /etc/
-$ sudo vi /etc/my.cnf
-~~~
+
+   $ sudo find / -name 'my*.cnf'
+   $ sudo cp /usr/my.cnf /etc/
+   $ sudo vi /etc/my.cnf
+
 -> 내용 추가
-~~~
-[client]
-default-character-set = utf8mb4
 
-[mysql]
-default-character-set = utf8mb4
+    [client]
+    default-character-set = utf8mb4
+    
+    [mysql]
+    default-character-set = utf8mb4
+    
+    [mysqld]
+    character-set-client-handshake = FALSE
+    character-set-server = utf8mb4
+    collation-server = utf8mb4_unicode_ci
+    lower_case_table_names = 1
+    innodb_buffer_pool_size = 512M
 
-[mysqld]
-character-set-client-handshake = FALSE
-character-set-server = utf8mb4
-collation-server = utf8mb4_unicode_ci
-lower_case_table_names = 1              --> 대소문자 구분하지 않음
-~~~
 보안설정 -> 참조: https://dejavuqa.tistory.com/349
-~~~
-$ sudo service mysql start
-$ sudo cat /root/.mysql_secret  --> 패스워드 확인
-$ sudo mysql_secure_installation
-~~~
-설정 확인
-~~~
-$ sudo service mysql stop
-$ sudo service mysql start
-$ mysql -u root -p
 
-mysql> show variables like 'c%';
-mysql> show variables like 'lower_case_table_names';
-~~~
+    $ sudo service mysql start
+    $ sudo cat /root/.mysql_secret  --> 패스워드 확인
+    $ sudo mysql_secure_installation
+
+설정 확인
+
+    $ sudo service mysql stop
+    $ sudo service mysql start
+    $ mysql -u root -p
+    
+    mysql> show variables like 'c%';
+    mysql> show variables like 'lower_case_table_names';
+
 사용자 추가 / 권한부여 / DB 생성
-~~~
-mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
-mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
-mysql> create database mydb;
-mysql> select user, host from user;    --> 사용자 확인
-mysql> show databases;                 --> Database 확인
-~~~
+
+    mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    mysql> create database mydb;
+    mysql> select user, host from user;    --> 사용자 확인
+    mysql> show databases;                 --> Database 확인
+
 서비스 --> YUM 방식과 다르다.
-~~~
-$ sudo service mysql start  --> 시작
-$ sudo service mysql stop   --> 정지
-$ sudo service mysql status --> 상태
-~~~
+
+    $ sudo service mysql start  --> 시작
+    $ sudo service mysql stop   --> 정지
+    $ sudo service mysql status --> 상태
+
 
 ***
 
