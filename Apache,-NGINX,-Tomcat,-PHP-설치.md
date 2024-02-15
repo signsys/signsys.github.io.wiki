@@ -716,3 +716,19 @@ LoadModule jk_module modules/mod_jk.so
 # JBossEAP 설정
 
 env.sh의 JAVA_HOME 확인
+
+# PHP 5.4 설치 on CentOS 7
+
+    $ sudo firewall-cmd --zone=public --permanent --add-service=http
+    $ sudo firewall-cmd --zone=public --permanent --add-service=https
+    $ sudo firewall-cmd --reload
+    $ sudo firewall-cmd --list-all
+    $ sudo yum install -y yum-utils
+    $ sudo yum install -y httpd
+    $ sudo systemctl start httpd
+    $ sudo systemctl enable httpd
+    $ sudo yum install -y epel-release
+    $ sudo yum install -y https://rpms.remirepo.net/enterprise/remi-release-7.rpm
+    $ sudo yum-config-manager --enable remi-php53
+    $ sudo yum install -y php
+    $ php -v
