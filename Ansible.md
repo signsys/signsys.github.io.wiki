@@ -30,7 +30,7 @@ SSH key 생성/전송
 
 셧다운
 
-    $ ansible work -u root -m command -a "shutdown -h now"
+    $ ansible work -u root -m command -a "shutdown -P now"
 
 
     
