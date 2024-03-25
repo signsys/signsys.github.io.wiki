@@ -75,6 +75,101 @@ MariaDB repository 작성
     MariaDB> show databases;
     MariaDB> select user, password, host from mysql.user;
 
+## MariaDB 10.3 설치 on CentOS 7(바이너리)
+
+group/user 생성
+
+    # groupadd mysql
+    # useradd -g mysql mysql
+
+다운로드 및 복사
+
+    # yum install -y wget net-tools
+    # mkdir ~/Downloads
+    # cd ~/Downloads/
+    # wget --no-check-certificate https://archive.mariadb.org/mariadb-10.3.39/bintar-linux-systemd-x86_64/mariadb-10.3.39-linux-systemd-x86_64.tar.gz
+    # tar zxvf mariadb-10.3.39-linux-systemd-x86_64.tar.gz
+    # mv mariadb-10.3.39-linux-systemd-x86_64 /usr/local/
+    # cd /usr/local/
+    # ln -s mariadb-10.3.39-linux-systemd-x86_64 mysql
+
+설치
+
+    # cd /usr/local/mysql/
+    # ./scripts/mysql_install_db --user=mysql
+
+권한부여
+
+    # chown -R mysql:mysql /usr/local/mariadb-10.3.39-linux-systemd-x86_64
+    # chown -R mysql:mysql /usr/local/mysql
+    # chown -R mysql:mysql /var/lib/mysql
+    # mkdir /var/log/mariadb
+    # touch /var/log/mariadb/mariadb.log
+    # chmod 644 /var/log/mariadb/mariadb.log
+    # chown -R mysql:mysql /var/log/mariadb
+    # mkdir /var/run/mariadb
+    # chown -R mysql:mysql /var/run/mariadb
+
+PATH 추가
+
+    # vi /etc/profile
+
+내용추가
+
+    export MARIADB_HOME=/usr/local/mysql
+    export PATH=$PATH:/usr/local/mysql/bin/
+
+my.cnf 설정
+
+    # mv /etc/my.cnf /etc/my.cnf.backup
+    # sudo vi /etc/my.cnf
+
+-> 내용 추가
+
+    [client]
+    default-character-set = utf8mb4
+    
+    [mysql]
+    default-character-set = utf8mb4
+    
+    [mysqld]
+    character-set-client-handshake = FALSE
+    character-set-server = utf8mb4
+    collation-server = utf8mb4_unicode_ci
+    lower_case_table_names = 1
+    innodb_buffer_pool_size = 512M
+    
+-> 주석처리
+
+    #socket=/var/lib/mysql/mysql.sock 
+
+systemd 등록 및 실행
+
+    # cp support-files/systemd/mariadb.service /usr/lib/systemd/system/
+    # systemctl daemon-reload
+    # systemctl enable mariadb
+    # systemctl start mariadb
+    
+패스워드 설정
+
+    # ./bin/mysqladmin -u root password '비밀번호'
+
+
+설정 확인 / 사용자 추가 / 권한부여 / DB 생성
+
+    $ mysql -u root -p
+    
+    MariaDB> show variables like 'c%';
+    MariaDB> show variables like 'lower_case_table_names';
+
+사용자 추가 / 권한부여 / DB 생성
+
+    MariaDB> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    MariaDB> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    MariaDB> create database mydb;
+    MariaDB> show databases;
+    MariaDB> select user, password, host from mysql.user;
+
 ## MariaDB 10.0 설치 on CentOS 7(다운로드 방식)
 
 설치 파일 다운로드
