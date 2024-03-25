@@ -82,7 +82,7 @@ MariaDB repository 작성
     # yum install -y wget
     # mkdir ~/Downloads
     # cd ~/Downloads/
-    # wget --no-check-certificate https://archive.mariadb.org//mariadb-10.0.38/bintar-linux-systemd-x86_64/mariadb-10.0.38-linux-systemd-x86_64.tar.gz
+    # wget --no-check-certificate https://archive.mariadb.org/mariadb-10.0.38/bintar-linux-systemd-x86_64/mariadb-10.0.38-linux-systemd-x86_64.tar.gz
     # groupadd mysql
     # useradd -g mysql mysql
     # chown -R mysql:mysql mariadb-10.0.38-linux-systemd-x86_64.tar.gz 
