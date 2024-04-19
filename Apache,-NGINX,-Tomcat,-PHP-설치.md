@@ -6,7 +6,7 @@
 
     $ sudo apt update
     $ sudo apt upgrade
-    $ sudo apt -y install apache2
+    $ sudo apt -y install apache2 libapache2-mod-jk
 
 접속포트 설정
 
