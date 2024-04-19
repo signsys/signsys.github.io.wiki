@@ -347,7 +347,15 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
     $ sudo systemctl restart mysqld  --> 재시작
     $ sudo systemctl status mysqld   --> 상태
 
+## MySQL 8 on Ubuntu 22.04
 
+설치
+
+    sudo apt update
+    sudo apt upgrade
+    sudo apt install mysql-server
+    sudo mysql_secure_installation
+    sudo mysql
 
 ***
 ***
