@@ -355,7 +355,7 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
     sudo apt upgrade
     sudo apt install mysql-server
     sudo mysql_secure_installation
-    sudo mysql                      --> mysql root 접속
+    sudo mysql                      --> root 접속
 
 bind-address 주석처리
 
