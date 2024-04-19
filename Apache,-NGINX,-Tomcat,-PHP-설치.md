@@ -1,3 +1,16 @@
+# Apache 2.4 설치 on Ubuntu 22.04
+
+## Apache 2.4 설치
+
+설치
+
+    $ sudo apt update
+    $ sudo apt upgrade
+    $ sudo apt -y install apache2
+
+접속포트 설정
+
+
 # Apache 2.4 설치 on CentOS 7
 
 ## Apache 2.4 설치
