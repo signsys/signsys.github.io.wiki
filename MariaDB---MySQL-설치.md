@@ -366,6 +366,27 @@ bind-address 주석처리
     # bind-address            = 127.0.0.1
     # mysqlx-bind-address     = 127.0.0.1
 
+재시작
+
+    $ sudo systemctl stop mysql
+    $ sudo systemctl start mysql
+
+root 접속
+
+    $ sudo mysql
+    
+    mysql> show variables like 'c%';
+    mysql> show variables like 'lower_case_table_names';
+
+사용자 추가 / 권한부여 / DB 생성
+
+    mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    msyql> create database mydb;
+    msyql> show databases;
+    msyql> use mysql;
+    msyql> select user, host from user;
+
 
 ***
 ***
