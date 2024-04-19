@@ -190,6 +190,11 @@ NAS 마운트
     $ sudo mkdir /mnt/nas0001
     $ sudo mount -t cifs //172.16.0.212/nas0001 /mnt/nas0001 -o user=nasid,pass=naspwd,rw,file_mode=0777,dir_mode=0777
 
+IP 변경
+
+    $ sudo vi /etc/netplan/00-installer-config.yaml
+    $ sudo netplan apply
+
 ## Ubuntu 20.04 설치
 
 Ubuntu Server 설치  
