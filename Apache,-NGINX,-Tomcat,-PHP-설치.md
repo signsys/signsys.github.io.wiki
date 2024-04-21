@@ -8,7 +8,7 @@
     $ sudo apt upgrade
     $ sudo apt -y install apache2 libapache2-mod-jk
 
-ServerSignature 설정
+apache2.conf 설정
 
     $ sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2.conf.20240422
     $ sudo nano /etc/apache2/apache2.conf
@@ -16,8 +16,9 @@ ServerSignature 설정
 --> 내용 변경
 
     ServerSignature Off
+    AddDefaultCharset UTF-8
 
-ServerTokens 설정
+security.conf 설정
 
     $ sudo cp /etc/apache2/conf-available/security.conf /etc/apache2/conf-available/security.conf.20240422
     $ sudo nano /etc/apache2/conf-available/security.conf
