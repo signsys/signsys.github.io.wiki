@@ -16,6 +16,14 @@ apache2.conf 설정
 --> 내용 변경
 
     ServerSignature Off
+
+charset.conf 설정
+
+    $ sudo cp /etc/apache2/conf-available/charset.conf /etc/apache2/conf-available/charset.conf.20240422
+    $ sudo nano /etc/apache2/conf-available/charset.conf
+
+--> 내용 변경
+
     AddDefaultCharset UTF-8
 
 security.conf 설정
