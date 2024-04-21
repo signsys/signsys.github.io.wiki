@@ -52,6 +52,11 @@ SSL 설정
     $ sudo nano /etc/apache2/sites-available/001-tomcat-ssl.conf
     $ sudo a2ensite 001-tomcat-ssl
 
+workers.properties 설정
+
+    $ sudo cp /etc/libapache2-mod-jk/workers.properties /etc/libapache2-mod-jk/workers.properties.20240422
+    $ sudo nano /etc/libapache2-mod-jk/workers.properties
+
 
 # Apache 2.4 설치 on CentOS 7
 
