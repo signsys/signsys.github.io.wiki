@@ -8,7 +8,40 @@
     $ sudo apt upgrade
     $ sudo apt -y install apache2 libapache2-mod-jk
 
-접속포트 설정
+ServerSignature 설정
+
+    $ sudo cp /etc/apache2/apache2.conf /etc/apache2/apache2.conf.20240422
+    $ sudo nano /etc/apache2/apache2.conf
+
+--> 내용 변경
+
+    ServerSignature Off
+
+ServerTokens 설정
+
+    $ sudo cp /etc/apache2/conf-available/security.conf /etc/apache2/conf-available/security.conf.20240422
+    $ sudo nano /etc/apache2/conf-available/security.conf
+
+--> 내용 변경
+
+    ServerTokens Prod
+
+Listen Port 설정
+
+    $ sudo cp /etc/apache2/ports.conf /etc/apache2/ports.conf.20240422
+    $ sudo nano /etc/apache2/ports.conf
+
+Virtual Host 설정
+
+    $ sudo cp /etc/apache2/sites-available/000-default.conf /etc/apache2/sites-available/001-tomcat.conf
+    $ sudo nano /etc/apache2/sites-available/001-tomcat.conf
+    $ sudo a2ensite 001-tomcat
+
+SSL 설정
+
+    $ sudo cp /etc/apache2/sites-available/default-ssl.conf /etc/apache2/sites-available/001-tomcat-ssl.conf
+    $ sudo nano /etc/apache2/sites-available/001-tomcat-ssl.conf
+    $ sudo a2ensite 001-tomcat-ssl
 
 
 # Apache 2.4 설치 on CentOS 7
