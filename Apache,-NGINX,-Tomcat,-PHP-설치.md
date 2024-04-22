@@ -8,6 +8,11 @@
     $ sudo apt upgrade
     $ sudo apt -y install apache2 libapache2-mod-jk
 
+Listen Port 설정
+
+    $ sudo cp /etc/apache2/ports.conf /etc/apache2/ports.conf.20240422
+    $ sudo nano /etc/apache2/ports.conf
+
 charset.conf 설정
 
     $ sudo cp /etc/apache2/conf-available/charset.conf /etc/apache2/conf-available/charset.conf.20240422
@@ -26,11 +31,6 @@ security.conf 설정
 
     ServerTokens Prod
     ServerSignature Off
-
-Listen Port 설정
-
-    $ sudo cp /etc/apache2/ports.conf /etc/apache2/ports.conf.20240422
-    $ sudo nano /etc/apache2/ports.conf
 
 Virtual Host 설정
 
