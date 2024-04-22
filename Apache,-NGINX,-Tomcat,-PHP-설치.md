@@ -40,12 +40,14 @@ Virtual Host 설정
 
 SSL 설정
 
+    $ sudo a2enmod ssl
     $ sudo cp /etc/apache2/sites-available/default-ssl.conf /etc/apache2/sites-available/001-tomcat-ssl.conf
     $ sudo nano /etc/apache2/sites-available/001-tomcat-ssl.conf
     $ sudo a2ensite 001-tomcat-ssl
 
 workers.properties 설정
 
+    $ sudo a2enmod jk
     $ sudo cp /etc/libapache2-mod-jk/workers.properties /etc/libapache2-mod-jk/workers.properties.20240422
     $ sudo nano /etc/libapache2-mod-jk/workers.properties
 
