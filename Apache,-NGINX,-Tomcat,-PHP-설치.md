@@ -250,6 +250,7 @@ Tomcat 압축해제/이동/링크
 
 server.xml 수정 - fo
 
+    $ cp ~/tomcat_site_fo/conf/server.xml ~/tomcat_site_fo/conf/server.xml.20240423
     $ vi ~/tomcat_site_fo/conf/server.xml
 
 --> 전체 내용 변경
@@ -304,6 +305,7 @@ server.xml 수정 - fo
 
 server.xml 수정 - bo
 
+    $ cp ~/tomcat_site_bo/conf/server.xml ~/tomcat_site_bo/conf/server.xml.20240423
     $ vi ~/tomcat_site_bo/conf/server.xml
 
 --> 전체 내용 변경
