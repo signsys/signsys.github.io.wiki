@@ -1,6 +1,27 @@
 
 # CentOS 설치
 
+## Rocky Linux 9 설치
+
+sudo PATH 추가(/etc/visudoers 편집)  
+
+수정: Defaults    secure_path = /sbin:/bin:/usr/sbin:/usr/bin:/usr/local/sbin:/usr/local/bin -> **_:/usr/local/sbin:/usr/local/bin_** 추가함
+
+    $ sudo visudo
+
+ls 명령 alias 수정
+
+    $ sudo vi /etc/profile.d/colorls.sh
+
+--> 내용추가(2군데)
+
+    alias ll='ls -l' 2>/dev/null                 -->  alias ll='ls -alhF' 2>/dev/null
+    alias ll='ls -l --color=auto' 2>/dev/null  -->  alias ll='ls -alhF --color=auto' 2>/dev/null
+
+IP변경 - Rocky Linux 9
+
+    $ sudo vi /etc/NetworkManager/system-connections/ens160.nmconnection
+
 ## CentOS 7 설치  
 
 설치 중 화면이 안나오고 검은 화면만 보이는 경우  
