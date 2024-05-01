@@ -71,6 +71,17 @@ $ vi ./config/elasticsearch.yml
 network.host: 0.0.0.0                       --> 내부+외부 접속
 cluster.initial_master_nodes: [172.16.7.23] --> 오류 방지
 ~~~
+
+Xms/Xmx 변경
+
+    $ cd ~/elasticsearch-7.6.2/
+    $ vi ./config/jvm.options
+
+--> 내용 변경
+
+    -Xms1g --> -Xms4g
+    -Xmx1g --> -Xmx4g
+
 데몬으로 실행
 ~~~
 $ cd ~/elasticsearch-7.6.2/ 
