@@ -4,7 +4,7 @@
 
 설치
 
-    $ sudo dnf -y install httpd mod_ssl mod_jk policycoreutils-python-utils net-tools wget
+    $ sudo dnf -y install httpd mod_ssl mod_jk policycoreutils-python-utils wget net-tools
 
 mod_jk.conf 설정
 
