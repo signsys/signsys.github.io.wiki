@@ -4,7 +4,7 @@
 
 설치
 
-    $ sudo dnf -y install httpd mod_ssl mod_jk
+    $ sudo dnf -y install httpd mod_ssl mod_jk net-tools wget
 
 http.conf 설정
 
