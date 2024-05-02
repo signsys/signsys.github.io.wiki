@@ -8,11 +8,22 @@
 
 mod_jk.conf 설정
 
+    $ sudo cp /etc/httpd/conf.d/mod_jk.conf.sample /etc/httpd/conf.d/mod_jk.conf
+
 workers.properties 설정
+
+    $ sudo cp /etc/httpd/conf.d/workers.properties.sample /etc/httpd/conf.d/workers.properties
+    $ sudo vi /etc/httpd/conf.d/workers.properties
 
 ssl.conf 설정
 
+    $ sudo cp /etc/httpd/conf.d/ssl.conf /etc/httpd/conf.d/ssl.conf.20240502
+    $ sudo vi /etc/httpd/conf.d/ssl.conf
+
 http.conf 설정
+
+    $ sudo cp /etc/httpd/conf/httpd.conf /etc/httpd/conf/httpd.conf.20240502
+    $ sudo vi /etc/httpd/conf/httpd.conf
 
 # Apache 2.4 설치 on Ubuntu 22.04
 
