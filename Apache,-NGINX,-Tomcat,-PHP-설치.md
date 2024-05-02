@@ -25,7 +25,9 @@ http.conf 설정
     $ sudo cp /etc/httpd/conf/httpd.conf /etc/httpd/conf/httpd.conf.20240502
     $ sudo vi /etc/httpd/conf/httpd.conf
 
-SELinux 허용 포트 추가: (13)Permission denied: make_sock: could not bind to address [::]:88
+SELinux 허용 포트 추가
+
+(13)Permission denied: AH00072: make_sock: could not bind to address [::]:8989
 
     $ sudo semanage port -a -p tcp -t http_port_t 8989
     
