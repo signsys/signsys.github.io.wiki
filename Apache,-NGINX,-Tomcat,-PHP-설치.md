@@ -8,12 +8,11 @@
 
 http.conf 설정
 
-ssl.conf 설정
-
 mod_jk.conf 설정
 
 workers.properties 설정
 
+ssl.conf 설정
 
 # Apache 2.4 설치 on Ubuntu 22.04
 
