@@ -4,7 +4,7 @@
 
 설치
 
-    $ sudo dnf -y install httpd mod_ssl mod_jk net-tools wget
+    $ sudo dnf -y install httpd mod_ssl mod_jk policycoreutils-python-utils net-tools wget
 
 mod_jk.conf 설정
 
@@ -24,6 +24,11 @@ http.conf 설정
 
     $ sudo cp /etc/httpd/conf/httpd.conf /etc/httpd/conf/httpd.conf.20240502
     $ sudo vi /etc/httpd/conf/httpd.conf
+
+SELinux 허용 포트 추가: (13)Permission denied: make_sock: could not bind to address [::]:88
+
+    $ sudo semanage port -a -p tcp -t http_port_t 8989
+    
 
 # Apache 2.4 설치 on Ubuntu 22.04
 
