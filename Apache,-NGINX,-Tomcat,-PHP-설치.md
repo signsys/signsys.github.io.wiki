@@ -279,8 +279,7 @@ nginx.repo 파일 생성
 
 Tomcat 다운로드
 
-    $ sudo yum install -y net-tools
-    $ sudo yum install -y wget
+    $ sudo yum install -y net-tools wget tar
     $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.88/bin/apache-tomcat-9.0.88.tar.gz
 
 Tomcat 압축해제/이동/링크
