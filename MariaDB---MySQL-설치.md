@@ -266,8 +266,7 @@ MySQL 실행
     mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
     msyql> create database mydb;
     msyql> show databases;
-    msyql> use mysql;
-    msyql> select user, password, host from user;
+    msyql> select user, host from mysql.user;
 
 ## MySQL 8.0 RPM 설치 on CentOS 7 (X86, 64bit)
 
@@ -336,8 +335,7 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
     mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
     msyql> create database mydb;
     msyql> show databases;
-    msyql> use mysql;
-    msyql> select user, password, host from user;
+    msyql> select user, host from mysql.user;
 
 서비스
 
@@ -384,8 +382,7 @@ root 접속
     mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
     msyql> create database mydb;
     msyql> show databases;
-    msyql> use mysql;
-    msyql> select user, host from user;
+    msyql> select user, host from mysql.user;
 
 
 ***
@@ -458,8 +455,8 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
     mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
     mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
     mysql> create database mydb;
-    mysql> select user, host from user;    --> 사용자 확인
-    mysql> show databases;                 --> Database 확인
+    mysql> select user, host from mysql.user;    --> 사용자 확인
+    mysql> show databases;                       --> Database 확인
 
 서비스 --> YUM 방식과 다르다.
 
