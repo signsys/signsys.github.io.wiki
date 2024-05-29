@@ -1,5 +1,11 @@
 
-# CentOS 설치
+# Rocky Linux 설치
+
+## Rocky Linux 8 설치
+
+IP변경 - CentOS 7
+
+    $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens160
 
 ## Rocky Linux 9 설치
 
@@ -21,6 +27,8 @@ ls 명령 alias 수정
 IP변경 - Rocky Linux 9
 
     $ sudo vi /etc/NetworkManager/system-connections/ens160.nmconnection
+
+# CentOS 설치
 
 ## CentOS 7 설치  
 
