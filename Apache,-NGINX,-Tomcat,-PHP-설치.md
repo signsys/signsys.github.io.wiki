@@ -1,4 +1,4 @@
-# Apache 2.4 설치 on RHEL 9
+# Apache 2.4 설치 on Rocky Linux 9
 
 ## Apache 2.4 설치
 
