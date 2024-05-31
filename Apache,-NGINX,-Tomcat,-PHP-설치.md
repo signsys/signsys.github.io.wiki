@@ -126,7 +126,7 @@ workers.properties 설정
     $ sudo nano /etc/libapache2-mod-jk/workers.properties
 
 
-# Apache 2.4 설치 on CentOS 7
+# Apache 2.4 설치 on Rocky Linux 8/CentOS 7
 
 ## Apache 2.4 설치
 
@@ -139,11 +139,11 @@ workers.properties 설정
 
     # cd /usr/local/src/
     # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.gz
-    # wget https://downloads.apache.org/httpd/httpd-2.4.58.tar.gz
+    # wget https://downloads.apache.org/httpd/httpd-2.4.59.tar.gz
     # wget https://downloads.apache.org/apr/apr-1.7.4.tar.gz
     # wget https://downloads.apache.org/apr/apr-util-1.6.3.tar.gz
     # tar zxvf pcre2-10.42.tar.gz
-    # tar zxvf httpd-2.4.58.tar.gz
+    # tar zxvf httpd-2.4.59.tar.gz
     # tar zxvf apr-1.7.4.tar.gz
     # tar zxvf apr-util-1.6.3.tar.gz
 
@@ -167,7 +167,7 @@ pcre 설치
 
 httpd 설치
 
-    # cd /usr/local/src/httpd-2.4.58/
+    # cd /usr/local/src/httpd-2.4.59/
     # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-apr=/usr/local/src/apr-1.7.4 --with-apr-util=/usr/local/src/apr-util-1.6.3
     # make && make install
 
