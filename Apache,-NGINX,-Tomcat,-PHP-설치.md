@@ -7,7 +7,7 @@
 설치
 
     $ sudo dnf -y install wget tar net-tools
-    $ sudo dnf -y install httpd-devel make gcc gcc-c++ redhat-rpm-config
+    $ sudo dnf -y install httpd-devel mod_ssl make gcc gcc-c++ redhat-rpm-config
 
 ## Tomcat Connector 설치
 
@@ -24,6 +24,10 @@
     $ make
     $ sudo make install
     $ ll /etc/httpd/modules/mod_jk.so
+
+## 설정
+
+Rocky Linux 9 참조
 
 # Apache 2.4 설치 on Rocky Linux 9
 
