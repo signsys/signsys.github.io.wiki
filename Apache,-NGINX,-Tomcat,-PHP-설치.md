@@ -1,3 +1,31 @@
+# Apache 2.4 설치 on Rocky Linux 8
+
+참고: https://foxydog.tistory.com/80
+
+## Apache 2.4 설치
+
+설치
+
+    $ sudo dnf -y install wget tar net-tools
+    $ sudo dnf -y install httpd-devel make gcc gcc-c++ redhat-rpm-config
+
+## Tomcat Connector 설치
+
+다운로드: https://tomcat.apache.org/download-connectors.cgi
+
+다운로드, 컴파일, 설치
+
+    $ mkdir ~/Downloads
+    $ cd ~/Downloads/
+    $ wget https://mirror.navercorp.com/apache/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.49-src.tar.gz
+    $ tar zxvf tomcat-connectors-1.2.49-src.tar.gz
+    $ cd ~/Downloads/tomcat-connectors-1.2.49-src/native/
+    $ ./configure --with-apxs=/usr/bin/apxs
+    $ make
+    $ make install
+    $ ll /etc/httpd/modules/mod_jk.so
+
+
 # Apache 2.4 설치 on Rocky Linux 9
 
 ## Apache 2.4 설치
