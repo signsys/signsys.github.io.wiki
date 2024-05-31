@@ -95,7 +95,7 @@ workers.properties 설정
     $ sudo nano /etc/libapache2-mod-jk/workers.properties
 
 
-# Apache 2.4 설치 on Rocky Linux 8/CentOS 7
+# Apache 2.4 설치 on Rocky Linux 8 or CentOS 7
 
 ## Apache 2.4 설치
 
