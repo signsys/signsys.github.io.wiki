@@ -22,9 +22,8 @@
     $ cd ~/Downloads/tomcat-connectors-1.2.49-src/native/
     $ ./configure --with-apxs=/usr/bin/apxs
     $ make
-    $ make install
+    $ sudo make install
     $ ll /etc/httpd/modules/mod_jk.so
-
 
 # Apache 2.4 설치 on Rocky Linux 9
 
