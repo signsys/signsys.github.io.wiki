@@ -207,7 +207,7 @@ Ubuntu Server 설치
 
 ls 명령 alias 수정
 
-    $ vi ~/
+    $ vi ~/.bash.rc
 
 --> 내용추가(2군데)
 
