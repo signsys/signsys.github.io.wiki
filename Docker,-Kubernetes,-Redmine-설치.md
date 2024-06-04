@@ -510,9 +510,9 @@ docker-compose.yml 작성
     services:
 
          redmine:
+              container_name: redmine
               image: redmine:5.1
               restart: always
-              container_name: redmine
               volumes:
                    - ./redmine/files:/usr/src/redmine/files
                    - ./redmine/plugins:/usr/src/redmine/plugins
@@ -527,9 +527,9 @@ docker-compose.yml 작성
                    REDMINE_SECRET_KEY_BASE: supersecretkey
 
          db:
+              container_name: db
               image: mysql:8.0
               restart: always
-              container_name: db
               ports:
                    - 3306:3306
               environment:
