@@ -1,5 +1,7 @@
 # Anaconda 설치
 
+## Anaconda 설치 on CentOS 7, Rocky Linux 8/9
+
 참고: https://docs.anaconda.com/anaconda/install/linux/#  
 
 Anaconda Installer 다운로드: https://repo.anaconda.com/archive/
