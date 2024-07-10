@@ -109,10 +109,12 @@ NAS 자동 마운트(KT cloud NAS)
 
     //nas-ip/Share /mnt/nas_backup    cifs    defaults,username=nasid,pass=naspwd,rw,file_mode=0777,dir_mode=0777,sec=ntlm,iocharset=utf8  0 0
 
+하드디스크 추가
 
-하드디스크 추가  
-https://cipleme.tistory.com/3  
+https://dong-it-engineer.tistory.com/15
+
 https://ossian.tistory.com/44  
+
 https://linuxhint.com/install_lvm_centos7/  
 
     # yum install -y lvm2
