@@ -37,7 +37,7 @@ HTTPS 설정
     sudo cp /usr/lib/systemd/system/jenkins.service /usr/lib/systemd/system/jenkins.service.20240716
     sudo vi /usr/lib/systemd/system/jenkins.service
 
--> 내용변경
+-> 내용 변경
 
     #Environment="JENKINS_PORT=9090"
     Environment="JENKINS_HTTPS_PORT=8443"
