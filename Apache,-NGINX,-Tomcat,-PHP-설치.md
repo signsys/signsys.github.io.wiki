@@ -1,3 +1,82 @@
+# nginx 설치
+
+## nginx 설치 on Ubuntu (안정화 버전)
+
+참조: https://nginx.org/en/linux_packages.html#Ubuntu
+
+사전설치
+
+    sudo apt -y install curl gnupg2 ca-certificates lsb-release ubuntu-keyring
+
+nginx signing key 설치
+
+    curl https://nginx.org/keys/nginx_signing.key | gpg --dearmor | sudo tee /usr/share/keyrings/nginx-archive-keyring.gpg >/dev/null
+    gpg --dry-run --quiet --no-keyring --import --import-options import-show /usr/share/keyrings/nginx-archive-keyring.gpg
+
+nginx용 apt repository 설정(안정화 버전)
+
+    echo "deb [signed-by=/usr/share/keyrings/nginx-archive-keyring.gpg] http://nginx.org/packages/ubuntu `lsb_release -cs` nginx" | sudo tee /etc/apt/sources.list.d/nginx.list
+    echo -e "Package: *\nPin: origin nginx.org\nPin: release o=nginx\nPin-Priority: 900\n" | sudo tee /etc/apt/preferences.d/99nginx
+
+설치
+
+    sudo apt update
+    sudo apt -y install nginx
+    sudo systemctl enable nginx
+    sudo systemctl start nginx
+    sudo systemctl status nginx
+
+## nginx 설치 on RHEL
+
+참고: https://nginx.org/en/linux_packages.html#RHEL
+
+참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
+
+nginx.repo 파일 생성
+
+    $ sudo yum install -y yum-utils
+    $ sudo touch /etc/yum.repos.d/nginx.repo
+    $ sudo vi /etc/yum.repos.d/nginx.repo
+
+--> 내용추가
+
+    [nginx-stable]
+    name=nginx stable repo
+    baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
+    gpgcheck=1
+    enabled=1
+    gpgkey=https://nginx.org/keys/nginx_signing.key
+    module_hotfixes=true
+
+    [nginx-mainline]
+    name=nginx mainline repo
+    baseurl=http://nginx.org/packages/mainline/centos/$releasever/$basearch/
+    gpgcheck=1
+    enabled=0
+    gpgkey=https://nginx.org/keys/nginx_signing.key
+    module_hotfixes=true
+
+설치
+
+    $ sudo yum install -y nginx
+    $ sudo systemctl start nginx
+    $ sudo systemctl enable nginx
+    $ curl http://localhost
+
+에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
+
+    $ sudo chown -R nginx:nginx /var/cache/nginx
+
+에러: nginx에서 특정포트 (예를 들어 8989) 포트를 신규로 추가할때 13: Permission denied
+
+    $ sudo semanage port -a -t http_port_t -p tcp 8989
+
+에러: 502 Bad Gateway
+
+    $ sudo setsebool -P httpd_can_network_connect true
+
+***
+
 # Apache 2.4 설치 on Rocky Linux 9
 
 ## Apache 2.4 설치
@@ -208,56 +287,6 @@ httpd 재기동
 # make
 # make install
 ~~~
-
-***
-# NGINX 1.22 설치 on CentOS 7 (최신버전)
-
-참고: https://nginx.org/en/linux_packages.html#RHEL-CentOS
-
-참고: https://docs.mattermost.com/install/install-rhel-7.html#installing-nginx-server  
-
-nginx.repo 파일 생성
-
-    $ sudo yum install -y yum-utils
-    $ sudo touch /etc/yum.repos.d/nginx.repo
-    $ sudo vi /etc/yum.repos.d/nginx.repo
-
---> 내용추가
-
-    [nginx-stable]
-    name=nginx stable repo
-    baseurl=http://nginx.org/packages/centos/$releasever/$basearch/
-    gpgcheck=1
-    enabled=1
-    gpgkey=https://nginx.org/keys/nginx_signing.key
-    module_hotfixes=true
-
-    [nginx-mainline]
-    name=nginx mainline repo
-    baseurl=http://nginx.org/packages/mainline/centos/$releasever/$basearch/
-    gpgcheck=1
-    enabled=0
-    gpgkey=https://nginx.org/keys/nginx_signing.key
-    module_hotfixes=true
-
-설치
-
-    $ sudo yum install -y nginx
-    $ sudo systemctl start nginx
-    $ sudo systemctl enable nginx
-    $ curl http://localhost
-
-에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
-
-    $ sudo chown -R nginx:nginx /var/cache/nginx
-
-에러: nginx에서 특정포트 (예를 들어 8989) 포트를 신규로 추가할때 13: Permission denied
-
-    $ sudo semanage port -a -t http_port_t -p tcp 8989
-
-에러: 502 Bad Gateway
-
-    $ sudo setsebool -P httpd_can_network_connect true
 
 
 ***
