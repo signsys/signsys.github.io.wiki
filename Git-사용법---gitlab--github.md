@@ -36,6 +36,12 @@ git과 gitlab-runner 설치
     curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
     sudo apt -y install gitlab-runner
 
+git 비번 저장
+
+    sudo -u gitlab-runner git init
+    sudo -u gitlab-runner git config --global user.name "Your Name"
+    sudo -u gitlab-runner git config --global user.email "your.email@example.com"
+
 ## gitlab-runner 설치 (Manual)
 
 참조: https://docs.gitlab.com/runner/install/linux-manually.html
