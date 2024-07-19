@@ -26,7 +26,7 @@ git 갱신
 
 # gitlab-runner 설치
 
-## gitlab-runner 설치 (Ubuntu Repository)
+## gitlab-runner 설치 on Ubuntu
 
 참조: https://docs.gitlab.com/runner/install/linux-repository.html
 
