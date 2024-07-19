@@ -36,15 +36,6 @@ git과 gitlab-runner 설치
     curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
     sudo apt -y install gitlab-runner
 
-gitlab-ci-multi-runner.service 설정
-
-    vi /etc/systemd/system/gitlab-ci-multi-runner.service
-
-재시작
-
-    sudo systemctl daemon-reload
-    sudo systemctl restart gitlab-runner.service
-
 ## gitlab-runner 설치 (Manual)
 
 참조: https://docs.gitlab.com/runner/install/linux-manually.html
