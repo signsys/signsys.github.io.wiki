@@ -41,6 +41,7 @@ git 비번 저장
     sudo -u gitlab-runner git init
     sudo -u gitlab-runner git config --global user.name "Your Name"
     sudo -u gitlab-runner git config --global user.email "your.email@example.com"
+    sudo -u gitlab-runner git config --global credential.helper store
 
 ## gitlab-runner 설치 (Manual)
 
