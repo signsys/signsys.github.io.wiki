@@ -73,6 +73,12 @@ directory 및 user 변경
     변경 후:
     ExecStart=/usr/bin/gitlab-runner "run" "--working-directory" "/home/username/gitlab-runner" "--config" "/etc/gitlab-runner/config.toml" "--service" "gitlab-runner" "--user" "username"
 
+시작/종료/상태
+
+    sudo gitlab-runner start
+    sudo gitlab-runner stop
+    sudo gitlab-runner status
+
 ## gitlab-runner 설치 (Manual)
 
 참조: https://docs.gitlab.com/runner/install/linux-manually.html
