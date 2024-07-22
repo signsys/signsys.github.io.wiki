@@ -1,13 +1,26 @@
 # Git 사용법
 
-## Git 설치 on CentOS 7
+## Git 설치 on Ubuntu
 
 참고: https://git-scm.com/download/linux
 
 설치
 
+    sudo apt -y install git
+
+## Git 설치 on RHEL
+
+https://bluemir7.tistory.com/142
+
+삭제
+
+    sudo yum -y remove git
+    sudo yum -y remove git-*
+
+설치
+
     $ sudo yum install http://opensource.wandisco.com/centos/7/git/x86_64/wandisco-git-release-7-1.noarch.rpm
-    $ sudo yum install -y git
+    $ sudo yum -y install git
 
 ## Git 사용법
 
