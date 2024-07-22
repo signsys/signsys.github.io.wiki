@@ -61,9 +61,11 @@ git과 gitlab-runner 설치
     curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
     sudo apt -y install gitlab-runner
 
-gitlab-runner를 그룹에 추가
+gitlab-runner를 sudo 그룹에 추가
 
-    sudo usermod -aG groupname gitlab-runner
+    sudo usermod -aG sudo gitlab-runner
+    sudo passwd gitlab-runner
+    su - gitlab-runner
 
 git 비번 저장
 
