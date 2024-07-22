@@ -50,12 +50,16 @@ git과 gitlab-runner 설치
     curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
     sudo apt -y install gitlab-runner
 
-git 비번 저장
+directory 및 user 변경
 
-    sudo -u gitlab-runner git init
-    sudo -u gitlab-runner git config --global user.name "Your Name"
-    sudo -u gitlab-runner git config --global user.email "your.email@example.com"
-    sudo -u gitlab-runner git config --global credential.helper store
+    sudo vi /etc/systemd/system/gitlab-runner.service
+
+--> 내용 변경
+
+    변경 전:
+    ExecStart=/usr/bin/gitlab-runner "run" "--working-directory" "/home/gitlab-runner" "--config" "/etc/gitlab-runner/config.toml" "--service" "gitlab-runner" "--user" "gitlab-runner"
+    변경 후:
+    ExecStart=/usr/bin/gitlab-runner "run" "--working-directory" "/home/username/gitlab-runner" "--config" "/etc/gitlab-runner/config.toml" "--service" "gitlab-runner" "--user" "username"
 
 ## gitlab-runner 설치 (Manual)
 
