@@ -63,6 +63,7 @@ git과 gitlab-runner 설치
 
 directory 및 user 변경
 
+    mkdir ~/gitlab-runner
     sudo vi /etc/systemd/system/gitlab-runner.service
 
 --> 내용 변경
