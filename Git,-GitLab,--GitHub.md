@@ -63,30 +63,17 @@ git과 gitlab-runner 설치
 
 gitlab-runner를 sudo 그룹에 추가
 
+    sudo chown -R gitlab-runner:gitlab-runner /var/www/html/
     sudo usermod -aG sudo gitlab-runner
     sudo passwd gitlab-runner
     su - gitlab-runner
 
 git 비번 저장
 
-    cd ~
-    git init
+
     git config --global user.name "Your Name"
     git config --global user.email "your.email@example.com"
     git config --global credential.helper store
-    git config --system --add safe.directory '*'
-
-directory 및 user 변경
-
-    mkdir ~/gitlab-runner
-    sudo vi /etc/systemd/system/gitlab-runner.service
-
---> 내용 변경
-
-    변경 전:
-    ExecStart=/usr/bin/gitlab-runner "run" "--working-directory" "/home/gitlab-runner" "--config" "/etc/gitlab-runner/config.toml" "--service" "gitlab-runner" "--user" "gitlab-runner"
-    변경 후:
-    ExecStart=/usr/bin/gitlab-runner "run" "--working-directory" "/home/username/gitlab-runner" "--config" "/etc/gitlab-runner/config.toml" "--service" "gitlab-runner" "--user" "username"
 
 시작/종료/상태
 
