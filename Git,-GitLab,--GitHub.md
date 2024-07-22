@@ -60,6 +60,16 @@ git과 gitlab-runner 설치
     sudo apt -y install git
     curl -L "https://packages.gitlab.com/install/repositories/runner/gitlab-runner/script.deb.sh" | sudo bash
     sudo apt -y install gitlab-runner
+    sudo usermod -aG groupname usernaem
+
+git 비번 저장
+
+    cd ~
+    git init
+    git config --global user.name "Your Name"
+    git config --global user.email "your.email@example.com"
+    git config --global credential.helper store
+    git config --system --add safe.directory '*'
 
 directory 및 user 변경
 
