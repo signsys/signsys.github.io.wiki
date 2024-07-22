@@ -11,7 +11,7 @@
 
 ## Git 사용법
 
-참고: https://opentutorials.org/course/3841/22831
+참고: https://opentutorials.org/course/3838
 
 GitCMD 실행 및 git 복제  
 
@@ -33,8 +33,6 @@ git 비번 저장
     git config --global user.name "Your Name"
     git config --global user.email "your.email@example.com"
     git config --global credential.helper store
-
-참고: https://opentutorials.org/course/3841/22831
 
 ***
 
