@@ -3,7 +3,7 @@
 
 ## Rocky Linux 8 설치
 
-IP변경 - CentOS 7
+IP변경 - Rocky Linux 8
 
     $ sudo vi /etc/sysconfig/network-scripts/ifcfg-ens160
 
