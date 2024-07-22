@@ -215,6 +215,12 @@ ls 명령 alias 수정
 
     alias ll='ls -alF' -->  alias ll='ls -alhF'
 
+user 추가 / sudo group에 추가
+
+    $ sudo adduser username
+    $ sudo usermod -aG sudo username
+    $ sudo grep /bin/bash /etc/passwd | cut -f1 -d:
+
 NAS 마운트
 
     $ sudo apt-get install -y cifs-utils
