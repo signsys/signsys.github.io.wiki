@@ -1,11 +1,17 @@
 # Git 사용법
 
-최신 버전 설치 on CentOS 7
+## Git 설치 on CentOS 7
+
+참고: https://git-scm.com/download/linux
+
+설치
 
     $ sudo yum install http://opensource.wandisco.com/centos/7/git/x86_64/wandisco-git-release-7-1.noarch.rpm
     $ sudo yum install -y git
 
-윈도우용 git 다운로드 후 설치: https://git-scm.com/  
+## Git 사용법
+
+참고: https://opentutorials.org/course/3841/22831
 
 GitCMD 실행 및 git 복제  
 
@@ -19,6 +25,14 @@ git 갱신
     > cd \pub\kisdi
     > git pull
     --> 아이디/비번 입력
+
+git 비번 저장
+
+    cd ~
+    git init
+    git config --global user.name "Your Name"
+    git config --global user.email "your.email@example.com"
+    git config --global credential.helper store
 
 참고: https://opentutorials.org/course/3841/22831
 
