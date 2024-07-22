@@ -74,10 +74,6 @@ git 비번 저장
     git config --global user.email "your.email@example.com"
     git config --global credential.helper store
 
-fatal: Authentication failed for 에러 처리 -> URL 오류 수정
-
-    vi ~/.git-credentials
-
 시작/종료/상태
 
     sudo gitlab-runner start
