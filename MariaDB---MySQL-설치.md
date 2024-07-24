@@ -189,30 +189,37 @@ systemd 등록 및 실행
 ***
 # MySQL 설치
 
-## MySQL 8 on CentOS 7 (Yum Repository 방식)
+## MySQL 8.0 on Rocky Linux 8 (Yum Repository 방식)
 
 참고: https://dev.mysql.com/doc/refman/8.0/en/linux-installation-yum-repo.html
 
 Yum Repository 다운로드: https://dev.mysql.com/downloads/repo/yum/
 
-MySQL Yum Repository 추가
+Yum Repository 추가
 
-    $ sudo yum install -y wget
-    $ sudo yum install -y yum-utils
+    $ sudo yum install -y wget yum-utils
     $ mkdir ~/Downloads
     $ cd ~/Downloads
-    $ wget https://repo.mysql.com//mysql80-community-release-el7-7.noarch.rpm
-    $ sudo yum install -y mysql80-community-release-el7-7.noarch.rpm
-    $ sudo yum repolist enabled | grep "mysql.*-community.*"
-    $ sudo yum update -y
+    $ wget https://repo.mysql.com//mysql84-community-release-el8-1.noarch.rpm
+    $ sudo dnf -y install mysql84-community-release-el8-1.noarch.rpm
+    $ sudo dnf repolist all | grep mysql
+    
+버전 선택(dnf): 8.4 -> 8.0
 
-Release Series 선택 --> mysql80-community/x86_64
+    $ sudo dnf repolist enabled | grep mysql
+    $ sudo dnf config-manager --disable mysql-8.4-lts-community
+    $ sudo dnf config-manager --disable mysql-tools-8.4-lts-community
+    $ sudo dnf config-manager --enable mysql80-community
+    $ sudo dnf config-manager --enable mysql-tools-community
+    $ sudo dnf repolist enabled | grep mysql
 
-    $ sudo yum repolist all | grep mysql
+Disabling the Default MySQL Module(RHEL 8)
 
-MySQL 설치
+    $ sudo dnf module disable mysql
 
-    $ sudo yum install -y mysql-community-server
+설치
+
+    $ sudo dnf -y install mysql-community-server
 
 MySQL 데이터 디렉토리 삭제/생성
 
@@ -268,7 +275,89 @@ MySQL 실행
     msyql> show databases;
     msyql> select user, host from mysql.user;
 
-## MySQL 8.0 RPM 설치 on CentOS 7 (X86, 64bit)
+## MySQL 8.0 on CentOS 7 (Yum Repository 방식)
+
+참고: https://dev.mysql.com/doc/refman/8.0/en/linux-installation-yum-repo.html
+
+Yum Repository 다운로드: https://dev.mysql.com/downloads/repo/yum/
+
+MySQL Yum Repository 추가
+
+    $ sudo yum install -y wget
+    $ sudo yum install -y yum-utils
+    $ mkdir ~/Downloads
+    $ cd ~/Downloads
+    $ wget https://dev.mysql.com/get/mysql84-community-release-el7-1.noarch.rpm
+    $ sudo yum -y install mysql84-community-release-el7-1.noarch.rpm
+
+버전 선택(yum): 8.4 -> 8.0
+
+    $ sudo yum repolist enabled | grep mysql
+    $ sudo yum-config-manager --disable mysql-8.4-lts-community
+    $ sudo yum-config-manager --disable mysql-tools-8.4-lts-community
+    $ sudo yum-config-manager --enable mysql80-community
+    $ sudo yum-config-manager --enable mysql-tools-community
+    $ sudo yum repolist enabled | grep mysql
+
+MySQL 설치
+
+    $ sudo yum -y install mysql-community-server
+
+MySQL 데이터 디렉토리 삭제/생성
+
+    $ sudo ls -alh /var/lib/mysql/    --> 디렉토리에 파일이 있으면 아래 명령 실행
+    $ sudo rm -rf /var/lib/mysql
+    $ sudo mkdir /var/lib/mysql
+    $ sudo chown mysql:mysql /var/lib/mysql
+    $ sudo chmod 700 /var/lib/mysql
+
+UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/2015/07/21/mysql-utf8mb4/
+
+    $ sudo vi /etc/my.cnf
+
+-> 내용 추가
+
+    [client]
+    default-character-set = utf8mb4
+
+    [mysql]
+    default-character-set = utf8mb4
+
+    [mysqld]
+    character-set-client-handshake = FALSE
+    character-set-server = utf8mb4
+    collation-server = utf8mb4_unicode_ci
+    lower_case_table_names = 1
+    innodb_buffer_pool_size = 512M
+
+MySQL 실행
+
+    $ sudo systemctl start mysqld
+    $ sudo systemctl status mysqld
+
+보안설정 -> 참조: https://dejavuqa.tistory.com/349
+
+    $ sudo grep 'temporary password' /var/log/mysqld.log  --> 패스워드 확인
+    $ sudo mysql_secure_installation
+
+설정 확인
+
+    $ sudo systemctl restart mysqld
+    $ sudo systemctl status mysqld
+    $ mysql -u root -p
+    
+    mysql> show variables like 'c%';
+    mysql> show variables like 'lower_case_table_names';
+
+사용자 추가 / 권한부여 / DB 생성
+
+    mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    msyql> create database mydb;
+    msyql> show databases;
+    msyql> select user, host from mysql.user;
+
+## MySQL 8.0 RPM 설치 on CentOS 7
 
 참고: https://dev.mysql.com/doc/refman/8.0/en/linux-installation-rpm.html  
   
