@@ -235,12 +235,6 @@ UTF8MB4 및 대소문자 설정 -> 참조: https://yookeun.github.io/database/20
 
 -> 내용 추가
 
-    [client]
-    default-character-set = utf8mb4
-
-    [mysql]
-    default-character-set = utf8mb4
-
     [mysqld]
     character-set-client-handshake = FALSE
     character-set-server = utf8mb4
