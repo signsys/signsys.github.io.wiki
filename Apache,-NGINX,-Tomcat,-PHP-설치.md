@@ -77,52 +77,9 @@ nginx.repo 파일 생성
 
 ***
 
-# Apache 2.4 설치 on Rocky Linux 9
+# Apache 2.4 설치
 
-## Apache 2.4 설치
-
-설치
-
-    $ sudo dnf -y install wget tar net-tools
-    $ sudo dnf -y install httpd mod_ssl mod_jk policycoreutils-python-utils
-
-mod_jk.conf 설정
-
-    $ sudo cp /etc/httpd/conf.d/mod_jk.conf.sample /etc/httpd/conf.d/mod_jk.conf
-
-workers.properties 설정
-
-    $ sudo cp /etc/httpd/conf.d/workers.properties.sample /etc/httpd/conf.d/workers.properties
-    $ sudo vi /etc/httpd/conf.d/workers.properties
-
-ssl.conf 설정
-
-    $ sudo cp /etc/httpd/conf.d/ssl.conf /etc/httpd/conf.d/ssl.conf.20240502
-    $ sudo vi /etc/httpd/conf.d/ssl.conf
-
-http.conf 설정
-
-    $ sudo cp /etc/httpd/conf/httpd.conf /etc/httpd/conf/httpd.conf.20240502
-    $ sudo vi /etc/httpd/conf/httpd.conf
-
-SELinux 허용 포트 추가
-
-(13)Permission denied: AH00072: make_sock: could not bind to address [::]:8989
-
-    $ sudo semanage port -a -p tcp -t http_port_t 8989
-
-Tomcat Connector 연결 권한
-
-    $ sudo chcon -u system_u -r object_r -t httpd_modules_t /etc/httpd/modules/mod_jk.so
-
-SELinux 설정
-
-    $ sudo setsebool -P httpd_can_network_connect=1
-    
-
-# Apache 2.4 설치 on Ubuntu 22.04
-
-## Apache 2.4 설치
+## Apache 2.4 설치 on Ubuntu 22.04
 
 설치
 
@@ -174,9 +131,48 @@ workers.properties 설정
     $ sudo nano /etc/libapache2-mod-jk/workers.properties
 
 
-# Apache 2.4 설치 on Rocky Linux 8 or CentOS 7
+## Apache 2.4 설치 on Rocky Linux 9
 
-## Apache 2.4 설치
+설치
+
+    $ sudo dnf -y install wget tar net-tools
+    $ sudo dnf -y install httpd mod_ssl mod_jk policycoreutils-python-utils
+
+mod_jk.conf 설정
+
+    $ sudo cp /etc/httpd/conf.d/mod_jk.conf.sample /etc/httpd/conf.d/mod_jk.conf
+
+workers.properties 설정
+
+    $ sudo cp /etc/httpd/conf.d/workers.properties.sample /etc/httpd/conf.d/workers.properties
+    $ sudo vi /etc/httpd/conf.d/workers.properties
+
+ssl.conf 설정
+
+    $ sudo cp /etc/httpd/conf.d/ssl.conf /etc/httpd/conf.d/ssl.conf.20240502
+    $ sudo vi /etc/httpd/conf.d/ssl.conf
+
+http.conf 설정
+
+    $ sudo cp /etc/httpd/conf/httpd.conf /etc/httpd/conf/httpd.conf.20240502
+    $ sudo vi /etc/httpd/conf/httpd.conf
+
+SELinux 허용 포트 추가
+
+(13)Permission denied: AH00072: make_sock: could not bind to address [::]:8989
+
+    $ sudo semanage port -a -p tcp -t http_port_t 8989
+
+Tomcat Connector 연결 권한
+
+    $ sudo chcon -u system_u -r object_r -t httpd_modules_t /etc/httpd/modules/mod_jk.so
+
+SELinux 설정
+
+    $ sudo setsebool -P httpd_can_network_connect=1
+
+
+## Apache 2.4 설치 on Rocky Linux 8 or CentOS 7
 
 사전설치
 
