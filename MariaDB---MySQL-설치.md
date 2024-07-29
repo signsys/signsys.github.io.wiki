@@ -261,13 +261,16 @@ MySQL 실행
     mysql> show variables like 'c%';
     mysql> show variables like 'lower_case_table_names';
 
-사용자 추가 / 권한부여 / DB 생성
+사용자 추가 / 권한부여
 
     mysql> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
     mysql> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    msyql> select user, host from mysql.user;
+
+DB 생성
+
     msyql> create database mydb;
     msyql> show databases;
-    msyql> select user, host from mysql.user;
 
 ## MySQL 8.0 on CentOS 7 (Yum Repository 방식)
 
