@@ -176,18 +176,18 @@ SELinux 설정
 
 사전설치
 
-    # yum install -y wget
-    # yum install -y gcc make gcc-c++ pcre-devel expat-devel openssl-devel
+    # yum -y install wget net-tools
+    # yum -y install gcc make gcc-c++ pcre-devel expat-devel openssl-devel
 
 다운로드 및 압축풀기
 
     # cd /usr/local/src/
-    # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.42/pcre2-10.42.tar.gz
-    # wget https://downloads.apache.org/httpd/httpd-2.4.59.tar.gz
+    # wget https://github.com/PCRE2Project/pcre2/releases/download/pcre2-10.44/pcre2-10.44.tar.gz
+    # wget https://downloads.apache.org/httpd/httpd-2.4.62.tar.gz
     # wget https://downloads.apache.org/apr/apr-1.7.4.tar.gz
     # wget https://downloads.apache.org/apr/apr-util-1.6.3.tar.gz
-    # tar zxvf pcre2-10.42.tar.gz
-    # tar zxvf httpd-2.4.59.tar.gz
+    # tar zxvf pcre2-10.44.tar.gz
+    # tar zxvf httpd-2.4.62.tar.gz
     # tar zxvf apr-1.7.4.tar.gz
     # tar zxvf apr-util-1.6.3.tar.gz
 
@@ -205,13 +205,13 @@ apr-util 설치
 
 pcre 설치
 
-    # cd /usr/local/src/pcre2-10.42/
+    # cd /usr/local/src/pcre2-10.44/
     # ./configure --prefix=/usr/local/src/apr-util-1.6.3 --with-apr=/usr/local/src/apr-1.7.4
     # make && make install
 
 httpd 설치
 
-    # cd /usr/local/src/httpd-2.4.59/
+    # cd /usr/local/src/httpd-2.4.62/
     # ./configure --prefix=/usr/local/apache2 --enable-mods-shared=all --enable-so --enable-rewrite --enable-proxy --enable-proxy-ajp --enable-proxy-balaner --enable-proxy-http --enable-proxy-connect --enable-ssl --with-apr=/usr/local/src/apr-1.7.4 --with-apr-util=/usr/local/src/apr-util-1.6.3
     # make && make install
 
@@ -259,40 +259,61 @@ httpd 재기동
 
     # systemctl restart httpd
 
-.  
-
 ## Tomcat Connector 설치
 
-참고: https://tomcat.apache.org/connectors-doc/  
-참고: https://bamdule.tistory.com/130  
-~~~
-# yum install -y autoconf
-# yum install -y libtool
-# yum install -y perl
-# vi /usr/local/apache2/bin/apxs
---> 경로변경 전 #!/replace/with/path/to/perl/interpreter -w
---> 경로변경 후 #!/usr/bin/perl -w
-~~~
-~~~
-# cd /usr/local/src/
-# wget https://mirror.navercorp.com/apache/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.49-src.tar.gz
-# tar zxvf tomcat-connectors-1.2.49-src.tar.gz
-# cd /usr/local/src/tomcat-connectors-1.2.49-src/native
-# ./buildconf.sh
-# ./configure --with-apxs=/usr/local/apache2/bin/apxs
-# make
-# make install
-~~~
+참고: https://tomcat.apache.org/connectors-doc/
 
+참고: https://bamdule.tistory.com/130  
+
+
+사전설치
+
+    # yum install -y autoconf libtool perl
+    # vi /usr/local/apache2/bin/apxs
+
+-->내용변경
+
+    경로변경 전 #!/replace/with/path/to/perl/interpreter -w
+    경로변경 후 #!/usr/bin/perl -w
+
+다운로드
+
+    # cd /usr/local/src/
+    # wget https://mirror.navercorp.com/apache/tomcat/tomcat-connectors/jk/tomcat-connectors-1.2.49-src.tar.gz
+    # tar zxvf tomcat-connectors-1.2.49-src.tar.gz
+
+설치
+
+    # cd /usr/local/src/tomcat-connectors-1.2.49-src/native
+    # ./buildconf.sh
+    # ./configure --with-apxs=/usr/local/apache2/bin/apxs
+    # make && make install
 
 ***
+
 # Tomcat 9.0 설치 on CentOS 7
 
 ## 개별 설치
 
 다운로드: https://tomcat.apache.org/download-90.cgi  
+
 선행작업: [OpenJDK 1.8 설치](https://github.com/signsys/signsys.github.io/wiki/JDK-%EC%84%A4%EC%B9%98#openjdk-%EC%84%A4%EC%B9%98-on-centos-7)  
-.  
+
+OpenJDK 설치
+
+    $ sudo yum -y install java-1.8.0-openjdk-devel.x86_64
+
+JAVA_HOME 설정
+
+    $ sudo vi /etc/profile
+
+--> 내용추가
+
+    export JAVA_HOME=$(readlink -f /usr/bin/javac | sed "s:/bin/javac::")
+
+환경변수 적용
+
+    $ source /etc/profile
 
 방화벽 포트 오픈
 
@@ -306,18 +327,19 @@ httpd 재기동
 Tomcat 다운로드
 
     $ sudo yum install -y net-tools wget tar
-    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.88/bin/apache-tomcat-9.0.88.tar.gz
+    $ cd ~
+    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.91/bin/apache-tomcat-9.0.91.tar.gz
 
 Tomcat 압축해제/이동/링크
 
-    $ tar zxvf apache-tomcat-9.0.88.tar.gz
-    $ mv apache-tomcat-9.0.88 tomcat_site_fo
-    $ tar zxvf apache-tomcat-9.0.88.tar.gz
-    $ mv apache-tomcat-9.0.88 tomcat_site_bo
+    $ tar zxvf apache-tomcat-9.0.92.tar.gz
+    $ mv apache-tomcat-9.0.92 tomcat_site_fo
+    $ tar zxvf apache-tomcat-9.0.92.tar.gz
+    $ mv apache-tomcat-9.0.92 tomcat_site_bo
 
 server.xml 수정 - fo
 
-    $ cp ~/tomcat_site_fo/conf/server.xml ~/tomcat_site_fo/conf/server.xml.20240423
+    $ cp ~/tomcat_site_fo/conf/server.xml ~/tomcat_site_fo/conf/server.xml.20240729
     $ vi ~/tomcat_site_fo/conf/server.xml
 
 --> 전체 내용 변경
@@ -419,8 +441,6 @@ server.xml 수정 - bo
                    prefix="localhost_access_log" suffix=".txt"
                    pattern="%h %l %u %t &quot;%r&quot; %s %b" />
                    
-            <Context docBase="cms" path="/cms" reloadable="true" />
-
           </Host>
         </Engine>
       </Service>
