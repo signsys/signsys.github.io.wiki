@@ -35,17 +35,17 @@ SSH key 생성/전송
 
 -> 내용 추가
 
-    [work]
+    [web]
     172.16.0.98
     172.16.0.99
 
 인벤토리 서버 확인
 
-    $ ansible work -m ping
+    $ ansible web -u root -m ping
 
 셧다운
 
-    $ ansible work -u root -m command -a "shutdown -P now"
+    $ ansible web -u root -m command -a "shutdown -P now"
 
 
     
