@@ -1,4 +1,17 @@
-# Ansible 설치 on RHEL
+# Ansible 설치
+
+## Ansible 설치 on Ubuntu
+
+참고: https://docs.ansible.com/ansible/latest/installation_guide/installation_distros.html#installing-ansible-on-ubuntu
+
+설치
+
+    $ sudo apt update
+    $ sudo apt -y install software-properties-common
+    $ sudo add-apt-repository --yes --update ppa:ansible/ansible
+    $ sudo apt -y install ansible
+
+## Ansible 설치 on CentOS7
 
 참고: https://kim-dragon.tistory.com/53
 
@@ -7,6 +20,8 @@
     sudo yum install -y epel-release
     sudo yum update -y
     sudo yum install -y ansible
+
+# Ansible 사용법
 
 SSH key 생성/전송
 
