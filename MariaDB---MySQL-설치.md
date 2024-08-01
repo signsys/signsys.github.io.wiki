@@ -1,5 +1,78 @@
 # MariaDB 설치
 
+## MariaDB 10.11 설치 on RHEL 8 (Yum Repository 방식)
+
+참고: https://mariadb.org/download/?t=repo-config&d=Red+Hat+Enterprise+Linux+8&v=10.11&r_m=blendbyte
+
+MariaDB repository 작성
+
+    $ sudo vi /etc/yum.repos.d/MariaDB.repo
+
+--> 내용
+
+    # MariaDB 10.11 RedHatEnterpriseLinux repository list - created 2024-08-01 23:13 UTC
+    # https://mariadb.org/download/
+    [mariadb]
+    name = MariaDB
+    # rpm.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
+    # baseurl = https://rpm.mariadb.org/10.11/rhel/$releasever/$basearch
+    baseurl = https://tw1.mirror.blendbyte.net/mariadb/yum/10.11/rhel/$releasever/$basearch
+    module_hotfixes = 1
+    # gpgkey = https://rpm.mariadb.org/RPM-GPG-KEY-MariaDB
+    gpgkey = https://tw1.mirror.blendbyte.net/mariadb/yum/RPM-GPG-KEY-MariaDB
+    gpgcheck = 1
+
+설치
+
+    $ sudo yum -y install MariaDB-server MariaDB-client 
+
+설정
+
+    $ sudo vi /etc/my.cnf
+
+-> 내용 추가
+
+    [client]
+    default-character-set = utf8mb4
+    
+    [mysql]
+    default-character-set = utf8mb4
+    
+    [mysqld]
+    character-set-client-handshake = FALSE
+    character-set-server = utf8mb4
+    collation-server = utf8mb4_unicode_ci
+    lower_case_table_names = 1
+    innodb_buffer_pool_size = 512M
+
+실행
+
+    $ sudo systemctl enable mariadb
+    $ sudo systemctl start mariadb
+    $ sudo systemctl status mariadb
+
+초기 패스워드 설정
+
+    $ sudo mariadb-secure-installation
+
+설정 확인 / 사용자 추가 / 권한부여 / DB 생성
+
+    $ mysql -u root -p
+    
+    MariaDB> show variables like 'c%';
+    MariaDB> show variables like 'lower_case_table_names';
+
+사용자 추가 / 권한부여
+
+    MariaDB> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    MariaDB> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    MariaDB> select user, password, host from mysql.user;
+
+DB 생성
+
+    MariaDB> create database mydb;
+    MariaDB> show databases;
+
 ## MariaDB 10.11 설치 on CentOS 7 (Yum Repository 방식)
 
 다운로드: https://mariadb.org/download/?t=repo-config
