@@ -1,6 +1,6 @@
 # MariaDB 설치
 
-## MariaDB 10.11 설치 on RHEL 8 (Yum Repository 방식)
+## MariaDB 10.11 설치 on Rocky Linux 8 / RHEL 8 (Yum Repository 방식)
 
 참고: https://mariadb.org/download/?t=repo-config&d=Red+Hat+Enterprise+Linux+8&v=10.11&r_m=blendbyte
 
