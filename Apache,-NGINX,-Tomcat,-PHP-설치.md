@@ -63,6 +63,8 @@ nginx.repo 파일 생성
     $ sudo systemctl enable nginx
     $ curl http://localhost
 
+## NginX 오류 처리
+
 에러: nginx: [emerg] chown("/var/cache/nginx", 998) failed (13: permission denied)
 
     $ sudo chown -R nginx:nginx /var/cache/nginx
