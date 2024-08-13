@@ -205,7 +205,11 @@ IP변경 - CentOS 8
 
 Ubuntu Server 설치  
 
-참고: https://blog.dalso.org/article/ubuntu-22-04-lts-server-install  
+참고: https://blog.dalso.org/article/ubuntu-22-04-lts-server-install
+
+Timezone 설정 -> Asia/Seoul
+
+    $ sudo dpkg-reconfigure tzdata
 
 ls 명령 alias 수정
 
