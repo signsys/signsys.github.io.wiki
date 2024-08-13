@@ -207,9 +207,11 @@ Ubuntu Server 설치
 
 참고: https://blog.dalso.org/article/ubuntu-22-04-lts-server-install
 
-Timezone 설정 -> Asia/Seoul
+Timezone 설정 -> Asia/Seoul / crontab 설정
 
     $ sudo dpkg-reconfigure tzdata
+    $ sudo systemctl restart cron
+    $ sudo vi /etc/crontab
 
 ls 명령 alias 수정
 
