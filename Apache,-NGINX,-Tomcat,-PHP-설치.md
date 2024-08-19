@@ -330,7 +330,7 @@ Tomcat 다운로드
 
     $ sudo yum install -y net-tools wget tar
     $ cd ~
-    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.91/bin/apache-tomcat-9.0.93.tar.gz
+    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.93/bin/apache-tomcat-9.0.93.tar.gz
 
 Tomcat 압축해제/이동/링크
 
