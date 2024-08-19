@@ -271,8 +271,7 @@ Yum Repository 다운로드: https://dev.mysql.com/downloads/repo/yum/
 Yum Repository 추가
 
     $ sudo dnf -y install wget yum-utils
-    $ mkdir ~/Downloads
-    $ cd ~/Downloads
+    $ mkdir ~/Downloads && cd ~/Downloads
     $ wget https://repo.mysql.com//mysql84-community-release-el8-1.noarch.rpm
     $ sudo dnf -y install mysql84-community-release-el8-1.noarch.rpm
     $ sudo dnf repolist all | grep mysql
