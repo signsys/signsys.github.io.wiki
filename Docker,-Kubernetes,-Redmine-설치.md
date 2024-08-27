@@ -572,7 +572,7 @@ DB 백업
 
     $ sudo docker exec db sh -c 'exec mysqldump --all-databases -uroot -p"$MYSQL_ROOT_PASSWORD"' > /srv/docker/redmine.sql
 
-DB 백업 파일 복사
+복원할 DB 백업 파일 복사
 
     $ cd /srv/docker
     $ sudo docker cp ./redmine.sql db:/root/
