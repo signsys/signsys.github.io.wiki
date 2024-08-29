@@ -4,6 +4,8 @@
 
 참고: https://docs.docker.com/engine/install/ubuntu/
 
+문서를 참고하여 설치 스크립트를 작성
+
 설치 스크립트: docker-install.sh
 
     $ vi docker-install.sh
@@ -74,21 +76,59 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
 
 참고: https://docs.docker.com/engine/install/centos/
 
-Repository 설정
+Rocky Linux는 CentOS 설치 문서를 참고하여 설치 스크립트를 작성
 
-    $ sudo yum install -y yum-utils
-    $ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+설치 스크립트: docker-install.sh
+
+    $ vi docker-install.sh
+
+--> 내용 추가
+
+    #!/usr/bin/env bash
+    ## INFO: https://docs.docker.com/engine/install/centos/
+    
+    sudo yum install -y yum-utils
+    sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    sudo yum install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    sudo systemctl start docker
+    sudo systemctl enable docker
+    
+    # Use Docker without root
+    sudo usermod -aG docker $(whoami)
+    groups $(whoami)
 
 설치
 
-    $ sudo yum -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
-    $ sudo usermod -aG docker $(whoami)
-    $ groups $(whoami)
-    $ sudo shutdown -r now                --> usermod 적용
+    $ chmod u+x docker-install.sh
+    $ ./docker-install.sh
+    $ sudo shutdown -r now                --> usermod 적용을 위해
 
 확인
 
     $ docker version
     $ docker compose version
     $ docker run hello-world
+
+## cgroup 드라이버 구성
+
+Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드라이버"라는 속성을 갖고 있으며, cgroup 드라이버는 리눅스 머신의 cgroup 관리 측면에 있어서 중요하다
+
+참고: https://morian-kim.tistory.com/17
+
+설정하기
+
+    $ sudo cat <<EOF | sudo tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "100m"
+      },
+      "storage-driver": "overlay2",
+      "storage-opts": [
+        "overlay2.override_kernel_check=true"
+      ]
+    }
+    EOF
+    $ systemctl restart docker
 
