@@ -1,5 +1,7 @@
 # Docker 설치 on Ubuntu 24.04/22.04/20.04
 
+## Docker 설치
+
 참고: https://docs.docker.com/engine/install/ubuntu/
 
 설치 스크립트: docker-install.sh
@@ -43,7 +45,30 @@
     $ docker compose version
     $ docker run hello-world
 
+## cgroup 드라이버 구성
+
+Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드라이버"라는 속성을 갖고 있으며, cgroup 드라이버는 리눅스 머신의 cgroup 관리 측면에 있어서 중요하다
+
+설정하기
+
+    $ sudo cat <<EOF | sudo tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "100m"
+      },
+      "storage-driver": "overlay2",
+      "storage-opts": [
+        "overlay2.override_kernel_check=true"
+      ]
+    }
+    EOF
+    $ systemctl restart docker
+
 # Docker 설치 on Rocky Linux 8/9
+
+## Docker 설치
 
 참고: https://docs.docker.com/engine/install/centos/
 
