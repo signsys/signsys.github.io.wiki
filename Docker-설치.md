@@ -124,10 +124,7 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
       "log-opts": {
         "max-size": "100m"
       },
-      "storage-driver": "overlay2",
-      "storage-opts": [
-        "overlay2.override_kernel_check=true"
-      ]
+      "storage-driver": "overlay2"
     }
     EOF
     $ sudo systemctl restart docker
