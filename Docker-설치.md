@@ -55,7 +55,7 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
 
 설정하기
 
-    $ sudo cat <<EOF | sudo tee /etc/docker/daemon.json
+    $ cat <<EOF | sudo tee /etc/docker/daemon.json
     {
       "exec-opts": ["native.cgroupdriver=systemd"],
       "log-driver": "json-file",
@@ -68,7 +68,7 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
       ]
     }
     EOF
-    $ systemctl restart docker
+    $ sudo systemctl restart docker
 
 # Docker 설치 on Rocky Linux 8/9
 
@@ -117,7 +117,7 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
 
 설정하기
 
-    $ sudo cat <<EOF | sudo tee /etc/docker/daemon.json
+    $ cat <<EOF | sudo tee /etc/docker/daemon.json
     {
       "exec-opts": ["native.cgroupdriver=systemd"],
       "log-driver": "json-file",
@@ -130,5 +130,5 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
       ]
     }
     EOF
-    $ systemctl restart docker
+    $ sudo systemctl restart docker
 
