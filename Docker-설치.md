@@ -43,3 +43,25 @@
     $ docker compose version
     $ docker run hello-world
 
+# Docker 설치 on Rocky Linux 8/9
+
+참고: https://docs.docker.com/engine/install/centos/
+
+Repository 설정
+
+    $ sudo yum install -y yum-utils
+    $ sudo yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+
+설치
+
+    $ sudo yum -y install docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+    $ sudo usermod -aG docker $(whoami)
+    $ groups $(whoami)
+    $ sudo shutdown -r now                --> usermod 적용
+
+확인
+
+    $ docker version
+    $ docker compose version
+    $ docker run hello-world
+
