@@ -70,7 +70,7 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
     EOF
     $ sudo systemctl restart docker
 
-# Docker 설치 on Rocky Linux 8/9
+# Docker 설치 on Rocky Linux 9/8
 
 ## Docker 설치
 
