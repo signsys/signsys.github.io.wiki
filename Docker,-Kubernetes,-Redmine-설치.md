@@ -12,6 +12,29 @@
 
 --> 내용
 
+    # Install Docker Engine
+    yum update -y
+    yum install -y yum-utils net-tools
+    yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
+    yum install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+    systemctl enable docker
+
+    # container runtime use systemd as the cgroup driver
+    cat <<EOF | tee /etc/docker/daemon.json
+    {
+      "exec-opts": ["native.cgroupdriver=systemd"],
+      "log-driver": "json-file",
+      "log-opts": {
+        "max-size": "100m"
+      },
+      "storage-driver": "overlay2",
+      "storage-opts": [
+        "overlay2.override_kernel_check=true"
+      ]
+    }
+    EOF
+    systemctl restart docker
+
     # local small dns
     echo "172.16.5.10 k8s-010-cp" >> /etc/hosts
     for (( i=1; i<=3; i++))
@@ -65,29 +88,6 @@
 
     # Apply sysctl params without reboot
     sysctl --system
-
-    # Install Docker Engine
-    yum update -y
-    yum install -y yum-utils net-tools
-    yum-config-manager --add-repo https://download.docker.com/linux/centos/docker-ce.repo
-    yum install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
-    systemctl enable docker
-
-    # container runtime use systemd as the cgroup driver
-    cat <<EOF | tee /etc/docker/daemon.json
-    {
-      "exec-opts": ["native.cgroupdriver=systemd"],
-      "log-driver": "json-file",
-      "log-opts": {
-        "max-size": "100m"
-      },
-      "storage-driver": "overlay2",
-      "storage-opts": [
-        "overlay2.override_kernel_check=true"
-      ]
-    }
-    EOF
-    systemctl restart docker
 
     # Installing kubeadm, kubelet and kubectl
     # kubernetes repository
