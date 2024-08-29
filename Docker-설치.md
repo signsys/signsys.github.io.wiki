@@ -1,6 +1,4 @@
-# Docker 설치
-
-## Docker 설치 on Ubuntu 24.04/22.04/20.04
+# Docker 설치 on Ubuntu 24.04/22.04/20.04
 
 참고: https://docs.docker.com/engine/install/ubuntu/
 
