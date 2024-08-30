@@ -539,7 +539,7 @@ docker-compose.yml 작성
                    - --character-set-server=utf8mb4
                    - --collation-server=utf8mb4_unicode_ci
 
-docker container 생성 및 기동
+docker container 생성 및 기동 -> 자동 시작 등록됨
 
     $ sudo docker-compose up -d
     $ sudo docker ps -a
