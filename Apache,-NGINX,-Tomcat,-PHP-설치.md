@@ -6,7 +6,7 @@
 
 사전설치
 
-    sudo apt -y install curl gnupg2 ca-certificates lsb-release ubuntu-keyring
+    sudo apt -y install curl gnupg2 ca-certificates lsb-release ubuntu-keyring policycoreutils-python-utils
 
 nginx signing key 설치
 
