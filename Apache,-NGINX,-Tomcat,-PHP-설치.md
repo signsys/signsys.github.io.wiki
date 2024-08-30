@@ -34,7 +34,7 @@ nginx용 apt repository 설정(안정화 버전)
 
 nginx.repo 파일 생성
 
-    $ sudo yum install -y yum-utils
+    $ sudo yum install -y yum-utils policycoreutils-python-utils
     $ sudo touch /etc/yum.repos.d/nginx.repo
     $ sudo vi /etc/yum.repos.d/nginx.repo
 
