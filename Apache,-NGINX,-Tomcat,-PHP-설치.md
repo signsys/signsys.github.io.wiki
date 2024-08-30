@@ -26,7 +26,7 @@ nginx용 apt repository 설정(안정화 버전)
     sudo systemctl start nginx
     sudo systemctl status nginx
 
-## nginx 설치 on RHEL
+## nginx 설치 on Rocky Linux 9/8
 
 참고: https://nginx.org/en/linux_packages.html#RHEL
 
