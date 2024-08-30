@@ -53,9 +53,17 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
 
 참고: https://morian-kim.tistory.com/17
 
-설정하기
+설정 확인
 
     $ docker info
+
+--> 확인할 정보
+
+    Storage Driver: overlay2
+    Cgroup Driver: systemd
+
+위의 정보가 아닌 경우 설정 변경
+
     $ cat <<EOF | sudo tee /etc/docker/daemon.json
     {
       "exec-opts": ["native.cgroupdriver=systemd"],
@@ -114,9 +122,17 @@ Kubernetes 설치하는 경우: 컨테이너 런타임과 kubelet은 "cgroup 드
 
 참고: https://morian-kim.tistory.com/17
 
-설정하기
+설정 확인
 
     $ docker info
+
+--> 확인할 정보
+
+    Storage Driver: overlay2
+    Cgroup Driver: systemd
+
+위의 정보가 아닌 경우 설정 변경
+
     $ cat <<EOF | sudo tee /etc/docker/daemon.json
     {
       "exec-opts": ["native.cgroupdriver=systemd"],
