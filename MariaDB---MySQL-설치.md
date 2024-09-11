@@ -33,7 +33,7 @@ repository 추가
 
 50-client.cnf 수정
 
-    $ sodu vi /etc/mysql/mariadb.conf.d/50-client.cnf
+    $ sudo vi /etc/mysql/mariadb.conf.d/50-client.cnf
 
 --> 내용 추가
 
