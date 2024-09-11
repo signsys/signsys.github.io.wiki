@@ -1,5 +1,101 @@
 # MariaDB 설치
 
+## MariaDB 10.11 설치 on Ubuntu 22.04 (Repository 방식)
+
+참고: https://mariadb.org/download/?t=repo-config&d=22.04+%22jammy%22&v=10.11&r_m=blendbyte
+
+repository key 받기
+
+    $ sudo apt update
+    $ sudo mkdir -p /etc/apt/keyrings && sudo curl -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_release_signing_key.pgp'
+
+repository 추가
+
+    $ sudo vi /etc/apt/sources.list.d/mariadb.sources
+
+--> 내용 추가
+
+    # MariaDB 10.11 repository list - created 2024-09-11 03:17 UTC
+    # https://mariadb.org/download/
+    X-Repolib-Name: MariaDB
+    Types: deb
+    # deb.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
+    # URIs: https://deb.mariadb.org/10.11/ubuntu
+    URIs: https://tw1.mirror.blendbyte.net/mariadb/repo/10.11/ubuntu
+    Suites: jammy
+    Components: main main/debug
+    Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
+
+설치
+
+    $ sudo apt update
+    $ sudo apt -y install mariadb-server
+
+50-client.cnf 수정
+
+    $ sodu vi /etc/mysql/mariadb.conf.d/50-client.cnf
+
+--> 내용 추가
+
+    [client]
+    default-character-set = utf8mb4
+
+50-mysql-clients.cnf 수정
+
+    $ sudo vi /etc/mysql/mariadb.conf.d/50-mysql-clients.cnf
+
+--> 내용 추가
+
+    [mysql]
+    default-character-set = utf8mb4
+
+50-server.cnf 수정
+
+    $ sudo vi /etc/mysql/mariadb.conf.d/50-server.cnf  
+
+--> 주석 처리 (접속 IP 제한 해제)
+
+    # bind-address            = 127.0.0.1
+
+--> 내용 추가
+
+    [mysqld]
+    character-set-client-handshake = FALSE
+    lower_case_table_names = 1
+
+--> 내용 변경
+
+    collation-server = utf8mb4_general_ci  -->  collation-server = utf8mb4_unicode_ci
+    #innodb_buffer_pool_size = 8G  -->  innodb_buffer_pool_size = 512M
+
+실행
+
+$ sudo systemctl stop mariadb
+$ sudo systemctl start mariadb
+$ sudo systemctl status mariadb
+
+초기 패스워드 설정
+
+    $ sudo mariadb-secure-installation
+
+설정 확인 / 사용자 추가 / 권한부여 / DB 생성
+
+    $ mysql -u root -p
+    
+    MariaDB> show variables like 'c%';
+    MariaDB> show variables like 'lower_case_table_names';
+
+사용자 추가 / 권한부여
+
+    MariaDB> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    MariaDB> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    MariaDB> select user, password, host from mysql.user;
+
+DB 생성
+
+    MariaDB> create database mydb;
+    MariaDB> show databases;
+
 ## MariaDB 10.11 설치 on Rocky Linux 8 / RHEL 8 (Yum Repository 방식)
 
 참고: https://mariadb.org/download/?t=repo-config&d=Red+Hat+Enterprise+Linux+8&v=10.11&r_m=blendbyte
