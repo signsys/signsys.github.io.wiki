@@ -78,7 +78,7 @@ repository 추가
 
     $ sudo mariadb-secure-installation
 
-설정 확인 / 사용자 추가 / 권한부여 / DB 생성
+설정 확인
 
     $ mysql -u root -p
     
