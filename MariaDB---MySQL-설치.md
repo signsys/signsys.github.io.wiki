@@ -70,9 +70,9 @@ repository 추가
 
 실행
 
-$ sudo systemctl stop mariadb
-$ sudo systemctl start mariadb
-$ sudo systemctl status mariadb
+    $ sudo systemctl stop mariadb
+    $ sudo systemctl start mariadb
+    $ sudo systemctl status mariadb
 
 초기 패스워드 설정
 
