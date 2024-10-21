@@ -1,4 +1,4 @@
-# Git 사용법
+# Git
 
 ## Git 설치 on Ubuntu
 
@@ -49,9 +49,31 @@ git 비번 저장
 
 ***
 
-# gitlab-runner 설치
+# gitlab
 
-## gitlab-runner 설치 on Ubuntu
+## gitlab 설치 on Ubuntu 22.04
+
+설치
+
+    $ sudo apt update
+    $ sudo apt -y install curl openssh-server ca-certificates tzdata perl
+    $ curl https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | sudo bash
+    $ sudo apt -y install gitlab-ce=17.2.2-ce.0
+
+시작/종료/상태
+
+    $ sudo gitlab-ctl stop
+    $ sudo gitlab-ctl start
+    $ sudo gitlab-ctl status
+
+스토리지 용량 증가
+
+    # lsblk
+    # lvextend -L +10G /dev/vg_git/lv_data 
+    # resize2fs /dev/vg_git/lv_data
+    # lsblk
+
+## gitlab-runner 설치 on Ubuntu 22.04
 
 참조: https://docs.gitlab.com/runner/install/linux-repository.html
 
