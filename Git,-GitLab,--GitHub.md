@@ -114,7 +114,7 @@ git과 gitlab-runner 설치
     $ sudo chmod +x /usr/local/bin/gitlab-runner
     $ sudo gitlab-runner install --user=name --working-directory=/home/name
 
-# gitlab-runner 설정(old)
+## gitlab-runner 설정(old)
 
 참조: https://allroundplaying.tistory.com/21  
 
