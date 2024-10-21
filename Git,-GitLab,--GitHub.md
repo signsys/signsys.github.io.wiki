@@ -58,7 +58,7 @@ git 비번 저장
     $ sudo apt update
     $ sudo apt -y install curl openssh-server ca-certificates tzdata perl
     $ curl https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | sudo bash
-    $ sudo apt -y install gitlab-ce=17.2.2-ce.0
+    $ sudo apt -y install gitlab-ce=17.4.2-ce.0
 
 시작/종료/상태
 
