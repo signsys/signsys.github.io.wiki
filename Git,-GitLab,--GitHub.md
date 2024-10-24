@@ -47,6 +47,17 @@ git 비번 저장
     git config --global user.email "your.email@example.com"
     git config --global credential.helper store
 
+모든 히스토리 삭제
+
+    rm -rf .git
+    git init
+    git remote add origin https://home.innodis.co.kr:3081/innodis/testproject.git
+    git checkout -b main
+    git add -A
+    git commit -m "1st - 모든 히스토리 삭제"
+    git push -f origin main
+
+
 ***
 
 # gitlab
