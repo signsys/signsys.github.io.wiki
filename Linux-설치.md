@@ -239,6 +239,15 @@ IP 변경
     $ sudo vi /etc/netplan/00-installer-config.yaml
     $ sudo netplan apply
 
+root 원격 접속 허용
+
+    $ sudo vi /etc/ssh/sshd_config
+
+--> 내용 변경
+
+    #PermitRootLogin prohibit-password --> 변경 전
+    PermitRootLogin yes                --> 변경 후
+
 ## Ubuntu 20.04 설치
 
 Ubuntu Server 설치  
