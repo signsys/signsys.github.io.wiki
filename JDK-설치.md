@@ -1,3 +1,27 @@
+# OpenJDK 17 설치
+
+## Ubuntu 24.04
+
+OpenJDK 17 설치
+
+    $ sudo apt update
+    $ sudo apt install openjdk-17-jdk
+    $ sudo update-alternatives --config java
+    $ java -version
+
+환경변수 JAVA_HOME 설정
+
+    $ sudo vi /etc/environment
+
+--> 내용 추가
+
+    JAVA_HOME="/usr/lib/jvm/java-17-openjdk-amd64"
+
+환경변수 적용
+
+    $ source /etc/environment
+    $ echo $JAVA_HOME
+
 # OpenJDK 설치 on CentOS 7 (오프라인, 홈디렉토리)
 
 참조: https://dev-box.tistory.com/64
