@@ -304,7 +304,7 @@ httpd 재기동
 OpenJDK 17 설치
 
     $ sudo apt update
-    $ sudo apt install openjdk-17-jdk
+    $ sudo apt -y install openjdk-17-jdk
     $ sudo update-alternatives --config java
     $ java -version
 
