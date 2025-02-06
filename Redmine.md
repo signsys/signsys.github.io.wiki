@@ -5,18 +5,15 @@
 https://hub.docker.com/_/redmine  
 Docker 이미지(Redmine, MariaDB) 다운로드
 
-    $ docker pull redmine:6.0
-    $ docker pull mariadb:11.4
+    $ docker pull redmine:6.0; docker pull mariadb:11.4
 
 Docker 및 Redmine 디렉토리 생성
 
-    $ sudo mkdir -p /srv/docker/redmine
-    $ sudo chmod -R 757 /srv/docker
+    $ sudo mkdir -p /srv/docker/redmine && sudo chmod -R 757 /srv/docker
 
 docker-compose.yml 작성
 
-    $ cd /srv/docker
-    $ sudo vi docker-compose.yml
+    $ cd /srv/docker && sudo vi docker-compose.yml
 
 -> 내용
 
