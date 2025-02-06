@@ -201,6 +201,13 @@ IP변경 - CentOS 8
 
 # Ubuntu 설치
 
+## Ubuntu 24.04 설치
+
+IP 변경
+
+    $ sudo vi /etc/netplan/00-installer-config.yaml
+    $ sudo netplan apply
+
 ## Ubuntu 22.04 설치
 
 Ubuntu Server 설치  
