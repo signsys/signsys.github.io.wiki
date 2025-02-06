@@ -37,7 +37,7 @@ docker-compose.yml 작성
                    REDMINE_DB_PASSWORD: redmine
                    REDMINE_DB_DATABASE: redmine
                    REDMINE_DB_ENCODING: utf8
-                   SECRET_KEY_BASE: supersecretkey  --> IP 마다 정해진 코드 사용
+                   REDMINE_SECRET_KEY_BASE: supersecretkey
 
          db:
               container_name: db
