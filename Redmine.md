@@ -3,9 +3,9 @@
 ## Redmine 설치 on Docker
 
 https://hub.docker.com/_/redmine  
-Docker 이미지(Redmine, MySQL) 다운로드
+Docker 이미지(Redmine, MariaDB) 다운로드
 
-    $ docker pull redmine:5.1
+    $ docker pull redmine:6.0
     $ docker pull mariadb:11.4
 
 Docker 및 Redmine 디렉토리 생성
@@ -24,7 +24,7 @@ docker-compose.yml 작성
 
          redmine:
               container_name: redmine
-              image: redmine:5.1
+              image: redmine:6.0
               restart: always
               volumes:
                    - ./redmine/files:/usr/src/redmine/files
