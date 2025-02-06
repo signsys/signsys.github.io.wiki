@@ -62,6 +62,11 @@ docker container 접근
     $ docker exec -it redmine bash
     $ docker exec -it db bash
 
+기본 데이터 입력
+
+    $ docker exec -it redmine bash
+    # rake redmine:load_default_data RAILS_ENV=production
+
 SMTP 설정파일(configuration.yml) 수정 및 복사  
 (삽질하지 말고 Gmail을 쓰자!! 보안수준 낮은 앱 https://support.google.com/accounts/answer/6010255?hl=ko#)
 
@@ -70,11 +75,6 @@ SMTP 설정파일(configuration.yml) 수정 및 복사
     $ sudo vi configuration.yml
     $ docker cp ./configuration.yml redmine:/usr/src/redmine/config/
     $ docker compose restart
-
-기본 데이터 입력
-
-    $ docker exec -it redmine bash
-    # rake redmine:load_default_data RAILS_ENV=production
 
 초기 패스워드
 
