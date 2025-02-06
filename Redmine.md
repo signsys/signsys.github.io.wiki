@@ -80,7 +80,7 @@ SMTP 설정파일(configuration.yml) 수정 및 복사
 Redmine WYSIWYG Editor plugin 설치
    
     $ sudo apt -y install git
-    $ cd /srv/dockerredmine/plugins/
+    $ cd /srv/docker/redmine/plugins/
     $ sudo git clone https://github.com/taqueci/redmine_wysiwyg_editor.git
     $ cd /srv/docker/
     $ docker compose restart
