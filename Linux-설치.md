@@ -205,7 +205,7 @@ IP변경 - CentOS 8
 
 IP 변경
 
-    $ sudo vi 50-cloud-init.yaml
+    $ sudo vi /etc/netplan/50-cloud-init.yaml
     $ sudo netplan apply
 
 ## Ubuntu 22.04 설치
