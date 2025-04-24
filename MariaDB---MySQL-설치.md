@@ -27,6 +27,10 @@ repository 추가
     Components: main main/debug
     Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
 
+설치
+
+    $ sudo apt update
+    $ sudo apt -y install mariadb-server
 
 ## MariaDB 10.11 설치 on Ubuntu 22.04 (Repository 방식)
 
