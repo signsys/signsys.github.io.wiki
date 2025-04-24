@@ -2,6 +2,34 @@
 
 ## MariaDB 10.11 설치 on Ubuntu 22.04 (Repository 방식)
 
+참고: https://mariadb.org/download/?t=repo-config&d=24.04+%22noble%22&v=11.4&r_m=blendbyte
+
+
+repository key 받기
+
+    $ sudo apt update
+    $ sudo mkdir -p /etc/apt/keyrings && sudo curl -o /etc/apt/keyrings/mariadb-keyring.pgp 'https://mariadb.org/mariadb_release_signing_key.pgp'
+
+repository 추가
+
+    $ sudo vi /etc/apt/sources.list.d/mariadb.sources
+
+--> 내용 추가
+
+    # MariaDB 11.4 repository list - created 2025-04-24 22:09 UTC
+    # https://mariadb.org/download/
+    X-Repolib-Name: MariaDB
+    Types: deb
+    # deb.mariadb.org is a dynamic mirror if your preferred mirror goes offline. See https://mariadb.org/mirrorbits/ for details.
+    # URIs: https://deb.mariadb.org/11.4/ubuntu
+    URIs: https://tw1.mirror.blendbyte.net/mariadb/repo/11.4/ubuntu
+    Suites: noble
+    Components: main main/debug
+    Signed-By: /etc/apt/keyrings/mariadb-keyring.pgp
+
+
+## MariaDB 10.11 설치 on Ubuntu 22.04 (Repository 방식)
+
 참고: https://mariadb.org/download/?t=repo-config&d=22.04+%22jammy%22&v=10.11&r_m=blendbyte
 
 repository key 받기
