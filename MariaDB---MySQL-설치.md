@@ -31,6 +31,41 @@ repository 추가
 
     $ sudo apt update
     $ sudo apt -y install mariadb-server
+50-client.cnf 수정
+
+    $ sudo vi /etc/mysql/mariadb.conf.d/50-client.cnf
+
+--> 내용 추가
+
+    [client]
+    default-character-set = utf8mb4
+
+50-mariadb-clients.cnf 수정
+
+    $ sudo vi /etc/mysql/mariadb.conf.d/50-mariadb-clients.cnf
+
+--> 내용 추가
+
+    [mysql]
+    default-character-set = utf8mb4
+
+50-server.cnf 수정
+
+    $ sudo vi /etc/mysql/mariadb.conf.d/50-server.cnf  
+
+--> 주석 처리 (접속 IP 제한 해제)
+
+    # bind-address            = 127.0.0.1
+
+--> 내용 추가
+
+    [mysqld]
+    character-set-client-handshake = FALSE
+    lower_case_table_names = 1
+
+--> 내용 변경
+
+    #innodb_buffer_pool_size = 8G  -->  innodb_buffer_pool_size = 512M
 
 ## MariaDB 10.11 설치 on Ubuntu 22.04 (Repository 방식)
 
