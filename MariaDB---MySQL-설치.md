@@ -67,6 +67,35 @@ repository 추가
 
     #innodb_buffer_pool_size = 8G  -->  innodb_buffer_pool_size = 512M
 
+실행
+
+    $ sudo systemctl stop mariadb
+    $ sudo systemctl start mariadb
+    $ sudo systemctl status mariadb
+
+초기 패스워드 설정
+
+    $ sudo mariadb-secure-installation
+
+설정 확인
+
+    $ mariadb -u root -p
+    
+    MariaDB> show variables like 'c%';
+    MariaDB> show variables like 'lower_case_table_names';
+
+사용자 추가 / 권한부여
+
+    MariaDB> CREATE USER 'user'@'%' IDENTIFIED BY 'P@ssw0rd';
+    MariaDB> GRANT ALL ON *.* TO 'user'@'%' WITH GRANT OPTION;
+    MariaDB> select user, password, host from mysql.user;
+
+DB 생성
+
+    MariaDB> create database mydb;
+    MariaDB> show databases;
+
+
 ## MariaDB 10.11 설치 on Ubuntu 22.04 (Repository 방식)
 
 참고: https://mariadb.org/download/?t=repo-config&d=22.04+%22jammy%22&v=10.11&r_m=blendbyte
