@@ -1,6 +1,6 @@
 # MariaDB 설치
 
-## MariaDB 10.11 설치 on Ubuntu 22.04 (Repository 방식)
+## MariaDB 11.4 설치 on Ubuntu 24.04 (Repository 방식)
 
 참고: https://mariadb.org/download/?t=repo-config&d=24.04+%22noble%22&v=11.4&r_m=blendbyte
 
