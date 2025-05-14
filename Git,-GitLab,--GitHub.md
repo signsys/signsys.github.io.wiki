@@ -69,7 +69,7 @@ git 비번 저장
     $ sudo apt update
     $ sudo apt -y install curl openssh-server ca-certificates tzdata perl
     $ curl https://packages.gitlab.com/install/repositories/gitlab/gitlab-ce/script.deb.sh | sudo bash
-    $ sudo apt -y install gitlab-ce=17.4.2-ce.0
+    $ sudo apt -y install gitlab-ce=17.11.2-ce.0
 
 시작/종료/상태
 
@@ -77,12 +77,36 @@ git 비번 저장
     $ sudo gitlab-ctl start
     $ sudo gitlab-ctl status
 
+스토리지 추가
+
+    # lsblk
+    # fdisk /dev/sdb
+    # pvcreate /dev/sdb1 && vgcreate vg_git /dev/sdb1 && lvcreate -n lv_data -L 30G /dev/vg_git && mkfs -t ext4 /dev/vg_git/lv_data
+
+    # mkdir /mnt/git-data
+    # mount -t ext4 /dev/vg_git/lv_data /mnt/git-data
+    # chown -R git:git /mnt/git-data
+
+    # lsblk
+    # fdisk /dev/sdc
+    # pvcreate /dev/sdc1 && vgcreate vg_gitlab /dev/sdc1 && lvcreate -n lv_backups -l 20%FREE vg_gitlab && mkfs -t ext4 /dev/vg_gitlab/lv_backups
+
+    # mkdir /mnt/gitlab-backups
+    # mount -t ext4 /dev/vg_gitlab/lv_backups /mnt/gitlab-backups
+    # chown -R git:git /mnt/gitlab-backups
+
+    # vi /etc/fstab
+    # shutdown -r now
+
 스토리지 용량 증가
 
     # lsblk
     # lvextend -L +10G /dev/vg_git/lv_data 
     # resize2fs /dev/vg_git/lv_data
+    
     # lsblk
+    # lvextend -L +10G /dev/mapper/vg_gitlab-lv_backups
+    # resize2fs /dev/mapper/vg_gitlab-lv_backups
 
 ## gitlab-runner 설치 on Ubuntu 22.04
 
