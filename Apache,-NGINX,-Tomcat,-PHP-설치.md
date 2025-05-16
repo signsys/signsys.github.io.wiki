@@ -513,18 +513,18 @@ Tomcat 다운로드
 
     $ sudo yum install -y net-tools wget tar
     $ cd ~
-    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.97/bin/apache-tomcat-9.0.97.tar.gz
+    $ wget https://archive.apache.org/dist/tomcat/tomcat-9/v9.0.99/bin/apache-tomcat-9.0.99.tar.gz
 
 Tomcat 압축해제/이동/링크
 
-    $ tar zxvf apache-tomcat-9.0.97.tar.gz
-    $ mv apache-tomcat-9.0.97 tomcat_site_fo
-    $ tar zxvf apache-tomcat-9.0.97.tar.gz
-    $ mv apache-tomcat-9.0.97 tomcat_site_bo
+    $ tar zxvf apache-tomcat-9.0.99.tar.gz
+    $ mv apache-tomcat-9.0.99 tomcat_site_fo
+    $ tar zxvf apache-tomcat-9.0.99.tar.gz
+    $ mv apache-tomcat-9.0.99 tomcat_site_bo
 
 server.xml 수정 - fo
 
-    $ cp ~/tomcat_site_fo/conf/server.xml ~/tomcat_site_fo/conf/server.xml.20241111
+    $ cp ~/tomcat_site_fo/conf/server.xml ~/tomcat_site_fo/conf/server.xml.20250516
     $ vi ~/tomcat_site_fo/conf/server.xml
 
 --> 전체 내용 변경
@@ -579,7 +579,7 @@ server.xml 수정 - fo
 
 server.xml 수정 - bo
 
-    $ cp ~/tomcat_site_bo/conf/server.xml ~/tomcat_site_bo/conf/server.xml.20241111
+    $ cp ~/tomcat_site_bo/conf/server.xml ~/tomcat_site_bo/conf/server.xml.20250516
     $ vi ~/tomcat_site_bo/conf/server.xml
 
 --> 전체 내용 변경
