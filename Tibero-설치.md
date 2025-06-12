@@ -1,6 +1,6 @@
 # Tibero 6 설치 on CentOS 7
 
-데모 라이선스: https://technet.tmaxsoft.com/
+데모 라이선스: https://technet.tmax.co.kr/
 
 다운로드: https://technet.tmaxsoft.com/ko/front/download/findDownloadList.do?cmProductCode=0301
 
